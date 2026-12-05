@@ -14,7 +14,7 @@ Each person edits only their own folder, so there are no merge conflicts.
 | Module 3 Flask | 5000 |
 | Module 4 server | 5001 |
 | Rasa action server | 5055 |
-| Rasa chatbot (REST + WebSocket) | 5005 |
+| Rasa chatbot (REST + WebSocket) | 5006 |
 | MySQL (XAMPP) | 3306 |
 
 ## How to run everything on one computer
@@ -33,7 +33,7 @@ Each person edits only their own folder, so there are no merge conflicts.
        rasa-env\Scripts\activate
        cd module6_chatbot
        rasa train          (first time only, or after editing data/ or domain.yml)
-       rasa run --enable-api --cors "*"
+       rasa run --enable-api --cors "*" --port 5006
 6. Open http://127.0.0.1:5000/chat
 
 Module 3 works on its own (without Rasa). Rasa is only needed for the main chatbot (Module 6).

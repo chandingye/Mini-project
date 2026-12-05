@@ -18,7 +18,7 @@ Folder
 Run it (4 PowerShell windows; the Rasa ones need:  rasa-env\Scripts\activate , in this folder)
   1. The website:      python app.py                       (in the prototype1 folder, with MySQL started)
   2. Actions server:   rasa run actions
-  3. The bot:          rasa run --enable-api --cors "*"
+  3. The bot:          rasa run --enable-api --cors "*" --port 5006
   4. Test:             python tests/chat_test.py     or     rasa shell
 First time, or after changing data/ , domain.yml or config.yml:   rasa train
 
@@ -49,8 +49,8 @@ Module 4 (teammate)
   intents in tools/gen_nlu.py (or data/nlu.yml), then rasa train.
 
 Web page / WebSocket
-  rest:      POST http://localhost:5005/webhooks/rest/webhook   {"sender": "id", "message": "hi"}
-  socketio:  Socket.IO on http://localhost:5005 (events user_uttered / bot_uttered), switched on in credentials.yml.
+  rest:      POST http://localhost:5006/webhooks/rest/webhook   {"sender": "id", "message": "hi"}
+  socketio:  Socket.IO on http://localhost:5006 (events user_uttered / bot_uttered), switched on in credentials.yml.
   Through Flask: paste flask_rasa_proxy.py into app.py, then the page calls /api/rasa-chat.
 
 Limits

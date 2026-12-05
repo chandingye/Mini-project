@@ -1,12 +1,12 @@
 /* Rasa chatbot connection for the website chat (Module 6 integration).
-   Typed questions go to Rasa over WebSocket (socket.io channel, port 5005).
+   Typed questions go to Rasa over WebSocket (socket.io channel, port 5006).
    If the socket cannot connect, the REST channel is tried. If Rasa is not running at all,
    send() returns false so the page uses its built-in / AI assistant instead.
 
    Settings (put before this script if you need to change them):
-     window.RASA_URL = "http://localhost:5005";                                                    */
+     window.RASA_URL = "http://localhost:5006";                                                    */
 (function () {
-  var URL_BASE = (window.RASA_URL || "http://localhost:5005").replace(/\/$/, "");
+  var URL_BASE = (window.RASA_URL || "http://localhost:5006").replace(/\/$/, "");
   var api = null, socket = null, connected = false, sessionId = null, waiting = null, busy = false;
 
   try { sessionId = sessionStorage.getItem("rasaSession"); } catch (e) {}

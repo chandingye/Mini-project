@@ -12,7 +12,7 @@ import json as _json
 import os as _os
 import urllib.request as _urlreq
 
-RASA_URL = _os.environ.get("RASA_URL", "http://127.0.0.1:5005/webhooks/rest/webhook")
+RASA_URL = _os.environ.get("RASA_URL", "http://127.0.0.1:5006/webhooks/rest/webhook")
 
 
 @app.route("/api/rasa-chat", methods=["POST"])

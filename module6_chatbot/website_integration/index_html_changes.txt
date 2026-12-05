@@ -49,6 +49,6 @@ index.html 里为了接 Rasa 改动的 4 处（其余都没动）。
 
 
 ==========================================================
-可选：Rasa 不在 localhost:5005 时，在 rasa-chat.js 的 <script> 前加
+可选：Rasa 不在 localhost:5006 时，在 rasa-chat.js 的 <script> 前加
 ==========================================================
-  <script>window.RASA_URL = "http://你的地址:5005";</script>
+  <script>window.RASA_URL = "http://你的地址:5006";</script>
