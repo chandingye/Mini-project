@@ -1,6 +1,6 @@
 {
   "intent": "PRICE_REDIRECT",
-  "purpose": "Price, tuition, rent and fee requests must open Module 4; this chatbot must not return an amount.",
+  "purpose": "Price, tuition, rent and fee requests must open Module 3; this chatbot must not return an amount.",
   "examples": [
     "How much is the room rent?",
     "What is the monthly rental price?",

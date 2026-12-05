@@ -14,7 +14,7 @@ V2.4 uses a locally trained **Rasa Open Source NLU model**. The chatbot does not
 | Verified internal routes | Dijkstra over staff-verified `campus_path` edges only |
 | External navigation | Google Maps walking route; driving for different campuses |
 | Automatic pictures | Server-side Wikimedia Commons search with source, creator and licence metadata |
-| Price requests | Redirect to Module 4 using `MODULE4_URL`; no price amounts are returned |
+| Price requests | Redirect to Module 3 using `MODULE3_URL`; no price amounts are returned |
 | Chat identity and branding | Mooncell logo, assistant avatar and background watermark |
 | Announcements | One announcement button in the top navigation |
 
@@ -46,7 +46,7 @@ The combined installer recreates project tables. Do not run it over data you nee
 
 1. Copy `.env.example` to `.env` in the project root.
 2. Set your MySQL credentials.
-3. Set the real Module 4 URL.
+3. Set the Module 3 (fees) URL: `MODULE3_URL=http://127.0.0.1:5000/`.
 4. Change `ADMIN_API_KEY` to a long private value.
 5. Keep these Rasa and image settings:
 
@@ -173,7 +173,7 @@ Route cards search for the origin and destination separately. A search result ca
 - Faculty records without a confirmed building remain searchable in Maps but are labelled unverified.
 - Facility status is UNKNOWN until authorised staff add a verified status update.
 - The database must be populated with current and accurate event, club, contact and accommodation information before a live demonstration.
-- Price/rent/tuition questions redirect to Module 4; configure `MODULE4_URL`.
+- Price/rent/tuition questions redirect to Module 3; configure `MODULE3_URL`.
 
 ## 11. Main project files
 

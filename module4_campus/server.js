@@ -12,7 +12,8 @@ const app = express();
 app.use(express.json({limit:'32kb'}));
 app.use(express.static(path.join(__dirname,'public')));
 const PORT = Number(process.env.PORT || 3000);
-const MODULE4_URL = process.env.MODULE4_URL || '';
+// Link to Module 3 (Tuition Fees & Scholarship Information). MODULE4_URL is still read so older .env files keep working.
+const MODULE3_URL = process.env.MODULE3_URL || process.env.MODULE4_URL || '';
 const STALE_MINUTES = Number(process.env.STATUS_STALE_MINUTES || 30);
 const AUTO_IMAGE_SEARCH = String(process.env.AUTO_IMAGE_SEARCH || 'true').toLowerCase() !== 'false';
 const MAX_AUTO_IMAGES = Math.max(1, Math.min(10, Number(process.env.MAX_AUTO_IMAGES || 10)));
@@ -215,7 +216,7 @@ function googleWalkUrl(destination, origin, campus='Kampar', location=''){
   return `https://www.google.com/maps/dir/?${q.toString()}`;
 }
 function safeNoPrice(text=''){
-  return String(text).replace(/\b(RM|MYR)\s?\d[\d,.]*(?:\s?[–-]\s?(?:RM|MYR)?\s?\d[\d,.]*)?(?:\s*(?:per month|\/month|per session|per year))?/gi,'price details available through Module 4');
+  return String(text).replace(/\b(RM|MYR)\s?\d[\d,.]*(?:\s?[–-]\s?(?:RM|MYR)?\s?\d[\d,.]*)?(?:\s*(?:per month|\/month|per session|per year))?/gi,'price details available through Module 3');
 }
 async function getStatus(facilityID){
   const now=Date.now(), cached=STATUS_CACHE.get(facilityID);
@@ -558,8 +559,8 @@ function conversational(intent,message){
   return reply('Hello! I’m here and ready to help. You can ask me where a faculty or room is, how to walk to a destination, or about campus facilities, clubs and events.');
 }
 function priceRedirect(){
-  if(MODULE4_URL) return reply('Price and fee information belongs to Module 4. Please use the link below to view the official price information: '+MODULE4_URL,{type:'module_link',label:'Open Module 4 for price information',url:MODULE4_URL});
-  return reply('Price and fee information is handled by Module 4, not this campus-information chatbot. The Module 4 link has not been configured yet. Set MODULE4_URL in your .env file to enable the direct link.');
+  if(MODULE3_URL) return reply('Price and fee information belongs to Module 3 (Tuition Fees & Scholarship Information). Please use the link below to view the official price information: '+MODULE3_URL,{type:'module_link',label:'Open Module 3 for price information',url:MODULE3_URL});
+  return reply('Price and fee information is handled by Module 3 (Tuition Fees & Scholarship Information), not this campus-information chatbot. The Module 3 link has not been configured yet. Set MODULE3_URL in your .env file to enable the direct link.');
 }
 
 app.post('/api/chat',async(req,res)=>{
@@ -615,7 +616,7 @@ app.get('/api/ai/status',async(req,res)=>{try{const endpoint=String(process.env.
 app.get('/api/health',async(req,res)=>{try{const [r]=await pool.query('SELECT DATABASE() db, COUNT(*) facility_count FROM campus_facility');res.json({status:'ok',database:r[0].db,facility_count:r[0].facility_count});}catch(e){res.status(503).json({status:'database_error',error:e.message});}});
 app.get('/api/status',async(req,res)=>{try{const [rows]=await pool.query(`SELECT f.facilityID facility_id,f.facilityName name,s.status state,s.remarks note,s.sourceRef source_url,s.verifiedAt verified_at,s.updated_at FROM campus_facility f LEFT JOIN (SELECT x.* FROM facility_status x JOIN (SELECT facilityID,MAX(updated_at) mx FROM facility_status GROUP BY facilityID) m ON m.facilityID=x.facilityID AND m.mx=x.updated_at) s ON s.facilityID=f.facilityID`);const o={};for(const r of rows)o[r.facility_id]={...r,state:r.state||'UNKNOWN',is_stale:!r.updated_at||((Date.now()-new Date(r.updated_at).getTime())>STALE_MINUTES*60000)};res.json(o);}catch(e){res.status(500).json({error:e.message});}});
 app.post('/api/admin/status',async(req,res)=>{try{if(!ADMIN_API_KEY || req.headers['x-admin-key']!==ADMIN_API_KEY)return res.status(401).json({error:'Authorised staff key required. Configure ADMIN_API_KEY.'});const {facility_id,state,note,updated_by,sourceRef}=req.body;if(!['OPEN','CLOSED','MAINTENANCE','UNKNOWN'].includes(state))return res.status(400).json({error:'Invalid status'});await pool.execute('INSERT INTO facility_status(facilityID,status,remarks,sourceRef,verifiedAt,updated_by,updated_at) VALUES(?,?,?,?,NOW(),?,NOW())',[facility_id,state,clean(note||''),clean(sourceRef||''),clean(updated_by||'Staff')]);STATUS_CACHE.delete(facility_id);res.json({success:true,message:`Status for ${facility_id} updated to ${state}.`});}catch(e){res.status(500).json({error:e.message});}});
-app.get('/module4',(req,res)=>{if(!MODULE4_URL)return res.status(503).send('Module 4 URL is not configured. Ask the administrator to set MODULE4_URL.');res.redirect(MODULE4_URL);});
+app.get('/module3',(req,res)=>{if(!MODULE3_URL)return res.status(503).send('Module 3 URL is not configured. Ask the administrator to set MODULE3_URL.');res.redirect(MODULE3_URL);});
 app.get('/api/shared-module-data',(req,res)=>{try{if(!fs.existsSync(SHARED_FILE))return res.json({version:'1.0',module:'Campus Facilities & Student Life',data:[]});res.json(JSON.parse(fs.readFileSync(SHARED_FILE,'utf8')));}catch(e){res.status(500).json({error:e.message});}});
 app.get('/api/wayfinding/locations',async(req,res)=>{try{const [r]=await pool.query('SELECT facilityID,facilityName,location,campus,mapURL FROM campus_facility ORDER BY campus,facilityName');res.json(r);}catch(e){res.status(500).json({error:e.message});}});
 if(require.main===module) app.listen(PORT,()=>console.log(`UTAR Campus Facilities chatbot running at http://localhost:${PORT}`));

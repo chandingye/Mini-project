@@ -10,7 +10,7 @@
 | Internal route calculation | Dijkstra over verified `campus_path` edges | No unverified path is invented |
 | Automatic pictures | Wikimedia Commons backend lookup | Includes source, creator and licence metadata where available |
 | No Gemini usage | Gemini API code and dependency removed | Rasa is the NLU provider; rules are only an outage fallback |
-| Module 4 price redirection | `MODULE4_URL` | Chatbot does not return price amounts |
+| Module 3 price redirection | `MODULE3_URL` | Chatbot does not return price amounts |
 
 ## Training data statement
 The Rasa corpus contains 400 author-created training examples across 17 intents and 124 separate synthetic validation examples. They are not real student conversations. No accuracy result is claimed until the user runs Rasa training and evaluation locally.
