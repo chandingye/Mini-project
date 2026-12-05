@@ -5,13 +5,15 @@
 | `module3_fees/` | Module 3 - Tuition Fees & Scholarship Information (Flask + MySQL + web UI) | Ho Guan Ting |
 | `module4_campus/` | Module 4 - Campus Facilities & Student Life (Node.js + Express + MySQL + Rasa NLU) | Chan Ding Ye |
 | `module6_chatbot/` | Module 6 - Main chatbot (Rasa) that links Module 3 and Module 4 | Ho Guan Ting & Chan Ding Ye |
+
 Each person edits only their own folder, so there are no merge conflicts.
 
 ## Ports
 | Service | Port |
 |---|---|
 | Module 3 Flask | 5000 |
-| Module 4 server | 5001 |
+| Module 4 Node.js server | 3000 |
+| Module 4 Rasa NLU | 5005 |
 | Rasa action server | 5055 |
 | Rasa chatbot (REST + WebSocket) | 5006 |
 | MySQL (XAMPP) | 3306 |
