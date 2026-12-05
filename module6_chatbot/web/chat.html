@@ -9,6 +9,8 @@
        Open this file in a browser, or serve the folder. Rasa address: window.RASA_URL below. -->
   <script>
     window.RASA_URL = window.RASA_URL || "http://localhost:5006";
+    // The module websites that the "Modules" list in the sidebar opens (in a new tab). Change them if a module moves.
+    window.MODULE_SITES = window.MODULE_SITES || { module3: "http://127.0.0.1:5000", module4: "http://localhost:3000" };
     // Colour mode before the page paints: saved choice, else the system setting
     (function () {
       var t = null;
@@ -83,6 +85,8 @@
     .nav-item.primary i { color: var(--blue); }
     .nav-item small { display: block; color: var(--faint); font-size: .72rem; line-height: 1.3; }
     .nav-item .tag { font-size: .64rem; font-weight: 700; letter-spacing: .06em; color: var(--blue); }
+    a.nav-item { text-decoration: none; color: inherit; }
+    .nav-item .tag i.ext { font-size: .7rem; color: var(--blue); vertical-align: -1px; }
     .side-label { padding: 14px 12px 6px; font-size: .74rem; font-weight: 600; color: var(--faint); letter-spacing: .02em; white-space: nowrap; }
     .history { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
     .history .nav-item { font-size: .86rem; padding: 7px 40px 7px 12px; }
@@ -231,14 +235,11 @@
       <button type="button" class="nav-item primary" id="newChat"><i class="ph ph-note-pencil"></i><span class="txt">New chat</span></button>
 
       <div class="side-label">Modules</div>
-      <!-- One entry per team module. data-ask is the question it sends: a general one, so the chatbot then asks
-           which programme / qualification (never a fixed example such as one programme). -->
-      <button type="button" class="nav-item" data-ask="What are the programme fees?"><i class="ph ph-receipt"></i>
-        <span class="txt"><span class="tag">MODULE 3</span><small>Fees, scholarships and aid</small></span></button>
-      <button type="button" class="nav-item" data-ask="Estimate my cost"><i class="ph ph-calculator"></i>
-        <span class="txt"><span class="tag">MODULE 3</span><small>Estimate my total cost</small></span></button>
-      <button type="button" class="nav-item" data-ask="What facilities are on campus?"><i class="ph ph-buildings"></i>
-        <span class="txt"><span class="tag">MODULE 4</span><small>Campus facilities and student life</small></span></button>
+      <!-- One entry per team module: opens that module's own website in a new tab (addresses: window.MODULE_SITES above) -->
+      <a class="nav-item" data-site="module3" data-path="/?skipintro" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
+        <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Fees, scholarships and aid</small></span></a>
+      <a class="nav-item" data-site="module4" data-path="/" target="_blank" rel="noopener" title="Open the Module 4 website"><i class="ph ph-buildings"></i>
+        <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus facilities and student life</small></span></a>
 
       <div class="side-label-row">
         <div class="side-label">Recent</div>
@@ -322,6 +323,10 @@
     ];
 
     // ---------- Saved chats (this browser only) ----------
+    // the sidebar's module links point at the module websites
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-site]"), function (a) {
+      a.href = String(window.MODULE_SITES[a.getAttribute("data-site")] || "").replace(/\/$/, "") + a.getAttribute("data-path");
+    });
     function store(k, v) { try { if (v === undefined) { return JSON.parse(localStorage.getItem(k) || "null"); } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
     var chats = store("mpChats") || [];   // [{id, title, msgs: [{who, html}]}], newest first
     var chat = null;
