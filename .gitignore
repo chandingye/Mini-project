@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+rasa-env/
+
+# Rasa (each person trains their own model: rasa train)
+.rasa/
+models/
+*.tar.gz
+
+# Secrets (API keys, database passwords)
+.env
+*.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

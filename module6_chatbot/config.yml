@@ -1,0 +1,29 @@
+# Rasa Open Source 3.6 - UTAR Fee & Scholarship chatbot (Team Mooncell Processor)
+recipe: default.v1
+language: en
+assistant_id: mooncell-utar-chatbot
+
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer            # also uses the programme lookup table in data/nlu.yml
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  - name: DIETClassifier
+    epochs: 100
+    constrain_similarities: true
+  - name: EntitySynonymMapper
+  - name: FallbackClassifier         # below this confidence the bot says it did not understand
+    threshold: 0.45
+    ambiguity_threshold: 0.08
+
+policies:
+  - name: MemoizationPolicy
+  - name: RulePolicy
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 100
+    constrain_similarities: true

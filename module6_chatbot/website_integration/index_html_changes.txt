@@ -1,0 +1,54 @@
+index.html 里为了接 Rasa 改动的 4 处（其余都没动）。
+另外要把 rasa-chat.js 放进 static 文件夹。
+
+==========================================================
+改动 1：加载 socket.io 和 rasa-chat.js
+位置：靠近文件下面那一排 <script src="..."> 里，放在 <script src="data.js"></script> 的前面
+==========================================================
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="rasa-chat.js"></script>
+  <script src="data.js"></script>
+
+
+==========================================================
+改动 2：首页的提示卡片也走 Rasa
+位置：搜索  document.getElementById("promptCards").addEventListener
+把里面最后的  ask(o.label, o.forced);  换成下面这段
+==========================================================
+      leaveWelcome();
+      if (!o.forced && window.RasaChat && RasaChat.enabled()) {
+        RasaChat.send(o.label, null, function () { ask(o.label, o.forced); });
+      } else { ask(o.label, o.forced); }
+    });
+
+
+==========================================================
+改动 3：打字发送时先问 Rasa
+位置：搜索  document.getElementById("askForm").addEventListener("submit"
+把这两行：
+      // While a button-driven estimate is in progress, keep using the built-in flow
+      if (aiAvailable && chat.mode !== "estimate") { askAI(q); } else { ask(q); }
+换成：
+==========================================================
+      // Rasa is the main chatbot. While a button-driven estimate is in progress, keep using the built-in flow.
+      // If Rasa is not running, the AI / built-in assistant answers instead.
+      if (chat.mode !== "estimate" && window.RasaChat && RasaChat.enabled()) {
+        RasaChat.send(q, null, function () { if (aiAvailable) { askAI(q); } else { ask(q); } });
+      } else if (aiAvailable && chat.mode !== "estimate") { askAI(q); } else { ask(q); }
+
+
+==========================================================
+改动 4：启动时初始化 Rasa
+位置：搜索  addMsg("bot", "Hi! I can tell you about tuition fees  的 *最后一处*
+（内容里有 "or use the buttons below."，在 askForm 的 submit 处理之后）
+在这一行的前面加一行：
+==========================================================
+    if (window.RasaChat) { RasaChat.init({ addMsg: addMsg, toHtml: aiToHtml }); }
+    addMsg("bot", "Hi! I can tell you about tuition fees, ... or use the buttons below.");
+    showOptions(idleOptions());
+
+
+==========================================================
+可选：Rasa 不在 localhost:5005 时，在 rasa-chat.js 的 <script> 前加
+==========================================================
+  <script>window.RASA_URL = "http://你的地址:5005";</script>

@@ -1,0 +1,662 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - hey there
+    - hello there
+    - hi bot
+    - yo
+    - greetings
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - see you later
+    - that is all
+    - thanks bye
+    - have a nice day
+    - talk to you later
+    - ok bye
+- intent: affirm
+  examples: |
+    - yes
+    - yep
+    - yeah
+    - sure
+    - of course
+    - ok
+    - okay
+    - correct
+    - that is right
+    - yes please
+    - sounds good
+    - go ahead
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - no thanks
+    - not really
+    - never
+    - i don't think so
+    - no i don't
+    - not now
+- intent: thanks
+  examples: |
+    - thanks
+    - thank you
+    - thank you so much
+    - thanks a lot
+    - many thanks
+    - cheers
+    - much appreciated
+    - great thanks
+- intent: bot_challenge
+  examples: |
+    - are you a bot
+    - are you a human
+    - am i talking to a robot
+    - am i talking to a real person
+    - is this a bot
+    - who are you
+    - what are you
+- intent: ask_help
+  examples: |
+    - what can you do
+    - help
+    - how can you help me
+    - what can i ask you
+    - what do you know
+    - what questions can you answer
+    - show me what you can do
+    - i need help
+    - how do i use this chatbot
+- intent: stop
+  examples: |
+    - never mind
+    - cancel
+    - stop
+    - forget it
+    - cancel that
+    - stop this
+    - start over
+    - i changed my mind
+    - let's start again
+    - reset
+- intent: ask_fee
+  examples: |
+    - how much is [Economics Global Economics](programme)
+    - how much is [Accounting](programme)
+    - how much is [Science Agricultural Science](programme)
+    - what is the fee for [Corporate Communication](programme)
+    - what is the fee for [Arts Journalism in Chinese Media](programme)
+    - what is the fee for [Software Engineering](programme)
+    - tuition fee of [Science Food Science](programme)
+    - tuition fee of [Sustainable Construction Management](programme)
+    - tuition fee of [Science in Mathematics](programme)
+    - how much does [Arts English Language](programme) cost
+    - how much does [Software Engineering - 2u2i Mode](programme) cost
+    - how much does [Data Science](programme) cost
+    - fees for [Arts](programme) for [domestic](student_type) students
+    - fees for [Software Engineering - 2u2i Mode](programme) for [Malaysian](student_type) students
+    - fees for [Technology in Electronic Systems](programme) for [international](student_type) students
+    - what is the [Technology in Electronic Systems](programme) fee for [foreign](student_type) students
+    - what is the [Strategic Communication](programme) fee for [domestic](student_type) students
+    - what is the [Building and Property Management](programme) fee for [Malaysian](student_type) students
+    - tell me the price of [Science Dietetics](programme)
+    - tell me the price of [Medical Science](programme)
+    - tell me the price of [Corporate Communication](programme)
+    - how expensive is [Technology in Industrial Management](programme)
+    - how expensive is [Technology in Electronic Systems](programme)
+    - how expensive is [Quantity Surveying](programme)
+    - what is the total fee of [Business Administration Entrepreneurship](programme)
+    - what is the total fee of [Science Biotechnology](programme)
+    - what is the total fee of [Technology in Industrial Management](programme)
+    - [Science Logistics and International Shipping](programme) fee
+    - [Educational Technology](programme) fee
+    - how much for [CS](programme) as a [domestic](student_type) student
+    - how much for [Chinese Studies](programme) as a [Malaysian](student_type) student
+    - how much for [Chinese Studies](programme) as a [foreign](student_type) student
+    - what is the tuition for [Electrical and Electronic Engineering](programme)
+    - what is the tuition for [Communication Public Relations](programme)
+    - what is the tuition for [Philosophy](programme)
+    - can you tell me the fees of [Business Administration Retail Management](programme)
+    - can you tell me the fees of [Educational Technology](programme)
+    - can you tell me the fees of [Business Administration Entrepreneurship](programme)
+    - i want to know the fee of [Science Biotechnology](programme)
+    - i want to know the fee of [Educational Technology](programme)
+    - i want to know the fee of [Finance](programme)
+    - how much do [Malaysian](student_type) students pay for [Educational Technology](programme)
+    - how much do [international](student_type) students pay for [Software Engineering](programme)
+    - how much do [Malaysian](student_type) students pay for [Software Engineering](programme)
+    - what does [Science Architecture](programme) cost in total
+    - what does [Science Dietetics](programme) cost in total
+    - what does [Chinese Studies](programme) cost in total
+    - fee for [Science Actuarial Science](programme)
+    - fee for [Data Science](programme)
+    - fee for [Communication Public Relations](programme)
+    - [Arts](programme) tuition fees
+    - [Science Logistics and International Shipping](programme) tuition fees
+    - [Electrical Engineering](programme) tuition fees
+    - how much is the tuition fee
+    - what are the fees
+    - i want to know the tuition fees
+    - what is the fee for [international](student_type) students
+    - what is the fee for [foreign](student_type) students
+    - how much is a degree at UTAR
+    - what are the programme fees
+    - how much is the fee
+    - tell me the tuition fees
+    - show me the fees
+- intent: ask_scholarships
+  examples: |
+    - what scholarships are available
+    - which scholarships can i get with [Foundation](qualification)
+    - which scholarships can i get with [Diploma](qualification)
+    - which scholarships can i get with [SPM](qualification)
+    - list all scholarships
+    - scholarships for [UEC](qualification) students
+    - scholarships for [Foundation](qualification) students
+    - scholarships for [Bachelor's degree](qualification) students
+    - do you have any scholarship for [Arts Graphic Design and Multimedia](programme)
+    - do you have any scholarship for [Chinese Studies](programme)
+    - do you have any scholarship for [Arts English Language](programme)
+    - tell me about the Top Achievers scholarship
+    - how do i apply for a scholarship
+    - is there any scholarship for [Malaysian](student_type) students
+    - is there any scholarship for [domestic](student_type) students
+    - show me the scholarships
+    - what scholarships does UTAR offer
+    - are there scholarships for [UEC](qualification) holders
+    - are there scholarships for [A-Level](qualification) holders
+    - are there scholarships for [STPM](qualification) holders
+    - what is the Top Achievers scholarship
+    - which scholarship gives 100 percent
+    - what scholarships are there
+    - tell me about scholarships
+    - scholarship information
+    - what are the scholarship requirements
+    - do you offer scholarships
+    - scholarships for [A-Level](qualification)
+    - scholarships for [A Levels](qualification)
+    - scholarships for [Foundation](qualification)
+    - which scholarships do not need an application
+    - what scholarships can i apply for
+- intent: ask_estimate
+  examples: |
+    - estimate my total cost
+    - how much will i pay in total
+    - i want to study [Science Biotechnology](programme), how much will i pay
+    - i want to study [Quantity Surveying](programme), how much will i pay
+    - i want to study [Arts](programme), how much will i pay
+    - i got [three](result) As in [A Levels](qualification), how much will [CS](programme) cost me
+    - i got [two](result) As in [A-Level](qualification), how much will [Medical Science](programme) cost me
+    - i got [two](result) As in [UEC](qualification), how much will [Science Chemistry](programme) cost me
+    - i am a [foreign](student_type) student with [5](result) As in [STPM](qualification)
+    - i am a [domestic](student_type) student with [5](result) As in [Diploma](qualification)
+    - i am a [international](student_type) student with [4](result) As in [UEC](qualification)
+    - calculate my fees after scholarship
+    - work out my cost for [Data Science](programme)
+    - work out my cost for [Strategic Communication](programme)
+    - can you estimate the cost for [Technology Construction Management](programme)
+    - can you estimate the cost for [Science Logistics and International Shipping](programme)
+    - can you estimate the cost for [Arts Graphic Design and Multimedia](programme)
+    - my family income is [80000](income), what will i pay for [Technology in Electronic Systems](programme)
+    - my family income is [RM50,001 to RM100,000](income), what will i pay for [Technology in Electronic Systems](programme)
+    - my family income is [Above RM100,000](income), what will i pay for [Nursing](programme)
+    - what scholarship can i get with [2](result) As in [Foundation](qualification)
+    - what scholarship can i get with [1](result) As in [UEC](qualification)
+    - what scholarship can i get with [4](result) As in [STPM](qualification)
+    - i scored [3](result) As in [Foundation](qualification) what scholarship do i get
+    - i scored [three](result) As in [A-Level](qualification) what scholarship do i get
+    - i scored [5](result) As in [Diploma](qualification) what scholarship do i get
+    - estimate the cost of [Software Engineering](programme) for a [local](student_type) student
+    - estimate the cost of [Technology in Industrial Management](programme) for a [Malaysian](student_type) student
+    - estimate the cost of [International Business](programme) for a [Malaysian](student_type) student
+    - how much will [Science Occupational Safety and Health with Environmental Health](programme) cost me after my scholarship
+    - how much will [Arts English Language](programme) cost me after my scholarship
+    - i have [5](result) As in [A-Level](qualification) and want to study [Science in Mathematics](programme)
+    - i have [5](result) As in [A Levels](qualification) and want to study [Philosophy](programme)
+    - i have [three](result) As in [A Levels](qualification) and want to study [Nursing](programme)
+    - i want to join [Chinese Studies](programme)
+    - i want to join [Arts Chinese Studies](programme)
+    - i want to join [Science Chemistry](programme)
+    - i am interested in [Chinese Medicine](programme)
+    - i am interested in [Technology Construction Management](programme)
+    - i am interested in [International Business](programme)
+    - i would like to apply for [Science Architecture](programme)
+    - i would like to apply for [Arts](programme)
+    - i would like to apply for [Science Logistics and International Shipping](programme)
+    - can i get a scholarship for [Arts Journalism in Chinese Media](programme)
+    - can i get a scholarship for [Building and Property Management](programme)
+    - can i get a scholarship for [International Business](programme)
+    - what is my net cost
+    - calculate my total cost
+    - estimate my fees
+    - i want a cost estimate
+    - help me work out how much i need to pay
+    - how much will i need to pay after scholarship
+    - i am [domestic](student_type) and got [1](result) As in [Foundation](qualification)
+    - i am [international](student_type) and got [4](result) As in [Foundation](qualification)
+    - i am [overseas](student_type) and got [2](result) As in [A-Level](qualification)
+    - i want to study [CS](programme) as a [foreign](student_type) student
+    - i want to study [Science Occupational Safety and Health with Environmental Health](programme) as a [Malaysian](student_type) student
+    - i want to study [Data Science](programme) as a [local](student_type) student
+    - what will i pay for [Science Chemistry](programme) with [3](result) As in [Diploma](qualification)
+    - what will i pay for [Software Engineering - 2u2i Mode](programme) with [3](result) As in [Diploma](qualification)
+    - what will i pay for [Software Engineering - 2u2i Mode](programme) with [1](result) As in [A-Level](qualification)
+    - which scholarship will i get and how much will i pay
+    - i have a CGPA of 3.7 in my diploma, how much will [Computer Science](programme) cost
+    - i have a CGPA of 3.7 in my diploma, how much will [Corporate Communication](programme) cost
+    - i have a CGPA of 3.7 in my diploma, how much will [Arts Journalism in Chinese Media](programme) cost
+    - i got 3.8 CGPA in [A Levels](qualification), what scholarship can i get
+    - i got 3.8 CGPA in [Foundation](qualification), what scholarship can i get
+    - i got 3.8 CGPA in [A-Level](qualification), what scholarship can i get
+- intent: ask_financial_aid
+  examples: |
+    - is there any financial aid
+    - tell me about the study grant
+    - i need financial help
+    - can i get help paying my fees
+    - do you have needs-based aid
+    - what is the study grant
+    - how do i apply for financial aid
+    - my family cannot afford the fees
+    - are there loans for students
+    - what financial support does UTAR give
+    - do you offer fee rebates
+    - financial assistance
+    - i need help with my tuition fees
+    - what is the sibling alumni grant
+    - fee rebate for international students
+    - how can i pay less for my studies
+    - what about PTPTN
+    - is there any financial aid for poor students
+    - tell me about financial aid
+- intent: ask_facilities
+  examples: |
+    - where is the library
+    - does UTAR have a hostel
+    - what sports facilities are there
+    - is there a gym
+    - where can i eat on campus
+    - do you have a swimming pool
+    - tell me about campus facilities
+    - is there parking on campus
+    - what is the wifi like
+    - are there labs for engineering students
+    - is there a clinic on campus
+    - how do i get to the campus
+    - what facilities does the Kampar campus have
+    - what facilities are at Sungai Long
+    - do you have accommodation for students
+    - is there a canteen
+    - where do students stay
+    - is there a bus to the campus
+    - what is the campus like
+- intent: ask_student_life
+  examples: |
+    - what clubs can i join
+    - are there student societies
+    - how is student life at UTAR
+    - what events are there for students
+    - tell me about orientation
+    - is there a student union
+    - what activities can students join
+    - are there sports clubs
+    - what is it like to study at UTAR
+    - do students have cultural activities
+    - can i join volunteer activities
+    - how do i make friends at university
+    - what happens during orientation week
+    - are there student exchange programmes
+    - what societies are at Sungai Long
+    - what is campus life like
+- intent: inform
+  examples: |
+    - [SPM](qualification)
+    - [UEC](qualification)
+    - [Diploma](qualification)
+    - i took [Diploma](qualification)
+    - i took [STPM](qualification)
+    - i took [Bachelor's degree](qualification)
+    - i took [A-Level](qualification)
+    - i did [A-Level](qualification)
+    - i did [Diploma](qualification)
+    - i did [Bachelor's degree](qualification)
+    - my qualification is [STPM](qualification)
+    - my qualification is [Foundation](qualification)
+    - my qualification is [A-Level](qualification)
+    - [domestic](student_type)
+    - [international](student_type)
+    - [Malaysian](student_type)
+    - i am [international](student_type)
+    - i am [local](student_type)
+    - i am [domestic](student_type)
+    - i'm a [local](student_type) student
+    - i'm a [domestic](student_type) student
+    - [domestic](student_type) student
+    - [international](student_type) student
+    - [foreign](student_type) student
+    - [Malaysian](student_type) student
+    - [2](result)
+    - [1](result)
+    - [two](result)
+    - [three](result) As
+    - [3](result) As
+    - [5](result) As
+    - i got [three](result) As
+    - i got [4](result) As
+    - i got [two](result) As
+    - [1](result) A's
+    - [3](result) A's
+    - [three](result) A's
+    - [5](result) A's
+    - my CGPA is [1](result)
+    - my CGPA is [two](result)
+    - my CGPA is [2](result)
+    - [30000](income)
+    - [80000](income)
+    - [RM 60,000](income)
+    - my family income is [30000](income)
+    - my family income is [80000](income)
+    - my family income is [Above RM100,000](income)
+    - my family income is [Up to RM50,000](income)
+    - household income is [RM120,000](income)
+    - household income is [45000](income)
+    - household income is [Up to RM50,000](income)
+    - about [Above RM100,000](income)
+    - about [RM50,001 to RM100,000](income)
+    - about [30000](income)
+    - [Technology in Industrial Management](programme)
+    - [Medical Science](programme)
+    - [Building and Property Management](programme)
+    - [Sustainable Construction Management](programme)
+    - i want [Building and Property Management](programme)
+    - i want [Economics Global Economics](programme)
+    - i want [Communication Public Relations](programme)
+    - i want [Arts Chinese Studies](programme)
+    - i am interested in [Philosophy](programme)
+    - i am interested in [Quantity Surveying](programme)
+    - i am interested in [Engineering in Electronic Systems](programme)
+    - i am interested in [Electrical Engineering](programme)
+    - [Mathematics](programme) please
+    - [Arts Game Design](programme) please
+    - [Science Dietetics](programme) please
+    - [Electrical Engineering](programme) please
+    - it is [Science Occupational Safety and Health with Environmental Health](programme)
+    - it is [Accounting](programme)
+    - it is [CS](programme)
+    - it is [Science Applied Mathematics with Computing](programme)
+    - the programme is [Business Administration](programme)
+    - the programme is [Quantity Surveying](programme)
+    - the programme is [Medical Science](programme)
+    - the programme is [Arts Game Design](programme)
+    - 3.5
+    - 3.75
+    - 2.9
+    - 4.0
+    - 3.2 CGPA
+    - less than 50k
+    - below 50000
+    - above 100k
+    - between 50k and 100k
+    - my income is 45k
+    - we earn about 70000 a year
+- lookup: programme
+  examples: |
+    - Bachelor of Computer Science (Honours)
+    - Computer Science
+    - Foundation in Science
+    - Science
+    - Bachelor of Technology (Honours) in Electronic Systems
+    - Technology in Electronic Systems
+    - Bachelor of Telecommunications Engineering with Honours
+    - Telecommunications Engineering
+    - Bachelor of Accounting (Honours)
+    - Accounting
+    - Bachelor of Civil Engineering (Environmental) with Honours
+    - Civil Engineering (Environmental)
+    - Bachelor of Business Administration (Honours)
+    - Business Administration
+    - Bachelor of Business Administration (Honours) Banking and Finance
+    - Business Administration Banking and Finance
+    - Bachelor of Business Administration (Honours) Entrepreneurship
+    - Business Administration Entrepreneurship
+    - Bachelor of Business Administration (Honours) with Healthcare Management
+    - Business Administration with Healthcare Management
+    - Bachelor in Logistics and Supply Chain Management (Honours)
+    - Logistics and Supply Chain Management
+    - Bachelor of Business Administration (Honours) Retail Management
+    - Business Administration Retail Management
+    - Bachelor of Business Administration (Honours) (Risk Management)
+    - Business Administration (Risk Management)
+    - Bachelor of Business Administration (Honours) (Tourism Destination Marketing)
+    - Business Administration (Tourism Destination Marketing)
+    - Bachelor of Commerce (Honours) Accounting
+    - Commerce Accounting
+    - Bachelor in Financial Economics Analytics (Honours)
+    - Financial Economics Analytics
+    - Bachelor of Economics (Honours) Global Economics
+    - Economics Global Economics
+    - Bachelor of Finance (Honours)
+    - Finance
+    - Bachelor of Finance (Financial Technology) with Honours
+    - Finance (Financial Technology)
+    - Bachelor of International Business (Honours)
+    - International Business
+    - Bachelor of Marketing (Honours)
+    - Marketing
+    - Bachelor of Science (Honours) Logistics and International Shipping
+    - Science Logistics and International Shipping
+    - Bachelor of Arts (Honours) Applied Chinese Language
+    - Arts Applied Chinese Language
+    - Bachelor of Arts (Honours) Chinese Studies
+    - Arts Chinese Studies
+    - Bachelor of Arts (Honours) Digital Animation
+    - Arts Digital Animation
+    - Bachelor of Education in Teaching English as a Second Language (TESL) with Honours
+    - Education in Teaching English as a Second Language (TESL)
+    - Bachelor of Arts (Honours) English Language
+    - Arts English Language
+    - Bachelor of Arts (Honours) Game Design
+    - Arts Game Design
+    - Bachelor of Arts (Honours) Graphic Design and Multimedia
+    - Arts Graphic Design and Multimedia
+    - Bachelor of Arts (Honours) Journalism in Chinese Media
+    - Arts Journalism in Chinese Media
+    - Bachelor of Communication (Honours) Advertising
+    - Communication Advertising
+    - Bachelor of Communication (Honours) Broadcasting
+    - Communication Broadcasting
+    - Bachelor of Communication (Honours) Journalism
+    - Communication Journalism
+    - Bachelor of Communication (Honours) Public Relations
+    - Communication Public Relations
+    - Bachelor in Corporate Communication (Honours)
+    - Corporate Communication
+    - Bachelor of Early Childhood Education (Honours)
+    - Early Childhood Education
+    - Bachelor in Creative Media (Honours)
+    - Creative Media
+    - Bachelor of Science (Honours) Game Development
+    - Science Game Development
+    - Bachelor of Social Science (Honours) Guidance and Counselling
+    - Social Science Guidance and Counselling
+    - Bachelor of Social Science (Honours) Psychology
+    - Social Science Psychology
+    - Bachelor of Chinese Medicine (Honours)
+    - Chinese Medicine
+    - Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)
+    - Medicine and Bachelor of Surgery (M.B.B.S.)
+    - Bachelor of Nursing (Honours)
+    - Nursing
+    - Bachelor of Physiotherapy (Honours)
+    - Physiotherapy
+    - Bachelor of Science (Honours) Agricultural Science
+    - Science Agricultural Science
+    - Bachelor of Science (Honours) Biochemistry
+    - Science Biochemistry
+    - Bachelor of Science (Honours) Biomedical Science
+    - Science Biomedical Science
+    - Bachelor of Science (Honours) Biotechnology
+    - Science Biotechnology
+    - Bachelor of Science (Honours) Chemistry
+    - Science Chemistry
+    - Bachelor of Science (Honours) Dietetics
+    - Science Dietetics
+    - Bachelor of Science (Honours) Occupational Safety and Health with Environmental Health
+    - Science Occupational Safety and Health with Environmental Health
+    - Bachelor of Science (Honours) Food Science
+    - Science Food Science
+    - Bachelor of Plantation Technology (Management) with Honours
+    - Plantation Technology (Management)
+    - Bachelor of Information Systems (Honours) (Business Information Systems)
+    - Information Systems (Business Information Systems)
+    - Bachelor of Information Systems (Honours) (Digital Economy Technology)
+    - Information Systems (Digital Economy Technology)
+    - Bachelor of Information Systems (Honours) (Information Systems Engineering)
+    - Information Systems (Information Systems Engineering)
+    - Bachelor of Information Technology (Honours) (Communications and Networking)
+    - Information Technology (Communications and Networking)
+    - Bachelor of Information Technology (Honours) (Computer Engineering)
+    - Information Technology (Computer Engineering)
+    - Bachelor of Information Technology (Honours) (Industrial Intelligent Systems)
+    - Information Technology (Industrial Intelligent Systems)
+    - Bachelor of Science (Honours) Actuarial Science
+    - Science Actuarial Science
+    - Bachelor of Science (Honours) Applied Mathematics with Computing
+    - Science Applied Mathematics with Computing
+    - Bachelor of Science (Honours) Financial Mathematics
+    - Science Financial Mathematics
+    - Bachelor of Software Engineering (Honours)
+    - Software Engineering
+    - Bachelor of Software Engineering (Honours) - 2u2i Mode
+    - Software Engineering - 2u2i Mode
+    - Bachelor of Science (Honours) Statistical Computing and Decision Analytics
+    - Science Statistical Computing and Decision Analytics
+    - Bachelor of Biomedical Engineering with Honours
+    - Biomedical Engineering
+    - Bachelor of Building and Property Management (Honours)
+    - Building and Property Management
+    - Bachelor of Chemical Engineering with Honours
+    - Chemical Engineering
+    - Bachelor of Chemical Engineering (Process) with Honours
+    - Chemical Engineering (Process)
+    - Bachelor of Civil Engineering with Honours
+    - Civil Engineering
+    - Bachelor of Electrical and Electronic Engineering with Honours
+    - Electrical and Electronic Engineering
+    - Bachelor of Electronics Engineering with Honours
+    - Electronics Engineering
+    - Bachelor of Engineering (Honours) Industrial Engineering
+    - Engineering Industrial Engineering
+    - Bachelor of Materials Engineering with Honours
+    - Materials Engineering
+    - Bachelor of Mechanical Engineering with Honours
+    - Mechanical Engineering
+    - Bachelor of Mechatronics Engineering with Honours
+    - Mechatronics Engineering
+    - Bachelor of Technology (Honours) in Industrial Management
+    - Technology in Industrial Management
+    - Bachelor of Science (Honours) Architecture
+    - Science Architecture
+    - Bachelor of Science (Honours) Physics
+    - Science Physics
+    - Bachelor in Quantity Surveying with Honours
+    - Quantity Surveying
+    - Bachelor of Technology (Honours) Construction Management
+    - Technology Construction Management
+    - Foundation in Arts
+    - Arts
+    - Postgraduate Diploma in Data Science
+    - Master of Business Administration (Corporate Management)
+    - Business Administration (Corporate Management)
+    - Master in Data Science
+    - Data Science
+    - Master of Environmental Technology
+    - Environmental Technology
+    - Master of Sustainable Construction Management
+    - Sustainable Construction Management
+    - Master of Strategic Communication
+    - Strategic Communication
+    - Master of Engineering in Electronic Systems
+    - Engineering in Electronic Systems
+    - Master of Industrial and Organisational Psychology
+    - Industrial and Organisational Psychology
+    - Master of Architecture
+    - Architecture
+    - Master of Business Administration
+    - Master of Business Administration (Corporate Governance)
+    - Business Administration (Corporate Governance)
+    - Master of Civil Engineering
+    - Master in Electrical Engineering
+    - Electrical Engineering
+    - Master of Mechanical Engineering
+    - Master of Mathematics
+    - Mathematics
+    - Master of Project Management
+    - Project Management
+    - Master of Real Estate Development
+    - Real Estate Development
+    - Master of Physiotherapy (Sports)
+    - Physiotherapy (Sports)
+    - Master of Educational Technology
+    - Educational Technology
+    - Master of Chinese Studies
+    - Chinese Studies
+    - Master of Arts (Communication)
+    - Arts (Communication)
+    - Master of Engineering Science
+    - Engineering Science
+    - Master of Philosophy
+    - Philosophy
+    - Master of Philosophy (Social Science)
+    - Philosophy (Social Science)
+    - Master of Science
+    - Master of Science (Computer Science)
+    - Science (Computer Science)
+    - Master of Science in Mathematics
+    - Science in Mathematics
+    - Master of Science in Biological Science
+    - Science in Biological Science
+    - Master of Arts (Chinese Studies)
+    - Arts (Chinese Studies)
+    - Master of Communication
+    - Communication
+    - Master of Medical Science
+    - Medical Science
+    - Master of Science (NEC 0530 Physical Science)
+    - Science (NEC 0530 Physical Science)
+    - Master of Science (NEC 0540 Mathematics & Statistics)
+    - Science (NEC 0540 Mathematics & Statistics)
+    - Master of Medical Science (Chinese Medicine)
+    - Medical Science (Chinese Medicine)
+    - Doctor of Philosophy
+    - Doctor of Philosophy (Computer Science)
+    - Doctor of Philosophy (Economics)
+    - Doctor of Philosophy (Engineering)
+    - Doctor of Philosophy (Mathematics)
+    - Doctor of Philosophy (Science)
+    - Doctor of Philosophy (Social Science)
+    - Doctor of Philosophy in Biological Science
+    - Doctor of Philosophy (Chinese Medicine)
+    - Doctor of Philosophy (Chinese Studies)
+    - Doctor of Philosophy (Creative Arts)
+    - Doctor of Philosophy (Education)
+    - Doctor of Philosophy (Medical Science)
+    - Doctor of Philosophy (NEC 0540 Mathematics & Statistics)
+    - Doctor of Philosophy (Science) NEC 0530 Physical Science
+    - CS
+    - computer science
+    - accounting
+    - software engineering
+    - business administration

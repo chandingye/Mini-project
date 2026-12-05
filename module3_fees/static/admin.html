@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - UTAR Fees &amp; Scholarships</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
+  <link href="theme.css" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    #listBody td:first-child, #listBody td:last-child { white-space: nowrap; }
+    #listBody td:nth-child(2) { min-width: 220px; }
+    /* Edit / Delete stay visible at the right edge while the table scrolls sideways */
+    #listBody td:last-child, #listHead th:last-child {
+      position: sticky; right: 0; background: var(--app-surface);
+      box-shadow: -8px 0 8px -8px rgba(24, 38, 66, .18);
+    }
+    #listHead th:last-child { background: var(--app-surface-2); }
+    #formCard .panel-title { margin-bottom: 1.25rem; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container inner">
+      <a class="brand" href="/admin">
+        <span class="brand-mark"><i class="ph ph-database" aria-hidden="true"></i></span>
+        <span>
+          <span class="brand-title d-block">Admin: data entry</span>
+          <span class="brand-sub">Programmes, fees and scholarship rules in MySQL</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn sound-toggle" aria-label="Turn interface sounds off" title="Sounds on">
+          <i class="ph ph-speaker-high" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch light or dark mode" title="Switch light or dark mode">
+          <i class="ph ph-moon" aria-hidden="true"></i>
+        </button>
+        <a href="/" class="header-link"><i class="ph ph-arrow-left" aria-hidden="true"></i><span class="d-none d-sm-inline">Student page</span></a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Admin sections">
+    <div class="container">
+      <ul class="nav" id="tabs">
+        <li class="nav-item"><button class="nav-link active" data-tab="programmes" type="button"><i class="ph ph-books" aria-hidden="true"></i>Programmes</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="scholarships" type="button"><i class="ph ph-medal" aria-hidden="true"></i>Scholarship rules</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="files" type="button"><i class="ph ph-file-arrow-up" aria-hidden="true"></i>JSON file</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container page">
+    <div id="message" class="alert d-none" role="alert"></div>
+
+    <!-- Programmes and scholarships: a table and a form -->
+    <section id="tab-records">
+      <div class="panel mb-4" id="formCard" hidden>
+        <div class="panel-body">
+          <h2 class="panel-title" id="formTitle"></h2>
+          <form id="recordForm" novalidate>
+            <div class="row g-3" id="formFields"></div>
+            <div class="mt-4 d-flex gap-2">
+              <button type="submit" class="btn btn-primary"><i class="ph ph-floppy-disk me-1" aria-hidden="true"></i>Save</button>
+              <button type="button" class="btn btn-outline-secondary" id="cancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-body">
+          <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+            <h2 class="panel-title mb-0" id="listTitle"></h2>
+            <button class="btn btn-primary" id="newBtn" type="button"><i class="ph ph-plus me-1" aria-hidden="true"></i>Add new</button>
+          </div>
+          <div class="table-scroll">
+            <table class="table table-hover align-middle">
+              <thead id="listHead"></thead>
+              <tbody id="listBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- File handling -->
+    <section id="tab-files" hidden>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="panel h-100">
+            <div class="panel-body">
+              <h2 class="panel-title"><i class="ph ph-download-simple" aria-hidden="true"></i>Save to a JSON file</h2>
+              <p class="text-muted">Downloads all Module 3 data from MySQL as one JSON file in the team's shared format.</p>
+              <a class="btn btn-primary" href="/api/export">Download JSON</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="panel h-100">
+            <div class="panel-body">
+              <h2 class="panel-title"><i class="ph ph-upload-simple" aria-hidden="true"></i>Load from a JSON file</h2>
+              <p class="text-muted">Reads a JSON file with a <code>module3</code> section and saves it into MySQL. Records with the same ID are replaced. If one record is not valid, nothing is saved.</p>
+              <label class="form-label" for="importFile">JSON file</label>
+              <input type="file" class="form-control mb-3" id="importFile" accept=".json,application/json">
+              <button class="btn btn-primary" id="importBtn" type="button">Import file</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container inner">
+      <span>This admin page has no login because it only runs on the local computer.</span>
+      <span>Prototype &middot; Mooncell Processor</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      function icon() {
+        var dark = document.documentElement.getAttribute("data-bs-theme") === "dark";
+        btn.innerHTML = '<i class="ph ' + (dark ? "ph-sun" : "ph-moon") + '" aria-hidden="true"></i>';
+      }
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-bs-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        icon();
+      });
+      icon();
+    })();
+  </script>
+  <script src="sounds.js"></script>
+
+<script>
+(function () {
+  // The fields of each record type. "path" uses a dot for the nested source object.
+  var schemas = {
+    programmes: {
+      title: "Programmes", idKey: "programmeId", api: "/api/programmes/",
+      columns: ["programmeId", "name", "level", "category", "campus", "totalFeeLocalRm", "totalFeeIntl"],
+      heads:   ["ID", "Programme", "Level", "Faculty / category", "Campus", "Local fee (RM)", "Intl fee"],
+      fields: [
+        { path: "programmeId", label: "Programme ID", type: "text", required: true, help: "For example P200", col: 3, key: true },
+        { path: "name", label: "Programme name", type: "text", required: true, col: 9 },
+        { path: "level", label: "Level", type: "select", options: ["Bachelor", "Foundation", "Postgraduate"], required: true, col: 3 },
+        { path: "category", label: "Faculty / category", type: "text", help: "Faculty for Foundation/Bachelor; e.g. Masters by Coursework for Postgraduate", col: 9 },
+        { path: "campus", label: "Campus", type: "list", required: true, help: "Separate with /", col: 5 },
+        { path: "durationYears", label: "Length (years)", type: "number", required: true, step: "0.1", col: 4 },
+        { path: "totalFeeLocalRm", label: "Local fee (RM)", type: "number", required: true, col: 4 },
+        { path: "fixedFeesRm", label: "Fixed fees (RM)", type: "number", required: true, col: 4 },
+        { path: "totalFeeIntl", label: "International fee", type: "number", col: 4 },
+        { path: "intlCurrency", label: "Currency", type: "text", col: 3 },
+        { path: "intakes", label: "Intakes", type: "list", help: "For example Feb/Jun/Nov", col: 5 },
+        { path: "feeNote", label: "Fee note", type: "textarea", col: 12 },
+        { path: "source.url", label: "Source link", type: "text", col: 6 },
+        { path: "source.dateAccessed", label: "Date accessed", type: "date", col: 3 },
+        { path: "source.type", label: "Source type", type: "select", options: ["official", "third_party"], col: 3 },
+        { path: "source.status", label: "Status", type: "text", col: 12 }
+      ]
+    },
+    scholarships: {
+      title: "Scholarship rules", idKey: "ruleId", api: "/api/scholarships/",
+      columns: ["ruleId", "name", "appliesTo", "qualification", "minValue", "maxValue", "awardValue", "autoAwarded"],
+      heads:   ["ID", "Scholarship", "Applies to", "Qualification", "Min", "Max", "Award", "Automatic"],
+      fields: [
+        { path: "ruleId", label: "Rule ID", type: "text", required: true, help: "For example S062", col: 3, key: true },
+        { path: "name", label: "Scholarship name", type: "text", required: true, col: 9 },
+        { path: "appliesTo", label: "Applies to", type: "text", required: true, help: "Foundation, Undergraduate (except MK FMHS), Undergraduate (MK FMHS, except M.B.B.S.), Undergraduate (M.B.B.S. only), Postgraduate, or a combination such as Foundation/Undergraduate", col: 6 },
+        { path: "qualification", label: "Qualification", type: "text", required: true, help: "SPM, O-Level, STPM, A-Level, UEC, Foundation/Diploma, family_link, UTAR alumni or Any", col: 6 },
+        { path: "metric", label: "Metric", type: "text", required: true, help: "A_count or CGPA for result-based rules, otherwise who it is for", col: 4 },
+        { path: "minValue", label: "Minimum value", type: "number", step: "any", col: 4 },
+        { path: "maxValue", label: "Maximum value", type: "number", step: "any", col: 4 },
+        { path: "incomeCapRm", label: "Income limit per year (RM)", type: "number", col: 4 },
+        { path: "citizenship", label: "Citizenship", type: "select", options: ["unspecified", "Malaysian", "International"], required: true, col: 4 },
+        { path: "awardType", label: "Award type", type: "select", options: ["percent_tuition", "fixed_rm", "percent_rebate", "varies"], required: true, col: 4 },
+        { path: "awardValue", label: "Award value", type: "number", step: "any", help: "Percent or RM; for 'varies' the maximum percent", col: 4 },
+        { path: "autoAwarded", label: "Given automatically?", type: "bool", help: "No = students must apply (not counted in the estimate total)", col: 4 },
+        { path: "application", label: "How / when to apply", type: "text", col: 8 },
+        { path: "conditions", label: "Conditions", type: "textarea", col: 12 },
+        { path: "source.url", label: "Source link", type: "text", col: 6 },
+        { path: "source.dateAccessed", label: "Date accessed", type: "date", col: 3 },
+        { path: "source.type", label: "Source type", type: "select", options: ["official", "third_party"], col: 3 },
+        { path: "source.status", label: "Status", type: "text", col: 12 }
+      ]
+    }
+  };
+
+  var data = { programmes: [], scholarships: [] };
+  var current = "programmes";
+  var editingId = null;      // null means a new record
+
+  var messageEl = document.getElementById("message");
+  function say(text, kind) {
+    messageEl.textContent = text;
+    messageEl.className = "alert alert-" + kind;
+  }
+  function clearMessage() { messageEl.className = "alert d-none"; }
+
+  function getPath(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o == null ? null : o[k]; }, obj);
+  }
+  function setPath(obj, path, value) {
+    var parts = path.split(".");
+    var o = obj;
+    for (var i = 0; i < parts.length - 1; i++) { o[parts[i]] = o[parts[i]] || {}; o = o[parts[i]]; }
+    o[parts[parts.length - 1]] = value;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Opened as a file (file://.../admin.html) there is no server: "/" would mean the root of the drive,
+  // so the links point at the files next to this one, and saving needs Flask (python app.py).
+  var fileMode = location.protocol === "file:";
+  if (fileMode) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="/"]'), function (a) { a.setAttribute("href", "index.html"); });
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="/admin"]'), function (a) { a.setAttribute("href", "admin.html"); });
+  }
+
+  function load() {
+    if (fileMode) {
+      say("The admin page reads and saves the data in MySQL, so it needs the server. Run python app.py and open http://127.0.0.1:5000/admin", "warning");
+      return Promise.resolve();
+    }
+    return fetch("/api/data")
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j.error || "HTTP " + r.status); } return j; }); })
+      .then(function (j) {
+        data.programmes = j.module3.programmes;
+        data.scholarships = j.module3.scholarships;
+        drawList();
+      })
+      .catch(function (e) { say("Could not load the data: " + e.message, "danger"); });
+  }
+
+  function cell(value) {
+    if (Array.isArray(value)) { return esc(value.join(" / ")); }
+    if (typeof value === "boolean") { return value ? "Yes" : "No"; }
+    return value == null ? "" : esc(value);
+  }
+
+  function drawList() {
+    var s = schemas[current];
+    document.getElementById("listTitle").textContent = s.title + " (" + data[current].length + ")";
+    document.getElementById("listHead").innerHTML =
+      "<tr>" + s.heads.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "<th></th></tr>";
+    document.getElementById("listBody").innerHTML = data[current].map(function (rec) {
+      var id = rec[s.idKey];
+      return "<tr>" + s.columns.map(function (c) { return "<td>" + cell(rec[c]) + "</td>"; }).join("") +
+        '<td class="text-nowrap text-end">' +
+        '<button class="btn btn-sm btn-outline-primary me-1" data-edit="' + esc(id) + '" type="button">Edit</button>' +
+        '<button class="btn btn-sm btn-outline-danger" data-delete="' + esc(id) + '" type="button">Delete</button></td></tr>';
+    }).join("");
+  }
+
+  function openForm(record) {
+    var s = schemas[current];
+    editingId = record ? record[s.idKey] : null;
+    document.getElementById("formTitle").textContent = (record ? "Edit " : "Add new ") + (current === "programmes" ? "programme" : "scholarship rule");
+    document.getElementById("formFields").innerHTML = s.fields.map(function (f, i) {
+      var value = record ? getPath(record, f.path) : "";
+      if (Array.isArray(value)) { value = value.join("/"); }
+      if (value == null) { value = ""; }
+      var id = "f" + i;
+      var input;
+      if (f.type === "bool") {
+        var yes = !(record && getPath(record, f.path) === false);
+        input = '<select class="form-select" id="' + id + '"><option' + (yes ? " selected" : "") + '>Yes</option><option' + (yes ? "" : " selected") + ">No</option></select>";
+      } else if (f.type === "select") {
+        input = '<select class="form-select" id="' + id + '">' + (f.required ? "" : '<option value=""></option>') +
+          f.options.map(function (o) { return '<option' + (o === value ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>";
+      } else if (f.type === "textarea") {
+        input = '<textarea class="form-control" rows="2" id="' + id + '">' + esc(value) + "</textarea>";
+      } else {
+        var t = f.type === "number" ? "number" : (f.type === "date" ? "date" : "text");
+        var disabled = f.key && record ? " disabled" : "";
+        input = '<input class="form-control" id="' + id + '" type="' + t + '"' + (f.step ? ' step="' + f.step + '"' : "") +
+          ' value="' + esc(value) + '"' + disabled + ">";
+      }
+      return '<div class="col-md-' + f.col + '"><label class="form-label" for="' + id + '">' + f.label +
+        (f.required ? ' <span class="text-danger">*</span>' : "") + "</label>" + input +
+        (f.help ? '<div class="form-text">' + f.help + "</div>" : "") +
+        '<div class="invalid-feedback"></div></div>';
+    }).join("");
+    document.getElementById("formCard").hidden = false;
+    document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function closeForm() { document.getElementById("formCard").hidden = true; editingId = null; }
+
+  // Read the form into a record and check it before sending
+  function readForm() {
+    var s = schemas[current];
+    var record = {};
+    var ok = true;
+    s.fields.forEach(function (f, i) {
+      var el = document.getElementById("f" + i);
+      var raw = el.value.trim();
+      var box = el.parentNode.querySelector(".invalid-feedback");
+      var error = "";
+      var value = raw;
+      if (f.required && raw === "") { error = f.label + " is required."; }
+      else if (f.type === "bool") { value = raw === "Yes"; }
+      else if (f.type === "number" && raw !== "") {
+        value = Number(raw);
+        if (isNaN(value) || value < 0) { error = f.label + " must be a number that is not negative."; }
+      } else if (f.type === "number") { value = null; }
+      else if (f.type === "list") { value = raw === "" ? null : raw.split("/").map(function (x) { return x.trim(); }).filter(Boolean); }
+      else if (raw === "") { value = null; }
+      if (f.key && !error && editingId === null && data[current].some(function (r) { return r[s.idKey] === raw; })) {
+        error = "This ID already exists. Use Edit to change it.";
+      }
+      el.classList.toggle("is-invalid", error !== "");
+      box.textContent = error;
+      if (error) { ok = false; }
+      setPath(record, f.path, value);
+    });
+    return ok ? record : null;
+  }
+
+  function send(url, options) {
+    return fetch(url, options).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) { throw new Error(j.error || "HTTP " + r.status); }
+        return j;
+      });
+    });
+  }
+
+  document.getElementById("recordForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var record = readForm();
+    if (!record) { say("Please fix the fields marked in red.", "warning"); return; }
+    var s = schemas[current];
+    var id = record[s.idKey];
+    send(s.api + encodeURIComponent(id), {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record)
+    }).then(function () {
+      say("Saved " + id + ".", "success");
+      if (window.UISound) { UISound.play("petal"); }
+      closeForm();
+      return load();
+    }).catch(function (err) { say("Could not save: " + err.message, "danger"); });
+  });
+
+  document.getElementById("listBody").addEventListener("click", function (e) {
+    var s = schemas[current];
+    var editId = e.target.getAttribute("data-edit");
+    var delId = e.target.getAttribute("data-delete");
+    if (editId) {
+      clearMessage();
+      openForm(data[current].find(function (r) { return r[s.idKey] === editId; }));
+    } else if (delId) {
+      if (!window.confirm("Delete " + delId + "?")) { return; }
+      send(s.api + encodeURIComponent(delId), { method: "DELETE" })
+        .then(function () { say("Deleted " + delId + ".", "success"); return load(); })
+        .catch(function (err) { say("Could not delete: " + err.message, "danger"); });
+    }
+  });
+
+  document.getElementById("newBtn").addEventListener("click", function () { clearMessage(); openForm(null); });
+  document.getElementById("cancelBtn").addEventListener("click", closeForm);
+
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var tab = e.target.getAttribute("data-tab");
+    if (!tab) { return; }
+    clearMessage();
+    closeForm();
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs .nav-link"), function (b) {
+      b.classList.toggle("active", b === e.target);
+    });
+    var files = tab === "files";
+    document.getElementById("tab-files").hidden = !files;
+    document.getElementById("tab-records").hidden = files;
+    if (!files) { current = tab; drawList(); }
+  });
+
+  document.getElementById("importBtn").addEventListener("click", function () {
+    var file = document.getElementById("importFile").files[0];
+    if (!file) { say("Please choose a JSON file first.", "warning"); return; }
+    var form = new FormData();
+    form.append("file", file);
+    send("/api/import", { method: "POST", body: form })
+      .then(function (j) {
+        say("Imported " + j.programmes + " programmes and " + j.scholarships + " scholarship rules.", "success");
+        if (window.UISound) { UISound.play("petal"); }
+        return load();
+      })
+      .catch(function (err) { say("Import failed: " + err.message, "danger"); });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

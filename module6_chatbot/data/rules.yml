@@ -1,0 +1,126 @@
+version: "3.1"
+
+rules:
+- rule: Greet
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Thanks
+  steps:
+    - intent: thanks
+    - action: utter_thanks
+
+- rule: Bot challenge
+  steps:
+    - intent: bot_challenge
+    - action: utter_iamabot
+
+- rule: Help
+  steps:
+    - intent: ask_help
+    - action: utter_help
+
+- rule: Fallback
+  steps:
+    - intent: nlu_fallback
+    - action: utter_default
+
+- rule: Fee question
+  steps:
+    - intent: ask_fee
+    - action: action_programme_fee
+
+- rule: Answer a fee question after asking which programme
+  condition:
+    - slot_was_set:
+        - pending_intent: fee
+  steps:
+    - intent: inform
+    - action: action_programme_fee
+
+- rule: Scholarship question
+  steps:
+    - intent: ask_scholarships
+    - action: action_list_scholarships
+
+- rule: Financial aid question
+  steps:
+    - intent: ask_financial_aid
+    - action: action_financial_aid
+
+- rule: Module 4 facilities question
+  steps:
+    - intent: ask_facilities
+    - action: action_module4_answer
+
+- rule: Module 4 student life question
+  steps:
+    - intent: ask_student_life
+    - action: action_module4_answer
+
+# ---- the cost estimate form ----
+- rule: Start the estimate form
+  steps:
+    - intent: ask_estimate
+    - action: estimate_form
+    - active_loop: estimate_form
+
+- rule: Finish the estimate form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - action: estimate_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_estimate_cost
+
+- rule: Stop the form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - intent: stop
+    - action: action_deactivate_loop
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: utter_cancelled
+
+- rule: Stop anytime
+  steps:
+    - intent: stop
+    - action: utter_cancelled
+
+# questions asked in the middle of the form: answer, then go on with the form
+- rule: Fee question inside the form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - intent: ask_fee
+    - action: action_programme_fee
+    - action: estimate_form
+    - active_loop: estimate_form
+
+- rule: Scholarship question inside the form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - intent: ask_scholarships
+    - action: action_list_scholarships
+    - action: estimate_form
+    - active_loop: estimate_form
+
+- rule: Financial aid question inside the form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - intent: ask_financial_aid
+    - action: action_financial_aid
+    - action: estimate_form
+    - active_loop: estimate_form

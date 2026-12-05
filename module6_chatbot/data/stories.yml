@@ -1,0 +1,34 @@
+version: "3.1"
+
+stories:
+- story: fee then estimate
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_fee
+      entities:
+        - programme: Computer Science
+    - action: action_programme_fee
+    - intent: ask_estimate
+    - action: estimate_form
+    - active_loop: estimate_form
+    - active_loop: null
+    - action: action_estimate_cost
+    - intent: thanks
+    - action: utter_thanks
+
+- story: scholarships then goodbye
+  steps:
+    - intent: ask_scholarships
+    - action: action_list_scholarships
+    - intent: thanks
+    - action: utter_thanks
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: campus questions
+  steps:
+    - intent: ask_facilities
+    - action: action_module4_answer
+    - intent: ask_student_life
+    - action: action_module4_answer

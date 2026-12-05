@@ -1,0 +1,158 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - thanks
+  - bot_challenge
+  - ask_help
+  - stop
+  - ask_fee
+  - ask_scholarships
+  - ask_estimate
+  - ask_financial_aid
+  - ask_facilities        # Module 4 (Campus Facilities)
+  - ask_student_life      # Module 4 (Student Life)
+  - inform
+
+entities:
+  - programme
+  - student_type
+  - qualification
+  - result
+  - income
+
+slots:
+  programme:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        entity: programme
+      - type: from_text
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        conditions:
+          - active_loop: estimate_form
+            requested_slot: programme
+  student_type:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        entity: student_type
+      - type: from_text
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        conditions:
+          - active_loop: estimate_form
+            requested_slot: student_type
+  qualification:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        entity: qualification
+      - type: from_text
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        conditions:
+          - active_loop: estimate_form
+            requested_slot: qualification
+  result:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        entity: result
+      - type: from_text
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        conditions:
+          - active_loop: estimate_form
+            requested_slot: result
+  income:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        entity: income
+      - type: from_text
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        conditions:
+          - active_loop: estimate_form
+            requested_slot: income
+  pending_intent:
+    type: categorical
+    values:
+      - none
+      - fee
+    initial_value: none
+    mappings:
+      - type: custom
+
+forms:
+  estimate_form:
+    required_slots:
+      - programme
+      - student_type
+      - qualification
+      - result
+      - income
+
+actions:
+  - action_programme_fee
+  - action_list_scholarships
+  - action_financial_aid
+  - action_module4_answer
+  - action_ask_result
+  - action_ask_income
+  - action_estimate_cost
+  - validate_estimate_form
+
+responses:
+  utter_greet:
+    - text: "Hi! I'm the UTAR admission assistant. I can tell you programme fees, scholarships and financial aid, work out your total cost, and answer questions about campus facilities and student life. What would you like to know?"
+  utter_goodbye:
+    - text: "Goodbye! Good luck with your studies."
+  utter_thanks:
+    - text: "You're welcome! Ask me anything else about fees, scholarships or campus life."
+  utter_iamabot:
+    - text: "I'm a chatbot built by Team Mooncell Processor, powered by Rasa. My fee and scholarship answers come from the UTAR data in our database."
+  utter_help:
+    - text: "I can help with:\n- Programme fees, e.g. \"How much is Computer Science?\"\n- Scholarships, e.g. \"Which scholarships can I get with STPM?\"\n- Your total cost after scholarship, e.g. \"Estimate my cost for Accounting\"\n- Financial aid, e.g. \"Tell me about the Study Grant\"\n- Campus facilities and student life"
+  utter_default:
+    - text: "Sorry, I did not understand that. I can answer questions about fees, scholarships, financial aid, campus facilities and student life. Try: \"How much is Computer Science?\""
+  utter_cancelled:
+    - text: "OK, I stopped that. What else would you like to know?"
+  utter_ask_programme:
+    - text: "Which programme are you interested in? For example: Computer Science, Accounting, or Civil Engineering."
+  utter_ask_student_type:
+    - text: "Are you a Malaysian (local) or an international student?"
+      buttons:
+        - title: "Malaysian"
+          payload: '/inform{"student_type": "Local"}'
+        - title: "International"
+          payload: '/inform{"student_type": "International"}'
+  utter_ask_qualification:
+    - text: "Which qualification do you have? (SPM, STPM, A-Level, UEC, Foundation / Diploma, or a Bachelor's degree for postgraduate study)"
+      buttons:
+        - title: "SPM"
+          payload: '/inform{"qualification": "SPM"}'
+        - title: "STPM"
+          payload: '/inform{"qualification": "STPM"}'
+        - title: "A-Level"
+          payload: '/inform{"qualification": "A-Level"}'
+        - title: "UEC"
+          payload: '/inform{"qualification": "UEC"}'
+        - title: "Foundation / Diploma"
+          payload: '/inform{"qualification": "Foundation/Diploma"}'
+        - title: "Bachelor's degree"
+          payload: '/inform{"qualification": "Bachelor''s degree"}'
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,3 @@
+# Custom actions (actions/actions.py) run in a second server: rasa run actions
+action_endpoint:
+  url: "http://localhost:5055/webhook"
