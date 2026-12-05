@@ -82,6 +82,12 @@ intents["affirm"] = ["yes", "yep", "yeah", "sure", "of course", "ok", "okay", "c
 intents["deny"] = ["no", "nope", "no thanks", "not really", "never", "i don't think so", "no i don't", "not now"]
 intents["thanks"] = ["thanks", "thank you", "thank you so much", "thanks a lot", "many thanks", "cheers", "much appreciated", "great thanks"]
 intents["bot_challenge"] = ["are you a bot", "are you a human", "am i talking to a robot", "am i talking to a real person", "is this a bot", "who are you", "what are you"]
+intents["out_of_scope"] = [
+    "blah blah", "asdfgh", "purple monkey dishwasher", "banana phone", "lalala", "qwerty uiop", "what is the weather today",
+    "tell me a joke", "who won the football match", "what is the capital of France", "can you sing a song", "order me a pizza",
+    "how old is the moon", "random words here", "xyz abc", "i like turtles", "play some music", "what time is it",
+    "zzz", "hmm ok banana", "do you like cats", "the quick brown fox", "lorem ipsum", "aaaa bbbb", "potato"]
+
 intents["ask_help"] = ["what can you do", "help", "how can you help me", "what can i ask you", "what do you know", "what questions can you answer", "show me what you can do", "i need help", "how do i use this chatbot"]
 intents["stop"] = ["never mind", "cancel", "stop", "forget it", "cancel that", "stop this", "start over", "i changed my mind", "let's start again", "reset"]
 

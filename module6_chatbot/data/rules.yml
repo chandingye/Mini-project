@@ -98,6 +98,22 @@ rules:
     - action: utter_cancelled
 
 # questions asked in the middle of the form: answer, then go on with the form
+- rule: Out of scope
+  condition:
+    - active_loop: null
+  steps:
+    - intent: out_of_scope
+    - action: utter_default
+
+- rule: Out of scope inside the form
+  condition:
+    - active_loop: estimate_form
+  steps:
+    - intent: out_of_scope
+    - action: utter_default
+    - action: estimate_form
+    - active_loop: estimate_form
+
 - rule: Fee question inside the form
   condition:
     - active_loop: estimate_form

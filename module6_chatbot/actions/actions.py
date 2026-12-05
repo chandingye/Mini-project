@@ -164,6 +164,23 @@ def asked(tracker: Tracker, slot: Text) -> bool:
     return tracker.get_slot("requested_slot") == slot and not str(tracker.latest_message.get("intent", {}).get("name", "")).startswith("ask_")
 
 
+def previous(tracker: Tracker, slot: Text) -> Any:
+    """Value the slot had before the latest user message (so a stray guess cannot erase a good answer)."""
+    seen_user = False
+    for e in reversed(tracker.events):
+        if e.get("event") == "user":
+            seen_user = True
+        elif seen_user and e.get("event") == "slot" and e.get("name") == slot:
+            return e.get("value")
+    return None
+
+
+def keep(tracker: Tracker, slot: Text) -> Dict[Text, Any]:
+    """Result for an unusable value: when the form was asking for this slot, clear it so it is asked again;
+    otherwise keep what the student said before."""
+    return {slot: None if asked(tracker, slot) else previous(tracker, slot)}
+
+
 class ValidateEstimateForm(FormValidationAction):
     def name(self) -> Text:
         return "validate_estimate_form"
@@ -178,13 +195,13 @@ class ValidateEstimateForm(FormValidationAction):
         data = m3.load_data()
         if not data:
             dispatcher.utter_message(text="I cannot reach the fee data right now.")
-            return {"programme": None}
+            return keep(tracker, "programme")
         qual = m3.norm_qualification(tracker.get_slot("qualification") or "")
         p, others = m3.find_programmes(slot_value, qual, data, tracker.latest_message.get("text", ""))
         if not p:
             if asked(tracker, "programme"):
                 dispatcher.utter_message(text="I could not find \"%s\" in the programme list. Try the name as UTAR writes it, for example Computer Science." % slot_value)
-            return {"programme": None}
+            return keep(tracker, "programme")
         msg = "OK, %s." % p["name"]
         if others:
             msg += " (I also found %s. Say so if you meant another one.)" % "; ".join(o["name"] for o in others[:2])
@@ -196,7 +213,7 @@ class ValidateEstimateForm(FormValidationAction):
         if not s:
             if asked(tracker, "student_type"):
                 dispatcher.utter_message(text="Please tell me if you are a Malaysian (local) or an international student.")
-            return {"student_type": None}
+            return keep(tracker, "student_type")
         return {"student_type": s}
 
     def validate_qualification(self, slot_value: Any, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
@@ -204,7 +221,7 @@ class ValidateEstimateForm(FormValidationAction):
         if not q:
             if asked(tracker, "qualification"):
                 dispatcher.utter_message(text="I know SPM, STPM, A-Level, UEC, Foundation / Diploma, and Bachelor's degree. Which one do you have?")
-            return {"qualification": None}
+            return keep(tracker, "qualification")
         return {"qualification": q}
 
     def validate_result(self, slot_value: Any, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
@@ -213,13 +230,13 @@ class ValidateEstimateForm(FormValidationAction):
         say = dispatcher.utter_message if asked(tracker, "result") else (lambda **kw: None)
         if n is None or q not in RESULT_MAX:
             say(text="Please give me a number.")
-            return {"result": None}
+            return keep(tracker, "result")
         if n < 0 or n > RESULT_MAX[q]:
             say(text="That should be between 0 and %s for %s." % (RESULT_MAX[q], q))
-            return {"result": None}
+            return keep(tracker, "result")
         if q != "Foundation/Diploma" and not float(n).is_integer():
             say(text="The number of As must be a whole number.")
-            return {"result": None}
+            return keep(tracker, "result")
         return {"result": str(int(n)) if float(n).is_integer() else str(n)}
 
     def validate_income(self, slot_value: Any, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
@@ -230,11 +247,11 @@ class ValidateEstimateForm(FormValidationAction):
             n = m3.parse_number(text.replace(",", ""))
             clear = re.search(r"rm|k\b|band|up to|above|below|between", text.lower()) or (n is not None and n >= 1000)
             if not clear:
-                return {"income": None}
+                return keep(tracker, "income")
         if not band:
             if asked(tracker, "income"):
                 dispatcher.utter_message(text="Please give a yearly amount such as 45000, or pick one of the bands.")
-            return {"income": None}
+            return keep(tracker, "income")
         return {"income": band}
 
 

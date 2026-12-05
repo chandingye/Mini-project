@@ -68,6 +68,33 @@ nlu:
     - is this a bot
     - who are you
     - what are you
+- intent: out_of_scope
+  examples: |
+    - blah blah
+    - asdfgh
+    - purple monkey dishwasher
+    - banana phone
+    - lalala
+    - qwerty uiop
+    - what is the weather today
+    - tell me a joke
+    - who won the football match
+    - what is the capital of France
+    - can you sing a song
+    - order me a pizza
+    - how old is the moon
+    - random words here
+    - xyz abc
+    - i like turtles
+    - play some music
+    - what time is it
+    - zzz
+    - hmm ok banana
+    - do you like cats
+    - the quick brown fox
+    - lorem ipsum
+    - aaaa bbbb
+    - potato
 - intent: ask_help
   examples: |
     - what can you do

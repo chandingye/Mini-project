@@ -16,6 +16,7 @@ intents:
   - ask_facilities        # Module 4 (Campus Facilities)
   - ask_student_life      # Module 4 (Student Life)
   - inform
+  - out_of_scope          # nonsense / other topics: the bot says it did not understand
 
 entities:
   - programme
@@ -30,10 +31,10 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_entity
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         entity: programme
       - type: from_text
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         conditions:
           - active_loop: estimate_form
             requested_slot: programme
@@ -42,10 +43,10 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_entity
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         entity: student_type
       - type: from_text
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         conditions:
           - active_loop: estimate_form
             requested_slot: student_type
@@ -54,10 +55,10 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_entity
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         entity: qualification
       - type: from_text
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         conditions:
           - active_loop: estimate_form
             requested_slot: qualification
@@ -66,10 +67,10 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_entity
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         entity: result
       - type: from_text
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         conditions:
           - active_loop: estimate_form
             requested_slot: result
@@ -78,10 +79,10 @@ slots:
     influence_conversation: false
     mappings:
       - type: from_entity
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         entity: income
       - type: from_text
-        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop]
+        not_intent: [ask_fee, ask_scholarships, ask_financial_aid, ask_facilities, ask_student_life, stop, out_of_scope]
         conditions:
           - active_loop: estimate_form
             requested_slot: income
