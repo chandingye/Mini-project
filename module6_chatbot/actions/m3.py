@@ -2,7 +2,7 @@
 Settings (environment variables, all optional):
   FLASK_URL          where app.py runs                      default http://127.0.0.1:5000
   MODULE3_DATA_FILE  path of static/data.js, used only when /api/data cannot be reached
-  MODULE4_URL        endpoint of Module 4 (see README_RASA.txt)  default FLASK_URL + /api/module4/answer
+  MODULE4_CHAT_URL   Module 4 chat endpoint (Node.js)  default http://127.0.0.1:3000/api/chat
 """
 import json
 import os
@@ -54,16 +54,76 @@ def estimate(body):
         return None
 
 
-def module4_answer(question, intent):
-    """Teammate's Module 4. Returns the reply text, or None when it is not connected yet."""
-    url = os.environ.get("MODULE4_URL", FLASK_URL + "/api/module4/answer")
+MODULE4_CHAT_URL = os.environ.get("MODULE4_CHAT_URL", "http://127.0.0.1:3000/api/chat")
+MAX_ITEMS = 3
+
+
+def _line(*parts):
+    return " - ".join(str(p) for p in parts if p not in (None, "", "null"))
+
+
+def _card_text(c):
+    """Turn one Module 4 card (the {custom:...} part of its reply) into plain text lines."""
+    t = c.get("type")
+    out = []
+    if t == "directions_card":
+        out.append("Route: %s -> %s" % (c.get("from", "?"), c.get("to", "?")))
+        for i, step in enumerate((c.get("steps") or [])[:6], 1):
+            out.append("%d. %s" % (i, step))
+        if c.get("map_url"):
+            out.append("Google Maps: " + c["map_url"])
+    elif t == "facility_cards":
+        for f in (c.get("cards") or [])[:MAX_ITEMS]:
+            out.append("- " + _line(f.get("name"), f.get("location"), f.get("hours") and "Hours: " + f["hours"],
+                                    f.get("state") and f["state"] != "UNKNOWN" and "Status: " + f["state"]))
+            if f.get("directions_url"):
+                out.append("  Directions: " + f["directions_url"])
+    elif t == "faculty_cards":
+        for f in (c.get("items") or [])[:MAX_ITEMS]:
+            out.append("- " + _line(f.get("name"), f.get("campus"), f.get("building"), f.get("location")))
+            if f.get("directions_url"):
+                out.append("  Directions: " + f["directions_url"])
+    elif t == "contact_card":
+        out.append(_line(c.get("department"), c.get("location")))
+        out.append(_line(c.get("phone") and "Phone: " + str(c["phone"]), c.get("email") and "Email: " + c["email"]))
+        if c.get("website"):
+            out.append("Website: " + c["website"])
+    elif t == "club_cards":
+        for k in (c.get("clubs") or [])[:MAX_ITEMS]:
+            out.append("- " + _line(k.get("name"), k.get("category"), k.get("contact_email")))
+    elif t == "event_cards":
+        for e in (c.get("events") or [])[:MAX_ITEMS]:
+            out.append("- " + _line(e.get("title"), e.get("start_time"), e.get("venue")))
+    elif t == "accommodation_cards":
+        for a in (c.get("items") or [])[:MAX_ITEMS]:
+            km = a.get("distance_km")
+            out.append("- " + _line(a.get("name"), a.get("room_type"), a.get("area"), km not in (None, "") and "%s km from campus" % km, a.get("contact")))
+    elif t == "faq_cards":
+        for f in (c.get("cards") or [])[:2]:
+            out.append("Q: %s\nA: %s" % (f.get("question", ""), f.get("answer", "")))
+    elif t == "module_link":
+        out.append(_line(c.get("label"), c.get("url")))
+    return [x for x in out if x and x.strip() != "-"]
+
+
+def module4_answer(question, intent, sender="web"):
+    """Ask the teammate's Module 4 (Node.js, POST /api/chat) and return the reply as text.
+    Returns None when Module 4 is not running, so the bot can say it is not connected."""
     try:
-        status, js = _post_json(url, {"question": question, "intent": intent})
-        if status == 200 and isinstance(js, dict) and js.get("reply"):
-            return str(js["reply"])
+        status, js = _post_json(MODULE4_CHAT_URL, {"message": question, "sessionId": "module6-" + str(sender)}, timeout=20)
     except Exception:
-        pass
-    return None
+        return None
+    if status != 200 or not isinstance(js, list):
+        return None
+    lines = []
+    for item in js:
+        if not isinstance(item, dict):
+            continue
+        if item.get("text"):
+            lines.append(str(item["text"]))
+        if isinstance(item.get("custom"), dict):
+            lines.extend(_card_text(item["custom"]))
+    return "\n".join(lines) if lines else None
 
 
 # ---------------------------------------------------------------- text helpers

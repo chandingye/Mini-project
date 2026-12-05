@@ -65,7 +65,7 @@ First-time setup for Module 4 (`.env`, virtual environment, `rasa train nlu`): s
 **Window 4 - Module 6 Rasa action server (port 5055)**
 
 ```powershell
-C:\Users\"Ho Guan Ting"\rasa-env\Scripts\activate
+& "C:\Users\Ho Guan Ting\rasa-env\Scripts\Activate.ps1"
 cd module6_chatbot
 $env:FLASK_URL="http://127.0.0.1:5000"
 rasa run actions
@@ -74,7 +74,7 @@ rasa run actions
 **Window 5 - Module 6 Rasa chatbot (port 5006)**
 
 ```powershell
-C:\Users\"Ho Guan Ting"\rasa-env\Scripts\activate
+& "C:\Users\Ho Guan Ting\rasa-env\Scripts\Activate.ps1"
 cd module6_chatbot
 rasa train
 rasa run --enable-api --cors "*" --port 5006
@@ -87,7 +87,7 @@ rasa run --enable-api --cors "*" --port 5006
 - Module 3 website: http://127.0.0.1:5000
 - Module 4 website: http://localhost:3000
 
-Module 3 and Module 4 each work on their own. The Module 6 main chatbot uses Module 3 data now; the connection from Module 6 to Module 4 is still to be done.
+Module 3 and Module 4 each work on their own. The Module 6 main chatbot answers fee questions from Module 3 and forwards campus facilities / student life questions to Module 4 (`http://127.0.0.1:3000/api/chat`), so Module 4 must be running for those answers.
 To make the Module 3 website chat use the main chatbot, see `module6_chatbot/website_integration/`.
 
 `start_all.bat` opens the Module 3 and Module 6 windows in one click (edit the paths inside if your folders are different).

@@ -1,7 +1,7 @@
 """Custom actions of the UTAR Fee & Scholarship chatbot.
 Module 3 (this file): fees, scholarships, financial aid and the cost estimate, all read from the team's data
 and from POST /api/module3/estimate of the Flask server.
-Module 4 (teammate): action_module4_answer calls Module 4 through MODULE4_URL (see README_RASA.txt)."""
+Module 4 (teammate): action_module4_answer forwards the question to Module 4's POST /api/chat (MODULE4_CHAT_URL, port 3000)."""
 import re
 from typing import Any, Dict, List, Text
 
@@ -124,11 +124,11 @@ class ActionModule4Answer(Action):
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
         question = tracker.latest_message.get("text", "")
         intent = tracker.latest_message.get("intent", {}).get("name", "")
-        reply = m3.module4_answer(question, intent)
+        reply = m3.module4_answer(question, intent, tracker.sender_id)
         if reply:
             dispatcher.utter_message(text=reply)
         else:
-            dispatcher.utter_message(text="That is a question about campus facilities and student life (Module 4), which is not connected to this chatbot yet. I can already help with fees, scholarships and financial aid.")
+            dispatcher.utter_message(text="That is a question about campus facilities and student life (Module 4), but Module 4 is not running right now (it should be on http://127.0.0.1:3000). I can still help with fees, scholarships and financial aid.")
         return []
 
 

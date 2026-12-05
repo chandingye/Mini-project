@@ -40,13 +40,16 @@ What it can do (all answers come from the team's MySQL data)
                                                         scholarships (0.4 x match + 0.6 x award) and gives the total
   Questions can be asked in the middle of the form; "never mind" stops it.
 
-Module 4 (teammate)
-  intents ask_facilities and ask_student_life already exist, with a few training sentences each, and call
-  action_module4_answer. That action POSTs to MODULE4_URL (default http://127.0.0.1:5000/api/module4/answer):
-      request   {"question": "where is the library", "intent": "ask_facilities"}
-      reply     {"reply": "The library is ..."}          (HTTP 200)
-  Until that route exists the bot says Module 4 is not connected yet. To add more sentences, edit the two
-  intents in tools/gen_nlu.py (or data/nlu.yml), then rasa train.
+Module 4 (Chan Ding Ye, Node.js)
+  Intents ask_facilities and ask_student_life call action_module4_answer, which forwards the question to
+  Module 4's own chat API and shows its answer as text (routes, facilities, clubs, events, contacts ...):
+      POST MODULE4_CHAT_URL   (default http://127.0.0.1:3000/api/chat)
+      request   {"message": "where is the library", "sessionId": "module6-<sender>"}
+      reply     [{"text": "..."}, {"custom": {"type": "facility_cards", ...}}]
+  Module 4 must be running (npm start, port 3000, with its Rasa NLU on port 5005).
+  If it is not running, the bot says so and still answers fee questions.
+  Training sentences for the two intents are in tools/gen_nlu.py (some are copied from Module 4's own data).
+  After changing them: python tools/gen_nlu.py ../module3_fees/static/data.js  then  rasa train
 
 Web page / WebSocket
   rest:      POST http://localhost:5006/webhooks/rest/webhook   {"sender": "id", "message": "hi"}
