@@ -40,7 +40,9 @@ start "Rasa actions" cmd /k "cd /d "%ROOT%" && "%VENV%\activate.bat" && rasa run
 echo  - Rasa main chatbot (port 5006), this takes about a minute to load
 start "Rasa main chatbot" cmd /k "cd /d "%ROOT%" && "%VENV%\activate.bat" && rasa run --enable-api --cors * --port 5006"
 
-rem Give Rasa time to load the models, then open the chat page
-timeout /t 60 /nobreak >nul
+rem Give Rasa time to load the models (about 1 to 2 minutes), then open the chat page.
+rem The page also keeps retrying by itself, so it turns Online as soon as the chatbot is ready.
+echo Waiting 90 seconds for the chatbot to load ...
+timeout /t 90 /nobreak >nul
 start "" "%ROOT%web\chat.html"
-echo Done. If the page says Offline, wait a little and press F5.
+echo Done. If the page still says Offline, wait: it connects by itself when the chatbot is ready.

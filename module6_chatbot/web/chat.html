@@ -31,6 +31,7 @@
       --user: #e4ecfb; --user-text: #0f1a33;
       --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 30px rgba(16, 24, 40, .08);
       --ok: #16a34a; --off: #d97706;
+      --link: #0057d1;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
@@ -41,6 +42,7 @@
         --user: #1d2738; --user-text: #e8edf7;
         --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 40px rgba(0, 0, 0, .35);
         --ok: #4ade80; --off: #fbbf24;
+        --link: #6cc8ff;
       }
     }
     :root[data-theme="dark"] {
@@ -51,6 +53,7 @@
       --user: #1d2738; --user-text: #e8edf7;
       --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 40px rgba(0, 0, 0, .35);
       --ok: #4ade80; --off: #fbbf24;
+      --link: #6cc8ff;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
@@ -151,6 +154,10 @@
     .row.user .bubble { max-width: 78%; background: var(--user); color: var(--user-text); padding: 10px 16px; border-radius: 22px 22px 6px 22px; }
     .row.bot .bubble { padding-top: 3px; }
     .row.bot .bubble b { font-weight: 700; }
+    /* links in answers (e.g. Google Maps routes): readable in light and dark mode, same colour after a click */
+    .bubble a, .bubble a:visited { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .bubble a:hover { text-decoration-thickness: 2.5px; }
+    .bubble a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
     .row.note { justify-content: center; color: var(--faint); font-size: .82rem; }
     .dots { display: inline-flex; gap: 5px; padding-top: 12px; }
     .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); animation: blink 1.2s infinite ease-in-out; }
@@ -490,7 +497,7 @@
     function offline() {
       busy(false);
       setStatus("off", "Offline");
-      addRow("note", "The chatbot server is not running. Start it with: rasa run --enable-api --cors \"*\"", false);
+      addRow("note", "The chatbot server is not running. Start it with: rasa run --enable-api --cors \"*\" --port 5006 (this page connects by itself once it is up).", false);
     }
 
     // display = what the student sees; message = what Rasa receives (a button's payload)
@@ -514,15 +521,17 @@
     }
 
     // ---------- Chats: new, open a saved one ----------
+    var lastSocketTry = 0;
     function connectSocket() {
       if (typeof io === "undefined") { return; }
       if (socket) { socket.off(); socket.disconnect(); }
       live = false;
+      lastSocketTry = Date.now();
       socket = io(URL_BASE, { path: "/socket.io", transports: ["websocket", "polling"], reconnectionAttempts: 3, timeout: 4000, forceNew: true });
       socket.on("connect", function () { socket.emit("session_request", { session_id: chat ? chat.id : null }); });
       socket.on("session_confirm", function () { live = true; setStatus("on", "Online"); });
       socket.on("bot_uttered", show);
-      socket.on("disconnect", function () { live = false; });
+      socket.on("disconnect", function () { live = false; setStatus("off", "Offline · retrying…"); });
       socket.on("connect_error", function () { live = false; });
     }
     // Leaving a chat: drop the waiting answers and finish the one being typed, so nothing lands in the next chat
@@ -626,10 +635,20 @@
     });
     paintTheme();
 
-    // Is Rasa running?
-    fetch(URL_BASE + "/").then(function (r) { return r.text(); })
-      .then(function () { setStatus("on", "Online"); })
-      .catch(function () { setStatus("off", "Offline"); });
+    // Is Rasa running? Check every few seconds while it is not connected, so the page turns Online by itself
+    // as soon as the chatbot has finished loading (no need to press F5).
+    function checkServer() {
+      if (live) { return; }   // the WebSocket is connected: nothing to do
+      fetch(URL_BASE + "/", { cache: "no-store" }).then(function (r) { return r.text(); })
+        .then(function () {
+          setStatus("on", "Online");
+          // the server is up but the WebSocket is not (it gave up while Rasa was loading): connect again
+          if (typeof io !== "undefined" && (!socket || !socket.connected) && Date.now() - lastSocketTry > 8000) { connectSocket(); }
+        })
+        .catch(function () { setStatus("off", "Offline · retrying…"); });
+    }
+    checkServer();
+    setInterval(checkServer, 4000);
 
     newChat();
   })();
