@@ -1,0 +1,3893 @@
+{
+  "description": "144 author-created supervised examples for extracting named campus origins and destinations. They are synthetic, not real student conversations. Review them against the current UTAR location directory before training.",
+  "records": [
+    {
+      "prompt": "How do I get from Library to Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Library to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Room B105 / Learning Complex I from Library?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Sports Complex. How do I reach Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Sports Complex to Engineering Workshop on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Sports Complex over to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Gymnasium and Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Gymnasium to Engineering Workshop. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Gymnasium, take me to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Faculty of Information and Communication Technology (FICT) → Faculty of Science (FSc).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Faculty of Information and Communication Technology (FICT) to Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Faculty of Information and Communication Technology (FICT) to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Faculty of Information and Communication Technology (FICT) from Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Faculty of Science (FSc). How do I reach Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Faculty of Science (FSc) to Room B105 / Learning Complex I on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Faculty of Engineering and Green Technology (FEGT) over to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Faculty of Engineering and Green Technology (FEGT) and Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Faculty of Engineering and Green Technology (FEGT) to Room B105 / Learning Complex I. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Faculty of Arts and Social Science (FAS), take me to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Faculty of Arts and Social Science (FAS) → Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Faculty of Arts and Social Science (FAS) to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Teh Hong Piow Faculty of Business and Finance to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Engineering Workshop from Teh Hong Piow Faculty of Business and Finance?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Teh Hong Piow Faculty of Business and Finance. How do I reach Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Student Pavilion I to Faculty of Information and Communication Technology (FICT) on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Student Pavilion I over to Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Student Pavilion I and Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Block B / Learning Complex I to Faculty of Information and Communication Technology (FICT). Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Block B / Learning Complex I, take me to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Block B / Learning Complex I → Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Heritage Hall to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Heritage Hall to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Room B105 / Learning Complex I from Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Engineering Workshop. How do I reach Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Engineering Workshop to Heritage Hall on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Engineering Workshop over to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Faculty of Accountancy and Management (FAM) and Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Faculty of Accountancy and Management (FAM) to Heritage Hall. Open Google Maps directions.",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Faculty of Accountancy and Management (FAM), take me to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Faculty of Chinese Studies (FCS) → Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Faculty of Chinese Studies (FCS) to Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Faculty of Chinese Studies (FCS) to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Faculty of Information and Communication Technology (FICT) from Lee Kong Chian Faculty of Engineering and Science (LKCFES)?",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Lee Kong Chian Faculty of Engineering and Science (LKCFES). How do I reach Heritage Hall?",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Lee Kong Chian Faculty of Engineering and Science (LKCFES) to Room B105 / Learning Complex I on the UTAR campus.",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from M. Kandiah Faculty of Medicine and Health Science over to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between M. Kandiah Faculty of Medicine and Health Science and Heritage Hall?",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from M. Kandiah Faculty of Medicine and Health Science to Room B105 / Learning Complex I. Open Google Maps directions.",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at KA Block, take me to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: KA Block → Heritage Hall.",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from KA Block to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Room C113 / Student Pavilion I to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Heritage Hall from Room C113 / Student Pavilion I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Room C113 / Student Pavilion I. How do I reach Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Room B105 / Learning Complex I to Faculty of Information and Communication Technology (FICT) on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room B105 / Learning Complex I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room B105 / Learning Complex I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Room B105 / Learning Complex I over to Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room B105 / Learning Complex I",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room B105 / Learning Complex I",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Room B105 / Learning Complex I and Room C113 / Student Pavilion I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room B105 / Learning Complex I",
+        "to": "Room C113 / Student Pavilion I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room B105 / Learning Complex I",
+          "to": "Room C113 / Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Gym Room C108 / Gymnasium to Faculty of Information and Communication Technology (FICT). Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gym Room C108 / Gymnasium",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gym Room C108 / Gymnasium",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Gym Room C108 / Gymnasium, take me to Heritage Hall.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gym Room C108 / Gymnasium",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gym Room C108 / Gymnasium",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Gym Room C108 / Gymnasium → Room C113 / Student Pavilion I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gym Room C108 / Gymnasium",
+        "to": "Room C113 / Student Pavilion I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gym Room C108 / Gymnasium",
+          "to": "Room C113 / Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Main Gate to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Main Gate",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Main Gate",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Main Gate to Heritage Hall.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Main Gate",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Main Gate",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Room C113 / Student Pavilion I from Main Gate?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Main Gate",
+        "to": "Room C113 / Student Pavilion I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Main Gate",
+          "to": "Room C113 / Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Cafeteria / Library Block. How do I reach Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Cafeteria / Library Block",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Cafeteria / Library Block",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Cafeteria / Library Block to Heritage Hall on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Cafeteria / Library Block",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Cafeteria / Library Block",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Cafeteria / Library Block over to Room C113 / Student Pavilion I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Cafeteria / Library Block",
+        "to": "Room C113 / Student Pavilion I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Cafeteria / Library Block",
+          "to": "Room C113 / Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Library and Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Library to Engineering Workshop. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Library, take me to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Sports Complex → Faculty of Science (FSc).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Sports Complex to Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Sports Complex to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Faculty of Science (FSc) from Gymnasium?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Gymnasium. How do I reach Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Gymnasium to Room B105 / Learning Complex I on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Faculty of Information and Communication Technology (FICT) over to Faculty of Science (FSc)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Faculty of Science (FSc)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Faculty of Information and Communication Technology (FICT) and Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Faculty of Information and Communication Technology (FICT) to Room B105 / Learning Complex I. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology (FICT)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Faculty of Science (FSc), take me to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Faculty of Science (FSc) → Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Faculty of Science (FSc) to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science (FSc)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Faculty of Engineering and Green Technology (FEGT) to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Engineering Workshop from Faculty of Engineering and Green Technology (FEGT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Faculty of Engineering and Green Technology (FEGT). How do I reach Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology (FEGT)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Faculty of Arts and Social Science (FAS) to Faculty of Information and Communication Technology (FICT) on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Faculty of Arts and Social Science (FAS) over to Engineering Workshop?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Faculty of Arts and Social Science (FAS) and Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science (FAS)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Teh Hong Piow Faculty of Business and Finance to Faculty of Information and Communication Technology (FICT). Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Teh Hong Piow Faculty of Business and Finance, take me to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Teh Hong Piow Faculty of Business and Finance → Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Teh Hong Piow Faculty of Business and Finance",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Student Pavilion I to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Student Pavilion I to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Room B105 / Learning Complex I from Student Pavilion I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Block B / Learning Complex I. How do I reach Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Block B / Learning Complex I to Engineering Workshop on the UTAR campus.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Block B / Learning Complex I over to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Block B / Learning Complex I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Heritage Hall and Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Heritage Hall to Engineering Workshop. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Heritage Hall, take me to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Engineering Workshop → Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Engineering Workshop to Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from Engineering Workshop to Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Engineering Workshop",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Faculty of Information and Communication Technology (FICT) from Faculty of Accountancy and Management (FAM)?",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Faculty of Accountancy and Management (FAM). How do I reach Heritage Hall?",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Faculty of Accountancy and Management (FAM) to Room B105 / Learning Complex I on the UTAR campus.",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management (FAM)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Faculty of Chinese Studies (FCS) over to Faculty of Information and Communication Technology (FICT)?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between Faculty of Chinese Studies (FCS) and Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Faculty of Chinese Studies (FCS) to Room B105 / Learning Complex I. Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies (FCS)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Lee Kong Chian Faculty of Engineering and Science (LKCFES), take me to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Lee Kong Chian Faculty of Engineering and Science (LKCFES) → Heritage Hall.",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get from Lee Kong Chian Faculty of Engineering and Science (LKCFES) to Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": null,
+        "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please show walking directions from M. Kandiah Faculty of Medicine and Health Science to Faculty of Information and Communication Technology (FICT).",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk to Heritage Hall from M. Kandiah Faculty of Medicine and Health Science?",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at M. Kandiah Faculty of Medicine and Health Science. How do I reach Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": null,
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from KA Block to Faculty of Information and Communication Technology (FICT) on the UTAR campus.",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from KA Block over to Heritage Hall?",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the walking route between KA Block and Room B105 / Learning Complex I?",
+      "entities": {
+        "campus": null,
+        "from": "KA Block",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "KA Block",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need to go from Room C113 / Student Pavilion I to Faculty of Information and Communication Technology (FICT). Open Google Maps directions.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Faculty of Information and Communication Technology (FICT)"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Starting at Room C113 / Student Pavilion I, take me to Heritage Hall.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions: Room C113 / Student Pavilion I → Room B105 / Learning Complex I.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113 / Student Pavilion I",
+        "to": "Room B105 / Learning Complex I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113 / Student Pavilion I",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Could you navigate between FICT and the Faculty of Accountancy and Management?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "FICT",
+        "to": "Faculty of Accountancy and Management"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "FICT",
+          "to": "Faculty of Accountancy and Management",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at the Faculty of Science and I want to go to the Sports Complex.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Science",
+        "to": "Sports Complex"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science",
+          "to": "Sports Complex",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "From the Library, how can I get to Faculty of Engineering and Green Technology?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Faculty of Engineering and Green Technology"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Faculty of Engineering and Green Technology",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please take me from the Gymnasium to Faculty of Information and Communication Technology.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gymnasium",
+        "to": "Faculty of Information and Communication Technology"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Faculty of Information and Communication Technology",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the route between Faculty of Arts and Social Science and Heritage Hall?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Arts and Social Science",
+        "to": "Heritage Hall"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I need walking directions from Faculty of Chinese Studies to the Library.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Chinese Studies",
+        "to": "Library"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies",
+          "to": "Library",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you guide me from Faculty of Creative Industries to Student Pavilion I?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Creative Industries",
+        "to": "Student Pavilion I"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Creative Industries",
+          "to": "Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Show the route from Faculty of Education to Engineering Workshop.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Education",
+        "to": "Engineering Workshop"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Education",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I travel from Lee Kong Chian Faculty of Engineering and Science to Faculty of Science?",
+      "entities": {
+        "campus": "Sungai Long",
+        "from": "Lee Kong Chian Faculty of Engineering and Science",
+        "to": "Faculty of Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Sungai Long",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science",
+          "to": "Faculty of Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at FAM and need to reach FICT.",
+      "entities": {
+        "campus": null,
+        "from": "FAM",
+        "to": "FICT"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "FAM",
+          "to": "FICT",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Give me directions between FEGT and the Gym.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "FEGT",
+        "to": "Gymnasium"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "FEGT",
+          "to": "Gymnasium",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "From Room C113, please show me how to reach Faculty of Science.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room C113",
+        "to": "Faculty of Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room C113",
+          "to": "Faculty of Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How can I walk from Room B105 to Faculty of Information and Communication Technology?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Room B105",
+        "to": "Faculty of Information and Communication Technology"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Room B105",
+          "to": "Faculty of Information and Communication Technology",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Take me from the Main Gate to Faculty of Accountancy and Management.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Main Gate",
+        "to": "Faculty of Accountancy and Management"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Main Gate",
+          "to": "Faculty of Accountancy and Management",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am currently at Heritage Hall. How do I go to the Library?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Heritage Hall",
+        "to": "Library"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Library",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Could you show Google Maps directions from the Sports Complex to Faculty of Arts and Social Science?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Sports Complex",
+        "to": "Faculty of Arts and Social Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Sports Complex",
+          "to": "Faculty of Arts and Social Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I get to Faculty of Science from Faculty of Engineering and Green Technology?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Engineering and Green Technology",
+        "to": "Faculty of Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology",
+          "to": "Faculty of Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Find a route from Student Pavilion I to Faculty of Chinese Studies.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Student Pavilion I",
+        "to": "Faculty of Chinese Studies"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Faculty of Chinese Studies",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Please guide me between the Library and Faculty of Creative Industries.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Faculty of Creative Industries"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Faculty of Creative Industries",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Navigate from Faculty of Medicine and Health Science to the Main Gate.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "M. Kandiah Faculty of Medicine and Health Science",
+        "to": "Main Gate"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "M. Kandiah Faculty of Medicine and Health Science",
+          "to": "Main Gate",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am at Faculty of Information and Communication Technology; take me to Faculty of Science.",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Faculty of Information and Communication Technology",
+        "to": "Faculty of Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology",
+          "to": "Faculty of Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Show me how to go from Faculty of Accountancy and Management to Faculty of Arts and Social Science.",
+      "entities": {
+        "campus": null,
+        "from": "Faculty of Accountancy and Management",
+        "to": "Faculty of Arts and Social Science"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management",
+          "to": "Faculty of Arts and Social Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can I get directions from the Gym Room to the Library?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Gym Room",
+        "to": "Library"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gym Room",
+          "to": "Library",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "What is the best way from the Library to the Sports Centre?",
+      "entities": {
+        "campus": "Kampar",
+        "from": "Library",
+        "to": "Sports Centre"
+      },
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Library",
+          "to": "Sports Centre",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+version: "3.1"
+nlu:
+  - intent: accommodation_info
+    examples: |
+      - Find a room with Wi-Fi near the Kampar campus
+      - Do you list single rooms?
+      - What accommodation is in Westlake?
+      - Show me the amenities for student housing
+      - Are studio rooms listed?
+      - Which accommodation is closest to campus?
+      - Can I see twin room information?
+      - Where can I contact the property?
+      - Show me available accommodation types
+      - Tell me about rooms near UTAR Kampar
+  - intent: club_search
+    examples: |
+      - Find a computer-related society
+      - I am into engineering, what club can I join?
+      - Show me cultural clubs
+      - Any clubs for baking?
+      - I want to join a language society
+      - Which student groups are at Kampar?
+      - Recommend a society for technology
+      - Are there sports clubs?
+      - Find a club related to agriculture
+      - What student societies can I explore?
+  - intent: contact_staff
+    examples: |
+      - I need the accommodation office number
+      - Who handles sports facility enquiries?
+      - How can I email student affairs?
+      - I want to report a damaged campus room
+      - Please give me the contact for student activities
+      - Who can answer a hostel question?
+      - Can I speak to a department officer?
+      - Where can I send a maintenance enquiry?
+      - Please show the official contact for DSA
+      - Who handles facility-related problems?
+  - intent: directions
+    examples: |
+      - Can you open a walking route from [Gymnasium](from_place) to [Heritage Hall](to_place)?
+      - I am starting at [Gymnasium](from_place); how do I get to [Cafeteria / Library Block](to_place)?
+      - Directions please: from [Faculty of Information and Communication Technology (FICT)](from_place) to [Engineering Workshop](to_place).
+      - How do I reach [Library](to_place) if I am at [Faculty of Science (FSc)](from_place)?
+      - Can you open a walking route from [Faculty of Science (FSc)](from_place) to [Faculty of Accountancy and Management (FAM)](to_place)?
+      - I am starting at [Faculty of Engineering and Green Technology (FEGT)](from_place); how do I get to [Sports Complex](to_place)?
+      - Directions please: from [Faculty of Engineering and Green Technology (FEGT)](from_place) to [Faculty of Chinese Studies (FCS)](to_place).
+      - How do I reach [Gymnasium](to_place) if I am at [Faculty of Arts and Social Science (FAS)](from_place)?
+      - Can you open a walking route from [Faculty of Arts and Social Science (FAS)](from_place) to [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](to_place)?
+      - I am starting at [Teh Hong Piow Faculty of Business and Finance](from_place); how do I get to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Directions please: from [Teh Hong Piow Faculty of Business and Finance](from_place) to [M. Kandiah Faculty of Medicine and Health Science](to_place).
+      - How do I reach [Faculty of Science (FSc)](to_place) if I am at [Student Pavilion I](from_place)?
+      - Can you open a walking route from [Student Pavilion I](from_place) to [KA Block](to_place)?
+      - I am starting at [Block B / Learning Complex I](from_place); how do I get to [Faculty of Engineering and Green Technology (FEGT)](to_place)?
+      - Directions please: from [Block B / Learning Complex I](from_place) to [Room C113 / Student Pavilion I](to_place).
+      - How do I reach [Faculty of Arts and Social Science (FAS)](to_place) if I am at [Heritage Hall](from_place)?
+      - Can you open a walking route from [Heritage Hall](from_place) to [Room B105 / Learning Complex I](to_place)?
+      - I am starting at [Engineering Workshop](from_place); how do I get to [Teh Hong Piow Faculty of Business and Finance](to_place)?
+      - Directions please: from [Engineering Workshop](from_place) to [Gym Room C108 / Gymnasium](to_place).
+      - How do I reach [Student Pavilion I](to_place) if I am at [Faculty of Accountancy and Management (FAM)](from_place)?
+      - Can you open a walking route from [Faculty of Accountancy and Management (FAM)](from_place) to [Main Gate](to_place)?
+      - I am starting at [Faculty of Chinese Studies (FCS)](from_place); how do I get to [Block B / Learning Complex I](to_place)?
+      - Directions please: from [Faculty of Chinese Studies (FCS)](from_place) to [Cafeteria / Library Block](to_place).
+      - How do I reach [Heritage Hall](to_place) if I am at [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place)?
+      - Walk me from [Block N](from_place) to [the library](to_place)
+      - How can I reach [the DSA office](to_place) from [the main gate](from_place)?
+      - Give a walking route to the Faculty of Science
+      - How do I get to [the gym](to_place) from [the library](from_place)?
+      - Show the way from [Student Pavilion](from_place) to [Heritage Hall](to_place)
+      - I need directions to the engineering workshop
+      - Guide me from [the library](from_place) to [FICT](to_place)
+      - How to reach the administration block on foot?
+      - Show me a route to room C113
+      - How can I walk to the sports complex?
+  - intent: emergency
+    examples: |
+      - There is an urgent incident
+      - I need help from campus guards immediately
+      - Someone is injured
+      - Give me the 999 emergency contact
+      - I need the 24-hour safety number
+      - A serious incident has happened
+      - Please show emergency support details
+      - How can I contact security right now?
+      - This is a medical emergency
+      - I need urgent help at UTAR
+  - intent: event_info
+    examples: |
+      - List campus activities scheduled soon
+      - What is the next workshop?
+      - Show events that have not happened yet
+      - Are there any upcoming student programmes?
+      - Give me the campus event calendar
+      - Which activities are open for registration?
+      - What is scheduled at Kampar campus?
+      - Show me the next few university events
+      - Are there student club activities coming up?
+      - Tell me upcoming event information
+  - intent: facility_search
+    examples: |
+      - Where is the ICT faculty office located?
+      - Can you find the science building?
+      - Locate the student pavilion for me
+      - Which building has lecture rooms B100?
+      - Where is the DSA counter?
+      - Find the main library building
+      - I need to locate the agriculture park
+      - Where can I find room C108?
+      - Show the campus administration block
+      - Where is the engineering workshop located?
+  - intent: facility_status
+    examples: |
+      - Can I enter the library at this moment?
+      - Is the gymnasium still operating?
+      - Check if the sports complex is closed
+      - Is the facility status current?
+      - Is the library currently under maintenance?
+      - Is the reading corner busy today?
+      - Can you verify the gym status?
+      - Is the cafeteria open right now?
+      - Is the sports hall available today?
+      - What is the latest update for the library?
+  - intent: faq
+    examples: |
+      - Where can I find the hostel information?
+      - What should visitors know before entering?
+      - How do I find the official campus rules?
+      - What are the accommodation arrangements?
+      - Can you explain the campus FAQ?
+      - What is the procedure for campus visitors?
+      - Are there rules for student facilities?
+      - Where is the student services information?
+      - Tell me the library access rules
+      - I have a general campus question
+  - intent: smalltalk
+    examples: |
+      - Hey, are you online?
+      - How are things going?
+      - You doing okay today?
+      - Good evening, chatbot
+      - Thanks, that was useful
+      - See you again
+      - What is your role here?
+      - Hello, can you hear me?
+      - How are you feeling?
+      - Bye for now

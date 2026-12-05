@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+*.tmp
+.DS_Store
+rasa_assistant/.venv/
+rasa_assistant/__pycache__/
+rasa_assistant/.rasa/
+rasa_assistant/models/*.tar.gz

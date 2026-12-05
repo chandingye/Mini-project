@@ -1,0 +1,155 @@
+{
+  "description": "100 draft held-out test utterances (10 per core intent). These are synthetic evaluation prompts, not measured user data. Validate the expected labels and do not report an accuracy result until actual tests are run.",
+  "intents": [
+    {
+      "intent": "SMALLTALK",
+      "examples": [
+        "Hey, are you online?",
+        "How are things going?",
+        "You doing okay today?",
+        "Good evening, chatbot",
+        "Thanks, that was useful",
+        "See you again",
+        "What is your role here?",
+        "Hello, can you hear me?",
+        "How are you feeling?",
+        "Bye for now"
+      ]
+    },
+    {
+      "intent": "FACILITY_SEARCH",
+      "examples": [
+        "Where is the ICT faculty office located?",
+        "Can you find the science building?",
+        "Locate the student pavilion for me",
+        "Which building has lecture rooms B100?",
+        "Where is the DSA counter?",
+        "Find the main library building",
+        "I need to locate the agriculture park",
+        "Where can I find room C108?",
+        "Show the campus administration block",
+        "Where is the engineering workshop located?"
+      ]
+    },
+    {
+      "intent": "FACILITY_STATUS",
+      "examples": [
+        "Can I enter the library at this moment?",
+        "Is the gymnasium still operating?",
+        "Check if the sports complex is closed",
+        "Is the facility status current?",
+        "Is the library currently under maintenance?",
+        "Is the reading corner busy today?",
+        "Can you verify the gym status?",
+        "Is the cafeteria open right now?",
+        "Is the sports hall available today?",
+        "What is the latest update for the library?"
+      ]
+    },
+    {
+      "intent": "DIRECTIONS",
+      "examples": [
+        "Walk me from Block N to the library",
+        "How can I reach the DSA office from the main gate?",
+        "Give a walking route to the Faculty of Science",
+        "How do I get to the gym from the library?",
+        "Show the way from Student Pavilion to Heritage Hall",
+        "I need directions to the engineering workshop",
+        "Guide me from the library to FICT",
+        "How to reach the administration block on foot?",
+        "Show me a route to room C113",
+        "How can I walk to the sports complex?"
+      ]
+    },
+    {
+      "intent": "ACCOMMODATION_INFO",
+      "examples": [
+        "Find a room with Wi-Fi near the Kampar campus",
+        "Do you list single rooms?",
+        "What accommodation is in Westlake?",
+        "Show me the amenities for student housing",
+        "Are studio rooms listed?",
+        "Which accommodation is closest to campus?",
+        "Can I see twin room information?",
+        "Where can I contact the property?",
+        "Show me available accommodation types",
+        "Tell me about rooms near UTAR Kampar"
+      ]
+    },
+    {
+      "intent": "CLUB_SEARCH",
+      "examples": [
+        "Find a computer-related society",
+        "I am into engineering, what club can I join?",
+        "Show me cultural clubs",
+        "Any clubs for baking?",
+        "I want to join a language society",
+        "Which student groups are at Kampar?",
+        "Recommend a society for technology",
+        "Are there sports clubs?",
+        "Find a club related to agriculture",
+        "What student societies can I explore?"
+      ]
+    },
+    {
+      "intent": "EVENT_INFO",
+      "examples": [
+        "List campus activities scheduled soon",
+        "What is the next workshop?",
+        "Show events that have not happened yet",
+        "Are there any upcoming student programmes?",
+        "Give me the campus event calendar",
+        "Which activities are open for registration?",
+        "What is scheduled at Kampar campus?",
+        "Show me the next few university events",
+        "Are there student club activities coming up?",
+        "Tell me upcoming event information"
+      ]
+    },
+    {
+      "intent": "FAQ",
+      "examples": [
+        "Where can I find the hostel information?",
+        "What should visitors know before entering?",
+        "How do I find the official campus rules?",
+        "What are the accommodation arrangements?",
+        "Can you explain the campus FAQ?",
+        "What is the procedure for campus visitors?",
+        "Are there rules for student facilities?",
+        "Where is the student services information?",
+        "Tell me the library access rules",
+        "I have a general campus question"
+      ]
+    },
+    {
+      "intent": "CONTACT_STAFF",
+      "examples": [
+        "I need the accommodation office number",
+        "Who handles sports facility enquiries?",
+        "How can I email student affairs?",
+        "I want to report a damaged campus room",
+        "Please give me the contact for student activities",
+        "Who can answer a hostel question?",
+        "Can I speak to a department officer?",
+        "Where can I send a maintenance enquiry?",
+        "Please show the official contact for DSA",
+        "Who handles facility-related problems?"
+      ]
+    },
+    {
+      "intent": "EMERGENCY",
+      "examples": [
+        "There is an urgent incident",
+        "I need help from campus guards immediately",
+        "Someone is injured",
+        "Give me the 999 emergency contact",
+        "I need the 24-hour safety number",
+        "A serious incident has happened",
+        "Please show emergency support details",
+        "How can I contact security right now?",
+        "This is a medical emergency",
+        "I need urgent help at UTAR"
+      ]
+    }
+  ]
+}

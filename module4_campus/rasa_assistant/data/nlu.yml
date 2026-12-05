@@ -1,0 +1,456 @@
+version: "3.1"
+nlu:
+  - intent: accommodation_info
+    examples: |
+      - What accommodation options are near Kampar campus?
+      - Show me single room options
+      - Are there twin-sharing rooms near campus?
+      - What amenities are available in this accommodation?
+      - Which rooms have Wi-Fi?
+      - Where is this student housing located?
+      - Show me studio room information
+      - Do you have triple-sharing room listings?
+      - How far is the accommodation from campus?
+      - Can I see accommodation contact details?
+      - Find rooms around Westlake
+      - What room types are listed near UTAR?
+      - Does the accommodation have a washing machine?
+      - Show me the official accommodation listing
+      - Tell me about student housing near Kampar
+  - intent: bot_identity
+    examples: |
+      - Who are you?
+      - What can you help me with?
+      - What is your name?
+      - Are you the UTAR campus assistant?
+      - Who is this chatbot?
+      - Are you an AI assistant for UTAR?
+      - What services can you provide?
+      - Can you introduce yourself?
+      - What is your purpose?
+      - Are you a campus guide?
+      - Can you help me find places around UTAR?
+      - What kind of questions can I ask you?
+      - Tell me about your chatbot features
+      - Are you a human or a chatbot?
+      - Can you help with campus directions?
+  - intent: club_search
+    examples: |
+      - I am interested in computer science clubs
+      - Which clubs are related to engineering?
+      - Can you find a cultural society?
+      - I want to join a sports club
+      - Are there any computer societies?
+      - Show me clubs for business students
+      - I enjoy baking; is there a related club?
+      - Find a society for Chinese culture
+      - What student clubs are available at Kampar?
+      - Recommend a club based on technology interests
+      - Are there any language societies?
+      - I want to join a student society
+      - Show me the clubs related to agriculture
+      - Find a club for arts and culture
+      - Which club should I join for my course?
+  - intent: contact_staff
+    examples: |
+      - Who should I contact about a broken air conditioner?
+      - Give me the DSA contact details
+      - How can I report a maintenance issue?
+      - Who handles accommodation questions?
+      - Can I get the student affairs email?
+      - I need to contact the sports unit
+      - Who can help with a campus facility problem?
+      - Where is the department office?
+      - How do I contact the club and societies unit?
+      - Please direct my question to the right department
+      - Who can I ask about a room problem?
+      - Give me the official department phone number
+      - I want to report a broken facility
+      - How can I contact international student services?
+      - Please connect me with campus support
+  - intent: directions
+    examples: |
+      - How do I get from [Library](from_place) to [Faculty of Science (FSc)](to_place)?
+      - Please show walking directions from [Library](from_place) to [Engineering Workshop](to_place).
+      - How can I walk to [Room B105 / Learning Complex I](to_place) from [Library](from_place)?
+      - I am at [Sports Complex](from_place). How do I reach [Faculty of Science (FSc)](to_place)?
+      - Navigate from [Sports Complex](from_place) to [Engineering Workshop](to_place) on the UTAR campus.
+      - Can you guide me from [Sports Complex](from_place) over to [Room B105 / Learning Complex I](to_place)?
+      - What is the walking route between [Gymnasium](from_place) and [Faculty of Science (FSc)](to_place)?
+      - I need to go from [Gymnasium](from_place) to [Engineering Workshop](to_place). Open Google Maps directions.
+      - Starting at [Gymnasium](from_place), take me to [Room B105 / Learning Complex I](to_place).
+      - Give me directions: [Faculty of Information and Communication Technology (FICT)](from_place) → [Faculty of Science (FSc)](to_place).
+      - How do I get from [Faculty of Information and Communication Technology (FICT)](from_place) to [Engineering Workshop](to_place)?
+      - Please show walking directions from [Faculty of Information and Communication Technology (FICT)](from_place) to [Room B105 / Learning Complex I](to_place).
+      - How can I walk to [Faculty of Information and Communication Technology (FICT)](to_place) from [Faculty of Science (FSc)](from_place)?
+      - I am at [Faculty of Science (FSc)](from_place). How do I reach [Engineering Workshop](to_place)?
+      - Navigate from [Faculty of Science (FSc)](from_place) to [Room B105 / Learning Complex I](to_place) on the UTAR campus.
+      - Can you guide me from [Faculty of Engineering and Green Technology (FEGT)](from_place) over to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - What is the walking route between [Faculty of Engineering and Green Technology (FEGT)](from_place) and [Engineering Workshop](to_place)?
+      - I need to go from [Faculty of Engineering and Green Technology (FEGT)](from_place) to [Room B105 / Learning Complex I](to_place). Open Google Maps directions.
+      - Starting at [Faculty of Arts and Social Science (FAS)](from_place), take me to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - Give me directions: [Faculty of Arts and Social Science (FAS)](from_place) → [Engineering Workshop](to_place).
+      - How do I get from [Faculty of Arts and Social Science (FAS)](from_place) to [Room B105 / Learning Complex I](to_place)?
+      - Please show walking directions from [Teh Hong Piow Faculty of Business and Finance](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How can I walk to [Engineering Workshop](to_place) from [Teh Hong Piow Faculty of Business and Finance](from_place)?
+      - I am at [Teh Hong Piow Faculty of Business and Finance](from_place). How do I reach [Room B105 / Learning Complex I](to_place)?
+      - Navigate from [Student Pavilion I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place) on the UTAR campus.
+      - Can you guide me from [Student Pavilion I](from_place) over to [Engineering Workshop](to_place)?
+      - What is the walking route between [Student Pavilion I](from_place) and [Room B105 / Learning Complex I](to_place)?
+      - I need to go from [Block B / Learning Complex I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place). Open Google Maps directions.
+      - Starting at [Block B / Learning Complex I](from_place), take me to [Engineering Workshop](to_place).
+      - Give me directions: [Block B / Learning Complex I](from_place) → [Room B105 / Learning Complex I](to_place).
+      - How do I get from [Heritage Hall](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Please show walking directions from [Heritage Hall](from_place) to [Engineering Workshop](to_place).
+      - How can I walk to [Room B105 / Learning Complex I](to_place) from [Heritage Hall](from_place)?
+      - I am at [Engineering Workshop](from_place). How do I reach [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Navigate from [Engineering Workshop](from_place) to [Heritage Hall](to_place) on the UTAR campus.
+      - Can you guide me from [Engineering Workshop](from_place) over to [Room B105 / Learning Complex I](to_place)?
+      - What is the walking route between [Faculty of Accountancy and Management (FAM)](from_place) and [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - I need to go from [Faculty of Accountancy and Management (FAM)](from_place) to [Heritage Hall](to_place). Open Google Maps directions.
+      - Starting at [Faculty of Accountancy and Management (FAM)](from_place), take me to [Room B105 / Learning Complex I](to_place).
+      - Give me directions: [Faculty of Chinese Studies (FCS)](from_place) → [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How do I get from [Faculty of Chinese Studies (FCS)](from_place) to [Heritage Hall](to_place)?
+      - Please show walking directions from [Faculty of Chinese Studies (FCS)](from_place) to [Room B105 / Learning Complex I](to_place).
+      - How can I walk to [Faculty of Information and Communication Technology (FICT)](to_place) from [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place)?
+      - I am at [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place). How do I reach [Heritage Hall](to_place)?
+      - Navigate from [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place) to [Room B105 / Learning Complex I](to_place) on the UTAR campus.
+      - Can you guide me from [M. Kandiah Faculty of Medicine and Health Science](from_place) over to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - What is the walking route between [M. Kandiah Faculty of Medicine and Health Science](from_place) and [Heritage Hall](to_place)?
+      - I need to go from [M. Kandiah Faculty of Medicine and Health Science](from_place) to [Room B105 / Learning Complex I](to_place). Open Google Maps directions.
+      - Starting at [KA Block](from_place), take me to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - Give me directions: [KA Block](from_place) → [Heritage Hall](to_place).
+      - How do I get from [KA Block](from_place) to [Room B105 / Learning Complex I](to_place)?
+      - Please show walking directions from [Room C113 / Student Pavilion I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How can I walk to [Heritage Hall](to_place) from [Room C113 / Student Pavilion I](from_place)?
+      - I am at [Room C113 / Student Pavilion I](from_place). How do I reach [Room B105 / Learning Complex I](to_place)?
+      - Navigate from [Room B105 / Learning Complex I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place) on the UTAR campus.
+      - Can you guide me from [Room B105 / Learning Complex I](from_place) over to [Heritage Hall](to_place)?
+      - What is the walking route between [Room B105 / Learning Complex I](from_place) and [Room C113 / Student Pavilion I](to_place)?
+      - I need to go from [Gym Room C108 / Gymnasium](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place). Open Google Maps directions.
+      - Starting at [Gym Room C108 / Gymnasium](from_place), take me to [Heritage Hall](to_place).
+      - Give me directions: [Gym Room C108 / Gymnasium](from_place) → [Room C113 / Student Pavilion I](to_place).
+      - How do I get from [Main Gate](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Please show walking directions from [Main Gate](from_place) to [Heritage Hall](to_place).
+      - How can I walk to [Room C113 / Student Pavilion I](to_place) from [Main Gate](from_place)?
+      - I am at [Cafeteria / Library Block](from_place). How do I reach [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Navigate from [Cafeteria / Library Block](from_place) to [Heritage Hall](to_place) on the UTAR campus.
+      - Can you guide me from [Cafeteria / Library Block](from_place) over to [Room C113 / Student Pavilion I](to_place)?
+      - What is the walking route between [Library](from_place) and [Faculty of Science (FSc)](to_place)?
+      - I need to go from [Library](from_place) to [Engineering Workshop](to_place). Open Google Maps directions.
+      - Starting at [Library](from_place), take me to [Room B105 / Learning Complex I](to_place).
+      - Give me directions: [Sports Complex](from_place) → [Faculty of Science (FSc)](to_place).
+      - How do I get from [Sports Complex](from_place) to [Engineering Workshop](to_place)?
+      - Please show walking directions from [Sports Complex](from_place) to [Room B105 / Learning Complex I](to_place).
+      - How can I walk to [Faculty of Science (FSc)](to_place) from [Gymnasium](from_place)?
+      - I am at [Gymnasium](from_place). How do I reach [Engineering Workshop](to_place)?
+      - Navigate from [Gymnasium](from_place) to [Room B105 / Learning Complex I](to_place) on the UTAR campus.
+      - Can you guide me from [Faculty of Information and Communication Technology (FICT)](from_place) over to [Faculty of Science (FSc)](to_place)?
+      - What is the walking route between [Faculty of Information and Communication Technology (FICT)](from_place) and [Engineering Workshop](to_place)?
+      - I need to go from [Faculty of Information and Communication Technology (FICT)](from_place) to [Room B105 / Learning Complex I](to_place). Open Google Maps directions.
+      - Starting at [Faculty of Science (FSc)](from_place), take me to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - Give me directions: [Faculty of Science (FSc)](from_place) → [Engineering Workshop](to_place).
+      - How do I get from [Faculty of Science (FSc)](from_place) to [Room B105 / Learning Complex I](to_place)?
+      - Please show walking directions from [Faculty of Engineering and Green Technology (FEGT)](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How can I walk to [Engineering Workshop](to_place) from [Faculty of Engineering and Green Technology (FEGT)](from_place)?
+      - I am at [Faculty of Engineering and Green Technology (FEGT)](from_place). How do I reach [Room B105 / Learning Complex I](to_place)?
+      - Navigate from [Faculty of Arts and Social Science (FAS)](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place) on the UTAR campus.
+      - Can you guide me from [Faculty of Arts and Social Science (FAS)](from_place) over to [Engineering Workshop](to_place)?
+      - What is the walking route between [Faculty of Arts and Social Science (FAS)](from_place) and [Room B105 / Learning Complex I](to_place)?
+      - I need to go from [Teh Hong Piow Faculty of Business and Finance](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place). Open Google Maps directions.
+      - Starting at [Teh Hong Piow Faculty of Business and Finance](from_place), take me to [Engineering Workshop](to_place).
+      - Give me directions: [Teh Hong Piow Faculty of Business and Finance](from_place) → [Room B105 / Learning Complex I](to_place).
+      - How do I get from [Student Pavilion I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Please show walking directions from [Student Pavilion I](from_place) to [Engineering Workshop](to_place).
+      - How can I walk to [Room B105 / Learning Complex I](to_place) from [Student Pavilion I](from_place)?
+      - I am at [Block B / Learning Complex I](from_place). How do I reach [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - Navigate from [Block B / Learning Complex I](from_place) to [Engineering Workshop](to_place) on the UTAR campus.
+      - Can you guide me from [Block B / Learning Complex I](from_place) over to [Room B105 / Learning Complex I](to_place)?
+      - What is the walking route between [Heritage Hall](from_place) and [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - I need to go from [Heritage Hall](from_place) to [Engineering Workshop](to_place). Open Google Maps directions.
+      - Starting at [Heritage Hall](from_place), take me to [Room B105 / Learning Complex I](to_place).
+      - Give me directions: [Engineering Workshop](from_place) → [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How do I get from [Engineering Workshop](from_place) to [Heritage Hall](to_place)?
+      - Please show walking directions from [Engineering Workshop](from_place) to [Room B105 / Learning Complex I](to_place).
+      - How can I walk to [Faculty of Information and Communication Technology (FICT)](to_place) from [Faculty of Accountancy and Management (FAM)](from_place)?
+      - I am at [Faculty of Accountancy and Management (FAM)](from_place). How do I reach [Heritage Hall](to_place)?
+      - Navigate from [Faculty of Accountancy and Management (FAM)](from_place) to [Room B105 / Learning Complex I](to_place) on the UTAR campus.
+      - Can you guide me from [Faculty of Chinese Studies (FCS)](from_place) over to [Faculty of Information and Communication Technology (FICT)](to_place)?
+      - What is the walking route between [Faculty of Chinese Studies (FCS)](from_place) and [Heritage Hall](to_place)?
+      - I need to go from [Faculty of Chinese Studies (FCS)](from_place) to [Room B105 / Learning Complex I](to_place). Open Google Maps directions.
+      - Starting at [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place), take me to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - Give me directions: [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place) → [Heritage Hall](to_place).
+      - How do I get from [Lee Kong Chian Faculty of Engineering and Science (LKCFES)](from_place) to [Room B105 / Learning Complex I](to_place)?
+      - Please show walking directions from [M. Kandiah Faculty of Medicine and Health Science](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place).
+      - How can I walk to [Heritage Hall](to_place) from [M. Kandiah Faculty of Medicine and Health Science](from_place)?
+      - I am at [M. Kandiah Faculty of Medicine and Health Science](from_place). How do I reach [Room B105 / Learning Complex I](to_place)?
+      - Navigate from [KA Block](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place) on the UTAR campus.
+      - Can you guide me from [KA Block](from_place) over to [Heritage Hall](to_place)?
+      - What is the walking route between [KA Block](from_place) and [Room B105 / Learning Complex I](to_place)?
+      - I need to go from [Room C113 / Student Pavilion I](from_place) to [Faculty of Information and Communication Technology (FICT)](to_place). Open Google Maps directions.
+      - Starting at [Room C113 / Student Pavilion I](from_place), take me to [Heritage Hall](to_place).
+      - Give me directions: [Room C113 / Student Pavilion I](from_place) → [Room B105 / Learning Complex I](to_place).
+      - Could you navigate between [FICT](from_place) and the [Faculty of Accountancy and Management](to_place)?
+      - I am at the [Faculty of Science](from_place) and I want to go to the [Sports Complex](to_place).
+      - From the [Library](from_place), how can I get to [Faculty of Engineering and Green Technology](to_place)?
+      - Please take me from the [Gymnasium](from_place) to [Faculty of Information and Communication Technology](to_place).
+      - What is the route between [Faculty of Arts and Social Science](from_place) and [Heritage Hall](to_place)?
+      - I need walking directions from [Faculty of Chinese Studies](from_place) to the [Library](to_place).
+      - Can you guide me from [Faculty of Creative Industries](from_place) to [Student Pavilion I](to_place)?
+      - Show the route from [Faculty of Education](from_place) to [Engineering Workshop](to_place).
+      - How do I travel from [Lee Kong Chian Faculty of Engineering and Science](from_place) to [Faculty of Science](to_place)?
+      - I am at [FAM](from_place) and need to reach [FICT](to_place).
+      - Give me directions between [FEGT](from_place) and the [Gym](to_place).
+      - From [Room C113](from_place), please show me how to reach [Faculty of Science](to_place).
+      - How can I walk from [Room B105](from_place) to [Faculty of Information and Communication Technology](to_place)?
+      - Take me from the [Main Gate](from_place) to [Faculty of Accountancy and Management](to_place).
+      - I am currently at [Heritage Hall](from_place). How do I go to the [Library](to_place)?
+      - Could you show Google Maps directions from the [Sports Complex](from_place) to [Faculty of Arts and Social Science](to_place)?
+      - How do I get to [Faculty of Science](to_place) from [Faculty of Engineering and Green Technology](from_place)?
+      - Find a route from [Student Pavilion I](from_place) to [Faculty of Chinese Studies](to_place).
+      - Please guide me between the [Library](from_place) and [Faculty of Creative Industries](to_place).
+      - Navigate from Faculty of Medicine and Health Science to the [Main Gate](to_place).
+      - I am at [Faculty of Information and Communication Technology](from_place); take me to [Faculty of Science](to_place).
+      - Show me how to go from [Faculty of Accountancy and Management](from_place) to [Faculty of Arts and Social Science](to_place).
+      - Can I get directions from the [Gym Room](from_place) to the [Library](to_place)?
+      - What is the best way from the [Library](from_place) to the [Sports Centre](to_place)?
+      - How do I walk to [the Faculty of ICT](to_place) from [the library](from_place)?
+      - Give me directions from [the main gate](from_place) to [Block B](to_place)
+      - How can I get to [room C113](to_place)?
+      - Show me the walking route to the [sports complex](to_place)
+      - How do I go from [Student Pavilion](from_place) to [the Library](to_place)?
+      - Guide me to the [Faculty of Science](to_place)
+      - How can I reach [the gym](to_place) from [the administration block](from_place)?
+      - What is the way to the [library](to_place) from [Block N](from_place)?
+      - Can you show me how to walk to [Heritage Hall](to_place)?
+      - How do I get from [the library](from_place) to [the cafeteria](to_place)?
+      - Take me to the [Student Pavilion](to_place)
+      - How can I reach the [engineering workshop](to_place)?
+      - Give me a walking route to [room B105](to_place)
+      - How to go to [the sports complex](to_place) from [the library](from_place)?
+      - Where should I walk to reach the [Faculty of Business](to_place)?
+  - intent: emergency
+    examples: |
+      - I have an emergency on campus
+      - I need urgent security help
+      - There is a medical emergency
+      - Please show me the campus emergency number
+      - Call campus security information
+      - Someone needs immediate help
+      - There is a fire on campus
+      - I need the emergency contact now
+      - How do I reach campus security urgently?
+      - Please help, this is urgent
+      - I need an ambulance contact
+      - Show me the 24-hour security hotline
+      - There is an accident on campus
+      - Who do I call for emergency assistance?
+      - I need immediate campus safety support
+  - intent: event_info
+    examples: |
+      - What events are coming up on campus?
+      - Show me upcoming student activities
+      - Are there any workshops this week?
+      - List the next campus events
+      - What is happening at UTAR Kampar?
+      - Are there any events organised by student clubs?
+      - Show the event dates and locations
+      - Find upcoming university activities
+      - What events can students register for?
+      - Are there any orientation activities?
+      - Tell me about the next campus workshop
+      - Show me future events in Kampar
+      - Is there a student event this month?
+      - What is the next event on campus?
+      - Give me the official event links
+  - intent: facility_search
+    examples: |
+      - Where is the Faculty of ICT?
+      - Which block is the Faculty of Science in?
+      - Show me the campus library
+      - Where can I find the engineering faculty?
+      - Find a computer laboratory on campus
+      - Where is room B105?
+      - Where is the DSA office?
+      - What facilities are in Student Pavilion I?
+      - Find a place with student computers and Wi-Fi
+      - Show me the lecture rooms in Block B
+      - Where is the gym room?
+      - Can you locate the sports complex?
+      - Find the cafeteria near the library
+      - Where is the Faculty of Business and Finance?
+      - Tell me where the reading corner is
+  - intent: facility_status
+    examples: |
+      - Is the library open now?
+      - Is the gym open today?
+      - What is the current status of the sports complex?
+      - Is the study area busy right now?
+      - Has the gym been closed for maintenance?
+      - Can you check whether the library is open?
+      - Is the badminton court available now?
+      - Is the cafeteria currently open?
+      - What is the latest status of the FICT building?
+      - Is the gymnasium under maintenance?
+      - Is the reading corner open now?
+      - Is the computer lab closed today?
+      - Can I use the sports facilities right now?
+      - Has the library status been updated recently?
+      - Is the facility still open?
+  - intent: faculty_directory
+    examples: |
+      - List all faculties at Kampar
+      - Which faculties are available at UTAR?
+      - Show me the faculty directory
+      - What academic faculties are at Sungai Long?
+      - Give me the list of UTAR Kampar faculties
+      - Show all academic faculties
+      - Which academic departments are listed at Kampar?
+      - List the faculties at Sungai Long campus
+      - What schools and faculties does UTAR have?
+      - I want to see all faculty names
+      - Can you show me the academic centres?
+      - Which faculty units are available?
+      - Display the faculty directory for Kampar
+      - What faculties are there in UTAR Kampar?
+      - List every faculty in the campus directory
+  - intent: faq
+    examples: |
+      - What are the hostel rules?
+      - Does UTAR provide student accommodation?
+      - Can visitors enter the campus?
+      - Where can I find the accommodation FAQ?
+      - What are the library rules?
+      - Are there rules for using campus facilities?
+      - How do I access the campus after hours?
+      - Can I bring a visitor to campus?
+      - Where can I read the student support FAQ?
+      - What should I know before using the gym?
+      - How do I get help with student services?
+      - What are the campus safety guidelines?
+      - Can students use the reading corner?
+      - Where can I find official campus information?
+      - Please answer a common campus question
+  - intent: goodbye
+    examples: |
+      - Bye
+      - Goodbye
+      - See you later
+      - Talk to you again
+      - Have a nice day
+      - I have to go now
+      - That is all for now
+      - Catch you later
+      - Good night
+      - See you next time
+      - I am leaving now
+      - Talk later
+      - Bye for now
+      - Thanks, goodbye
+      - Have a good evening
+      - I will come back later
+  - intent: nlu_fallback
+    examples: |
+      - Can you help me with something unusual?
+      - Tell me something unrelated
+      - I have a question but do not know which department handles it
+      - Can you explain this topic?
+      - What is the weather like on Mars?
+      - Tell me a joke about computers
+      - I need help with a question outside campus services
+      - Can you solve this maths problem?
+      - What is the latest football score?
+      - I do not know how to ask this
+      - Can you help with something else?
+      - This question is not about UTAR
+      - I want to ask an unrelated question
+      - Please explain something different
+  - intent: price_redirect
+    examples: |
+      - How much is the hostel rent?
+      - What is the tuition fee?
+      - Show me the price of accommodation
+      - How much does this facility cost?
+      - What are the fees?
+      - Can you tell me the accommodation fee?
+      - What is the monthly hostel rate?
+      - How much do I need to pay for this room?
+      - Please show the rental charges
+      - What is the cost of staying in the hostel?
+      - Tell me the tuition cost
+      - Is there a fee for using this facility?
+      - What are the accommodation prices?
+      - Can I check the room rental price?
+      - How much is the hostel per month?
+      - Where can I find the official fee list?
+  - intent: security_info
+    examples: |
+      - How can I contact campus security?
+      - Where can I find safety information?
+      - Who should I contact about campus security?
+      - Where is the security office?
+      - What is the campus safety procedure?
+      - How do I report a security issue?
+      - Is there a campus security hotline?
+      - Tell me about campus safety services
+      - Where can I get safety assistance?
+      - How can I reach the security guard?
+      - Who handles safety concerns on campus?
+      - I want information about campus security
+      - How do I report suspicious activity?
+      - Where is the campus guard post?
+  - intent: smalltalk
+    examples: |
+      - Hi
+      - Hello there
+      - Hey assistant
+      - Good morning
+      - Good afternoon
+      - Good evening
+      - How are you?
+      - How are you doing today?
+      - Are you okay?
+      - How is your day going?
+      - What are you doing?
+      - Who are you?
+      - What can you help me with?
+      - Thanks for helping me
+      - Goodbye, see you later
+  - intent: thanks
+    examples: |
+      - Thanks
+      - Thank you for your help
+      - That was useful, thanks
+      - I appreciate your help
+      - Many thanks
+      - Thanks a lot
+      - Thank you so much
+      - Great, thank you
+      - That helps, thanks
+      - Much appreciated
+      - Thanks for the information
+      - You are helpful, thanks
+      - Okay thanks
+      - Nice, thank you
+      - Thank you for answering
+      - I appreciate that
+  - synonym: Gymnasium
+    examples: |
+      - Gym
+      - gym room
+      - gymnasium room
+  - synonym: Sports Complex
+    examples: |
+      - sports centre
+      - sports center
+  - synonym: Library
+    examples: |
+      - main library
+      - library block
+  - synonym: Faculty of Information and Communication Technology
+    examples: |
+      - FICT
+      - Faculty of ICT
+  - synonym: Faculty of Science
+    examples: |
+      - FSc

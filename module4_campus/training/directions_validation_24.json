@@ -1,0 +1,533 @@
+{
+  "description": "24 held-out author-created validation examples. Keep separate from training examples. These are synthetic, not measured student data.",
+  "records": [
+    {
+      "prompt": "Can you open a walking route from Gymnasium to Heritage Hall?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Gymnasium; how do I get to Cafeteria / Library Block?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Gymnasium",
+          "to": "Cafeteria / Library Block",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Faculty of Information and Communication Technology (FICT) to Engineering Workshop.",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Information and Communication Technology (FICT)",
+          "to": "Engineering Workshop",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Library if I am at Faculty of Science (FSc)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Library",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you open a walking route from Faculty of Science (FSc) to Faculty of Accountancy and Management (FAM)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Science (FSc)",
+          "to": "Faculty of Accountancy and Management (FAM)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Faculty of Engineering and Green Technology (FEGT); how do I get to Sports Complex?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Sports Complex",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Faculty of Engineering and Green Technology (FEGT) to Faculty of Chinese Studies (FCS).",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Engineering and Green Technology (FEGT)",
+          "to": "Faculty of Chinese Studies (FCS)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Gymnasium if I am at Faculty of Arts and Social Science (FAS)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Gymnasium",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you open a walking route from Faculty of Arts and Social Science (FAS) to Lee Kong Chian Faculty of Engineering and Science (LKCFES)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Arts and Social Science (FAS)",
+          "to": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Teh Hong Piow Faculty of Business and Finance; how do I get to Faculty of Information and Communication Technology (FICT)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "Faculty of Information and Communication Technology (FICT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Teh Hong Piow Faculty of Business and Finance to M. Kandiah Faculty of Medicine and Health Science.",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Teh Hong Piow Faculty of Business and Finance",
+          "to": "M. Kandiah Faculty of Medicine and Health Science",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Faculty of Science (FSc) if I am at Student Pavilion I?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "Faculty of Science (FSc)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you open a walking route from Student Pavilion I to KA Block?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Student Pavilion I",
+          "to": "KA Block",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Block B / Learning Complex I; how do I get to Faculty of Engineering and Green Technology (FEGT)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Faculty of Engineering and Green Technology (FEGT)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Block B / Learning Complex I to Room C113 / Student Pavilion I.",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Block B / Learning Complex I",
+          "to": "Room C113 / Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Faculty of Arts and Social Science (FAS) if I am at Heritage Hall?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Faculty of Arts and Social Science (FAS)",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you open a walking route from Heritage Hall to Room B105 / Learning Complex I?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Heritage Hall",
+          "to": "Room B105 / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Engineering Workshop; how do I get to Teh Hong Piow Faculty of Business and Finance?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Teh Hong Piow Faculty of Business and Finance",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Engineering Workshop to Gym Room C108 / Gymnasium.",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Engineering Workshop",
+          "to": "Gym Room C108 / Gymnasium",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Student Pavilion I if I am at Faculty of Accountancy and Management (FAM)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Student Pavilion I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Can you open a walking route from Faculty of Accountancy and Management (FAM) to Main Gate?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Accountancy and Management (FAM)",
+          "to": "Main Gate",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "I am starting at Faculty of Chinese Studies (FCS); how do I get to Block B / Learning Complex I?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Block B / Learning Complex I",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "Directions please: from Faculty of Chinese Studies (FCS) to Cafeteria / Library Block.",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": "Kampar",
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Faculty of Chinese Studies (FCS)",
+          "to": "Cafeteria / Library Block",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    },
+    {
+      "prompt": "How do I reach Heritage Hall if I am at Lee Kong Chian Faculty of Engineering and Science (LKCFES)?",
+      "response": {
+        "intent": "directions",
+        "entities": {
+          "campus": null,
+          "facility": null,
+          "category": null,
+          "building": null,
+          "room": null,
+          "from": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+          "to": "Heritage Hall",
+          "attributes": [],
+          "open_now": false,
+          "time_period": null,
+          "interests": [],
+          "topic": null
+        },
+        "confidence": 1.0,
+        "reply": null
+      }
+    }
+  ]
+}

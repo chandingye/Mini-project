@@ -1,0 +1,206 @@
+{
+  "description": "150 seed training utterances (15 for each of 10 core intents). Review and expand with real student phrasing before model evaluation.",
+  "source": "Author-created prototype training phrases; not collected from UTAR students.",
+  "intents": [
+    {
+      "intent": "SMALLTALK",
+      "examples": [
+        "Hi",
+        "Hello there",
+        "Hey assistant",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "How are you?",
+        "How are you doing today?",
+        "Are you okay?",
+        "How is your day going?",
+        "What are you doing?",
+        "Who are you?",
+        "What can you help me with?",
+        "Thanks for helping me",
+        "Goodbye, see you later"
+      ]
+    },
+    {
+      "intent": "FACILITY_SEARCH",
+      "examples": [
+        "Where is the Faculty of ICT?",
+        "Which block is the Faculty of Science in?",
+        "Show me the campus library",
+        "Where can I find the engineering faculty?",
+        "Find a computer laboratory on campus",
+        "Where is room B105?",
+        "Where is the DSA office?",
+        "What facilities are in Student Pavilion I?",
+        "Find a place with student computers and Wi-Fi",
+        "Show me the lecture rooms in Block B",
+        "Where is the gym room?",
+        "Can you locate the sports complex?",
+        "Find the cafeteria near the library",
+        "Where is the Faculty of Business and Finance?",
+        "Tell me where the reading corner is"
+      ]
+    },
+    {
+      "intent": "FACILITY_STATUS",
+      "examples": [
+        "Is the library open now?",
+        "Is the gym open today?",
+        "What is the current status of the sports complex?",
+        "Is the study area busy right now?",
+        "Has the gym been closed for maintenance?",
+        "Can you check whether the library is open?",
+        "Is the badminton court available now?",
+        "Is the cafeteria currently open?",
+        "What is the latest status of the FICT building?",
+        "Is the gymnasium under maintenance?",
+        "Is the reading corner open now?",
+        "Is the computer lab closed today?",
+        "Can I use the sports facilities right now?",
+        "Has the library status been updated recently?",
+        "Is the facility still open?"
+      ]
+    },
+    {
+      "intent": "DIRECTIONS",
+      "examples": [
+        "How do I walk to the Faculty of ICT from the library?",
+        "Give me directions from the main gate to Block B",
+        "How can I get to room C113?",
+        "Show me the walking route to the sports complex",
+        "How do I go from Student Pavilion to the Library?",
+        "Guide me to the Faculty of Science",
+        "How can I reach the gym from the administration block?",
+        "What is the way to the library from Block N?",
+        "Can you show me how to walk to Heritage Hall?",
+        "How do I get from the library to the cafeteria?",
+        "Take me to the Student Pavilion",
+        "How can I reach the engineering workshop?",
+        "Give me a walking route to room B105",
+        "How to go to the sports complex from the library?",
+        "Where should I walk to reach the Faculty of Business?"
+      ]
+    },
+    {
+      "intent": "ACCOMMODATION_INFO",
+      "examples": [
+        "What accommodation options are near Kampar campus?",
+        "Show me single room options",
+        "Are there twin-sharing rooms near campus?",
+        "What amenities are available in this accommodation?",
+        "Which rooms have Wi-Fi?",
+        "Where is this student housing located?",
+        "Show me studio room information",
+        "Do you have triple-sharing room listings?",
+        "How far is the accommodation from campus?",
+        "Can I see accommodation contact details?",
+        "Find rooms around Westlake",
+        "What room types are listed near UTAR?",
+        "Does the accommodation have a washing machine?",
+        "Show me the official accommodation listing",
+        "Tell me about student housing near Kampar"
+      ]
+    },
+    {
+      "intent": "CLUB_SEARCH",
+      "examples": [
+        "I am interested in computer science clubs",
+        "Which clubs are related to engineering?",
+        "Can you find a cultural society?",
+        "I want to join a sports club",
+        "Are there any computer societies?",
+        "Show me clubs for business students",
+        "I enjoy baking; is there a related club?",
+        "Find a society for Chinese culture",
+        "What student clubs are available at Kampar?",
+        "Recommend a club based on technology interests",
+        "Are there any language societies?",
+        "I want to join a student society",
+        "Show me the clubs related to agriculture",
+        "Find a club for arts and culture",
+        "Which club should I join for my course?"
+      ]
+    },
+    {
+      "intent": "EVENT_INFO",
+      "examples": [
+        "What events are coming up on campus?",
+        "Show me upcoming student activities",
+        "Are there any workshops this week?",
+        "List the next campus events",
+        "What is happening at UTAR Kampar?",
+        "Are there any events organised by student clubs?",
+        "Show the event dates and locations",
+        "Find upcoming university activities",
+        "What events can students register for?",
+        "Are there any orientation activities?",
+        "Tell me about the next campus workshop",
+        "Show me future events in Kampar",
+        "Is there a student event this month?",
+        "What is the next event on campus?",
+        "Give me the official event links"
+      ]
+    },
+    {
+      "intent": "FAQ",
+      "examples": [
+        "What are the hostel rules?",
+        "Does UTAR provide student accommodation?",
+        "Can visitors enter the campus?",
+        "Where can I find the accommodation FAQ?",
+        "What are the library rules?",
+        "Are there rules for using campus facilities?",
+        "How do I access the campus after hours?",
+        "Can I bring a visitor to campus?",
+        "Where can I read the student support FAQ?",
+        "What should I know before using the gym?",
+        "How do I get help with student services?",
+        "What are the campus safety guidelines?",
+        "Can students use the reading corner?",
+        "Where can I find official campus information?",
+        "Please answer a common campus question"
+      ]
+    },
+    {
+      "intent": "CONTACT_STAFF",
+      "examples": [
+        "Who should I contact about a broken air conditioner?",
+        "Give me the DSA contact details",
+        "How can I report a maintenance issue?",
+        "Who handles accommodation questions?",
+        "Can I get the student affairs email?",
+        "I need to contact the sports unit",
+        "Who can help with a campus facility problem?",
+        "Where is the department office?",
+        "How do I contact the club and societies unit?",
+        "Please direct my question to the right department",
+        "Who can I ask about a room problem?",
+        "Give me the official department phone number",
+        "I want to report a broken facility",
+        "How can I contact international student services?",
+        "Please connect me with campus support"
+      ]
+    },
+    {
+      "intent": "EMERGENCY",
+      "examples": [
+        "I have an emergency on campus",
+        "I need urgent security help",
+        "There is a medical emergency",
+        "Please show me the campus emergency number",
+        "Call campus security information",
+        "Someone needs immediate help",
+        "There is a fire on campus",
+        "I need the emergency contact now",
+        "How do I reach campus security urgently?",
+        "Please help, this is urgent",
+        "I need an ambulance contact",
+        "Show me the 24-hour security hotline",
+        "There is an accident on campus",
+        "Who do I call for emergency assistance?",
+        "I need immediate campus safety support"
+      ]
+    }
+  ]
+}

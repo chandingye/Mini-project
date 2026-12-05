@@ -1,0 +1,113 @@
+{
+  "description": "Examples for the runtime image-discovery service. This is not a model fine-tuning dataset and does not establish that a matching photo exists.",
+  "records": [
+    {
+      "place": "Library",
+      "campus": "Kampar",
+      "search_query": "Library Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Sports Complex",
+      "campus": "Kampar",
+      "search_query": "Sports Complex Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Gymnasium",
+      "campus": "Kampar",
+      "search_query": "Gymnasium Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Information and Communication Technology (FICT)",
+      "campus": "Kampar",
+      "search_query": "Faculty of Information and Communication Technology (FICT) Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Science (FSc)",
+      "campus": "Kampar",
+      "search_query": "Faculty of Science (FSc) Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Engineering and Green Technology (FEGT)",
+      "campus": "Kampar",
+      "search_query": "Faculty of Engineering and Green Technology (FEGT) Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Arts and Social Science (FAS)",
+      "campus": "Kampar",
+      "search_query": "Faculty of Arts and Social Science (FAS) Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Teh Hong Piow Faculty of Business and Finance",
+      "campus": "Kampar",
+      "search_query": "Teh Hong Piow Faculty of Business and Finance Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Student Pavilion I",
+      "campus": "Kampar",
+      "search_query": "Student Pavilion I Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Block B / Learning Complex I",
+      "campus": "Kampar",
+      "search_query": "Block B / Learning Complex I Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Heritage Hall",
+      "campus": "Kampar",
+      "search_query": "Heritage Hall Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Engineering Workshop",
+      "campus": "Kampar",
+      "search_query": "Engineering Workshop Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Accountancy and Management (FAM)",
+      "campus": "Sungai Long",
+      "search_query": "Faculty of Accountancy and Management (FAM) Universiti Tunku Abdul Rahman Sungai Long campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Faculty of Chinese Studies (FCS)",
+      "campus": "Kampar",
+      "search_query": "Faculty of Chinese Studies (FCS) Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+      "campus": "Sungai Long",
+      "search_query": "Lee Kong Chian Faculty of Engineering and Science (LKCFES) Universiti Tunku Abdul Rahman Sungai Long campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "M. Kandiah Faculty of Medicine and Health Science",
+      "campus": "Sungai Long",
+      "search_query": "M. Kandiah Faculty of Medicine and Health Science Universiti Tunku Abdul Rahman Sungai Long campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "KA Block",
+      "campus": "Sungai Long",
+      "search_query": "KA Block Universiti Tunku Abdul Rahman Sungai Long campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    },
+    {
+      "place": "Room C113 / Student Pavilion I",
+      "campus": "Kampar",
+      "search_query": "Room C113 / Student Pavilion I Universiti Tunku Abdul Rahman Kampar campus Malaysia building",
+      "expected_process": "Search Wikimedia Commons at runtime; show result only with source, creator and licence; label as related/illustrative unless an official UTAR photo is supplied."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "intent": "FACULTY_DIRECTORY",
+  "purpose": "Recognise requests to list faculties or academic centres by campus, rather than requests for the location of one named faculty.",
+  "examples": [
+    "What faculties are available at UTAR Kampar?",
+    "List all faculties at Sungai Long campus.",
+    "Which faculties are located in Kampar?",
+    "Can you show me the faculties at both campuses?",
+    "What academic centres are listed?",
+    "Give me the faculty directory.",
+    "How many faculties are listed for Sungai Long?",
+    "Show the faculties and their campus locations.",
+    "Which faculty units are available at Kampar?",
+    "I want to see all UTAR faculties."
+  ]
+}

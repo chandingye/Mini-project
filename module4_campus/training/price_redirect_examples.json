@@ -1,0 +1,16 @@
+{
+  "intent": "PRICE_REDIRECT",
+  "purpose": "Price, tuition, rent and fee requests must open Module 4; this chatbot must not return an amount.",
+  "examples": [
+    "How much is the room rent?",
+    "What is the monthly rental price?",
+    "How much does the gym cost?",
+    "Can you tell me the tuition fee?",
+    "Show me the price of accommodation.",
+    "What is the fee for using this facility?",
+    "How much do I need to pay?",
+    "Is there a charge for this room?",
+    "What is the cost per month?",
+    "Where can I check the official price?"
+  ]
+}

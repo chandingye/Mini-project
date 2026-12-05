@@ -1,0 +1,190 @@
+{
+  "purpose": "Conversation examples for prompt-based intent understanding and future supervised NLU training.",
+  "language": "English with common Malaysian English phrasing; add verified Chinese and Malay examples after user testing.",
+  "intents": [
+    {
+      "name": "greeting",
+      "examples": [
+        "Hi",
+        "Hello there",
+        "Good morning",
+        "Hey chatbot",
+        "Hi, are you there?"
+      ]
+    },
+    {
+      "name": "how_are_you",
+      "examples": [
+        "How are you?",
+        "How are you doing today?",
+        "Are you okay?",
+        "How is your day?",
+        "What's up?"
+      ]
+    },
+    {
+      "name": "thanks",
+      "examples": [
+        "Thank you",
+        "Thanks a lot",
+        "That helps",
+        "Appreciate it"
+      ]
+    },
+    {
+      "name": "goodbye",
+      "examples": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Talk to you again"
+      ]
+    },
+    {
+      "name": "bot_identity",
+      "examples": [
+        "Who are you?",
+        "What can you help me with?",
+        "What is your purpose?",
+        "Are you a real person?"
+      ]
+    },
+    {
+      "name": "facility_search",
+      "examples": [
+        "Where is the Faculty of ICT?",
+        "Which block is the Faculty of Science in?",
+        "Where can I find the library?",
+        "Is there a computer laboratory in Block N?",
+        "Where is room B105?",
+        "What facilities are available in Student Pavilion I?"
+      ]
+    },
+    {
+      "name": "facility_status",
+      "examples": [
+        "Is the library open now?",
+        "Is the gym closed today?",
+        "What is the latest status of the sports complex?",
+        "Is the study area busy?"
+      ]
+    },
+    {
+      "name": "directions",
+      "examples": [
+        "How do I walk to the Faculty of ICT from the library?",
+        "Give me walking directions from the main gate to Block B",
+        "How can I get to room C113?",
+        "Show me the route to the sports complex"
+      ]
+    },
+    {
+      "name": "accommodation_info",
+      "examples": [
+        "What room types are available near Kampar campus?",
+        "Show me single or twin-sharing rooms",
+        "Which accommodation has Wi-Fi?",
+        "Where is the accommodation located?"
+      ]
+    },
+    {
+      "name": "price_redirect",
+      "examples": [
+        "How much is the room rent?",
+        "What is the tuition fee?",
+        "How much does the gym cost?",
+        "Show me the accommodation price",
+        "What is the monthly rental?"
+      ]
+    },
+    {
+      "name": "club_search",
+      "examples": [
+        "Are there photography clubs?",
+        "I like coding; which club should I join?",
+        "Find sports societies",
+        "Are there any art clubs?"
+      ]
+    },
+    {
+      "name": "event_info",
+      "examples": [
+        "What events are happening this month?",
+        "Show upcoming workshops",
+        "Are there any student activities this week?"
+      ]
+    },
+    {
+      "name": "faq",
+      "examples": [
+        "What are the hostel rules?",
+        "Can visitors enter the campus?",
+        "Where can I read the hostel FAQ?"
+      ]
+    },
+    {
+      "name": "security_info",
+      "examples": [
+        "How do I contact campus security?",
+        "What should I do if I lose my student card?",
+        "Is there a security office?"
+      ]
+    },
+    {
+      "name": "emergency",
+      "examples": [
+        "This is an emergency",
+        "I need urgent campus security help",
+        "There is a medical emergency"
+      ]
+    },
+    {
+      "name": "contact_staff",
+      "examples": [
+        "Who do I contact about a broken air conditioner?",
+        "How can I report a maintenance problem?",
+        "Give me the department email"
+      ]
+    },
+    {
+      "name": "fallback",
+      "examples": [
+        "Can you predict tomorrow's exam questions?",
+        "Tell me something unrelated to campus",
+        "I do not know what to ask"
+      ]
+    },
+    {
+      "name": "faculty_directory",
+      "examples": [
+        "What faculties are available at Kampar?",
+        "List faculties at Sungai Long campus",
+        "Show me all faculties in both campuses",
+        "Which academic centres are listed?",
+        "Give me the faculty directory"
+      ]
+    }
+  ],
+  "dialogue_rules": [
+    {
+      "when": "greeting",
+      "answer": "Hello! Welcome to UTAR Campus Facilities & Student Life. How can I help you today?"
+    },
+    {
+      "when": "how_are_you",
+      "answer": "I'm doing well, thank you for asking! I'm ready to help you explore UTAR Kampar. How are you today?"
+    },
+    {
+      "when": "thanks",
+      "answer": "You're welcome! I'm happy to help."
+    },
+    {
+      "when": "goodbye",
+      "answer": "Goodbye! Have a great day. Feel free to come back if you need campus information."
+    },
+    {
+      "when": "bot_identity",
+      "answer": "I'm the UTAR Campus Facilities & Student Life Assistant. I can help with campus locations, faculties, rooms, walking directions, facilities, accommodation details, clubs, events and contacts."
+    }
+  ]
+}
