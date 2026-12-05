@@ -77,7 +77,7 @@ What it can do now
   "Estimate my cost for Accounting, I am international"
                                                   opens Module 3's cost estimator with Accounting and International
                                                   already chosen (SITE/estimate?programme=P005&type=International)
-  "Where is the library?" / "Is the library open now?" / "What clubs can I join?"
+  "Where is the library?" / "Is the library open now?" / "I want to join a sports club"
   "How do I get from Library to Faculty of Science?"
                                                   Module 4: answered by its server (location, hours, route with a
                                                   Google Maps link, clubs, events, contacts); if it is not running,

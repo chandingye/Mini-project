@@ -29,7 +29,7 @@
   // ---------- which module does this page belong to ----------
   var CONTEXTS = {
     home:         { label: "Home", hello: "Hi! I'm the MP Chatbot. Ask me about tuition fees, scholarships and campus life at UTAR.",
-                    sugg: ["How much is Computer Science?", "Which scholarships can I get with STPM?", "Is the library open now?", "What clubs can I join?"] },
+                    sugg: ["How much is Computer Science?", "Which scholarships can I get with STPM?", "Is the library open now?", "I want to join a sports club"] },
     fees:         { label: "Tuition fees · Module 3", hello: "You're looking at tuition fees. Ask me about any programme's fee.",
                     sugg: ["How much is Computer Science?", "What is the fee for Accounting for international students?", "How much are Accounting and Nursing?", "Show me all the programme fees"] },
     scholarships: { label: "Scholarships · Module 3", hello: "You're on the scholarships page. Tell me your qualification and I'll list what you can get.",
@@ -39,7 +39,7 @@
     aid:          { label: "Financial aid · Module 3", hello: "Ask me about study grants, PTPTN and other financial aid.",
                     sugg: ["Tell me about the study grant", "Is there financial aid for poor students?", "What about PTPTN?"] },
     campus:       { label: "Campus life · Module 4", hello: "You're exploring campus life. Ask about facilities, routes, clubs, hostels or safety.",
-                    sugg: ["Is the library open now?", "How do I get from the Library to the Sports Complex?", "What clubs can I join?", "Who do I call in an emergency?"] },
+                    sugg: ["Is the library open now?", "How do I get from the Library to the Sports Complex?", "I am interested in computer science clubs", "Who do I call in an emergency?"] },
     housing:      { label: "Hostels · Module 4", hello: "Ask me about hostels and accommodation near campus.",
                     sugg: ["Hostels near Kampar campus", "Show me single room options", "How far is the accommodation from campus?"] },
     clubs:        { label: "Clubs & events · Module 4", hello: "Looking for a club or an event? Tell me what you like.",

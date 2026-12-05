@@ -36,7 +36,7 @@ CASES = [  # (conversation id, what the student says, text the answer must conta
     ("f", "Show me all the programme fees", "/fees"),
     ("g", "where is the library", "library|Module 4"),
     ("g", "Is the library open now?", "library|Module 4"),
-    ("h", "What clubs can I join?", "club|Module 4"),
+    ("h", "I am interested in computer science clubs", "Computer Society|Module 4"),
     ("i", "How do I get from Library to Faculty of Science?", "route|Module 4"),
     ("j", "blah blah purple monkey", "did not understand"),
     ("k", "never mind", "stopped"),
