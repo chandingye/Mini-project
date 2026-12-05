@@ -352,11 +352,18 @@
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     // Rasa replies use **bold**, new lines and "- " lists
+    // a short name for a web address: "Open in Google Maps", "Facebook page", "Instagram", or the site name
+    function linkLabel(u) {
+      if (/google\.[a-z.]+\/maps|maps\.google/.test(u)) { return "Open in Google Maps"; }
+      if (/facebook\.com/i.test(u)) { return "Facebook page"; }
+      if (/instagram\.com/i.test(u)) { return "Instagram"; }
+      return u.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+    }
     function toHtml(t) {
       return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")
         // web addresses in answers (Module 4 sends Google Maps routes) become short clickable links
         .replace(/https?:\/\/[^\s<]+/g, function (u) {
-          var label = /google\.[a-z.]+\/maps|maps\.google/.test(u) ? "Open in Google Maps" : u.replace(/^https?:\/\//, "").split("/")[0];
+          var label = linkLabel(u);
           return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
         });
     }
@@ -514,7 +521,13 @@
       if (live && socket) {
         socket.emit("user_uttered", { message: message, session_id: chat.id });
         // no answer on the socket in 6 s: ask again over REST and keep using REST
-        waitTimer = setTimeout(function () { if (typing) { live = false; restSend(message).catch(offline); } }, 6000);
+        // a module can take a while (Module 4 looks up every club); only ask again over REST if the socket really
+        // dropped, otherwise the answer would arrive twice. After 30 s with no answer, say so.
+        waitTimer = setTimeout(function waitMore() {
+          if (!typing) { return; }
+          if (socket && socket.connected) { live = true; waitTimer = setTimeout(function () { if (typing) { busy(false); typing.remove(); typing = null; addRow("note", "No answer yet: a module may be slow or not running. Please try again.", false); } }, 24000); return; }
+          live = false; restSend(message).catch(offline);
+        }, 6000);
       } else {
         restSend(message).catch(offline);
       }

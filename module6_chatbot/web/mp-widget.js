@@ -142,9 +142,16 @@
 
   // ---------- messages ----------
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // a short name for a web address: "Open in Google Maps", "Facebook page", "Instagram", or the site name
+  function linkLabel(u) {
+    if (/google\.[a-z.]+\/maps|maps\.google/.test(u)) { return "Open in Google Maps"; }
+    if (/facebook\.com/i.test(u)) { return "Facebook page"; }
+    if (/instagram\.com/i.test(u)) { return "Instagram"; }
+    return u.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  }
   function fmt(t) {
     return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/https?:\/\/[^\s<"]+/g, function (u) {
-      var label = /google\.[a-z.]+\/maps|maps\.google/.test(u) ? "Open in Google Maps" : u.replace(/^https?:\/\//, "").split("/")[0];
+      var label = linkLabel(u);
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
     });
   }
@@ -226,7 +233,12 @@
     var msg = payload || text;
     if (live && socket) {
       socket.emit("user_uttered", { message: msg, session_id: state.id });
-      waitTimer = setTimeout(function () { if (busy) { live = false; rest(msg).catch(offline); } }, 7000);
+      // a module can be slow: only ask again over REST if the socket really dropped (else the answer comes twice)
+      waitTimer = setTimeout(function () {
+        if (!busy) { return; }
+        if (socket && socket.connected) { waitTimer = setTimeout(function () { if (busy) { done(); add("note", "No answer yet: a module may be slow or not running. Please try again.", false); } }, 24000); return; }
+        live = false; rest(msg).catch(offline);
+      }, 6000);
     } else {
       rest(msg).catch(offline);
     }
