@@ -17,6 +17,7 @@ Each person edits only their own folder, so there are no merge conflicts.
 | Module 4 Rasa NLU | 5005 |
 | Module 6 Rasa action server | 5055 |
 | Module 6 Rasa chatbot (REST + WebSocket) | 5006 |
+| Module 6 web files (chat widget `mp-widget.js`) | 8006 |
 | MySQL (XAMPP) | 3306 |
 
 ## Databases (MySQL)
@@ -71,7 +72,14 @@ $env:FLASK_URL="http://127.0.0.1:5000"
 rasa run actions
 ```
 
-**Window 5 - Module 6 Rasa chatbot (port 5006)**
+**Window 5 - Module 6 web files (port 8006)**: the MP Chatbot button in the bottom-right corner of the module pages
+
+```powershell
+cd module6_chatbot\web
+python -m http.server 8006
+```
+
+**Window 6 - Module 6 Rasa chatbot (port 5006)**
 
 ```powershell
 & "C:\Users\Ho Guan Ting\rasa-env\Scripts\Activate.ps1"

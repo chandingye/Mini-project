@@ -32,6 +32,9 @@ Folder
   actions/modules.py  the shared contract: one action_<module>_answer per module in modules.json
   actions/modules.json  the teammates' modules: label, title, url, intents
   web/chat.html       the main chatbot page (open it in a browser)
+  web/mp-widget.js    the MP Chatbot button for the module pages (bottom-right corner, follows the page topic).
+                      Served on port 8006 (python -m http.server 8006 in web/); a module page adds one line:
+                      <script src="http://localhost:8006/mp-widget.js" defer></script>   (Module 3: data-skip="/chat")
   tools/module_server_template.py  a ready-to-run module server for teammates (standard library only)
   tools/gen_nlu.py    makes data/nlu.yml
   credentials.yml     channels: rest and socketio (WebSocket)
