@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MP Chatbot</title>
+  <!-- The team's main chatbot (Mooncell Processor). It talks to Rasa only (Socket.IO, or REST when the socket
+       cannot connect); Rasa passes each question to the module that owns it (actions/module3.py, actions/modules.py).
+       Open this file in a browser, or serve the folder. Rasa address: window.RASA_URL below. -->
+  <script>
+    window.RASA_URL = window.RASA_URL || "http://localhost:5006";
+    // Colour mode before the page paints: saved choice, else the system setting
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("mpTheme"); } catch (e) {}
+      if (t) { document.documentElement.setAttribute("data-theme", t); }
+    })();
+  </script>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
+  <style>
+    /* Colours come from the logo: blue #0070ff, sky #00a5ff, lime #b8f000, indigo #1a0dc0 */
+    :root {
+      --bg: #f4f6fb; --side: #eceff6; --surface: #ffffff; --surface-2: #f6f8fc; --hover: rgba(10, 30, 80, .06);
+      --border: #dfe4ee; --text: #121826; --muted: #5d6779; --faint: #8b94a6;
+      --blue: #0062e6; --sky: #0095e6; --lime: #6f9c00; --on-blue: #ffffff;
+      --glow-1: rgba(0, 112, 255, .14); --glow-2: rgba(0, 165, 255, .08);
+      --user: #e4ecfb; --user-text: #0f1a33;
+      --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 30px rgba(16, 24, 40, .08);
+      --ok: #16a34a; --off: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f17; --side: #10151f; --surface: #161c28; --surface-2: #121823; --hover: rgba(255, 255, 255, .06);
+        --border: #232c3b; --text: #e8edf7; --muted: #a2acbd; --faint: #6f7a8d;
+        --blue: #3d8bff; --sky: #33b7ff; --lime: #c4f23a; --on-blue: #06101f;
+        --glow-1: rgba(0, 112, 255, .30); --glow-2: rgba(26, 13, 192, .22);
+        --user: #1d2738; --user-text: #e8edf7;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 40px rgba(0, 0, 0, .35);
+        --ok: #4ade80; --off: #fbbf24;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0f17; --side: #10151f; --surface: #161c28; --surface-2: #121823; --hover: rgba(255, 255, 255, .06);
+      --border: #232c3b; --text: #e8edf7; --muted: #a2acbd; --faint: #6f7a8d;
+      --blue: #3d8bff; --sky: #33b7ff; --lime: #c4f23a; --on-blue: #06101f;
+      --glow-1: rgba(0, 112, 255, .30); --glow-2: rgba(26, 13, 192, .22);
+      --user: #1d2738; --user-text: #e8edf7;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 40px rgba(0, 0, 0, .35);
+      --ok: #4ade80; --off: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--bg); color: var(--text); font: 15px/1.6 "Plus Jakarta Sans", system-ui, sans-serif; overflow: hidden; }
+    button { font: inherit; color: inherit; }
+    .app { display: grid; grid-template-columns: 272px 1fr; height: 100dvh; }
+    .app.collapsed { grid-template-columns: 72px 1fr; }
+
+    /* ---------- Sidebar ---------- */
+    .side { background: var(--side); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; padding: 14px 10px; gap: 4px; }
+    .side-top { display: flex; align-items: center; gap: 10px; padding: 4px 6px 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 4px 8px 4px 4px; margin: -4px; border-radius: 999px; cursor: pointer; min-width: 0; }
+    .brand:hover { background: var(--hover); }
+    .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.06); }
+    .brand:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .brand-logo { width: 34px; height: 34px; flex: none; border-radius: 50%; transition: transform .25s; }
+    .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; }
+    .icon-btn { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--muted); flex: none; }
+    .icon-btn:hover { background: var(--hover); color: var(--text); }
+    .icon-btn i { font-size: 1.2rem; }
+    .side-top .icon-btn { margin-left: auto; }
+    .nav-item { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; border-radius: 12px; padding: 9px 12px;
+      text-align: left; cursor: pointer; color: var(--text); white-space: nowrap; overflow: hidden; }
+    .nav-item:hover { background: var(--hover); }
+    .nav-item i { font-size: 1.15rem; color: var(--muted); flex: none; }
+    .nav-item.primary { font-weight: 600; background: var(--surface); box-shadow: var(--shadow); margin-bottom: 8px; }
+    .nav-item.primary i { color: var(--blue); }
+    .nav-item small { display: block; color: var(--faint); font-size: .72rem; line-height: 1.3; }
+    .nav-item .tag { font-size: .64rem; font-weight: 700; letter-spacing: .06em; color: var(--blue); }
+    .side-label { padding: 14px 12px 6px; font-size: .74rem; font-weight: 600; color: var(--faint); letter-spacing: .02em; white-space: nowrap; }
+    .history { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .history .nav-item { font-size: .86rem; padding: 7px 40px 7px 12px; }
+    .history .nav-item span { overflow: hidden; text-overflow: ellipsis; }
+    /* One saved chat: open it, or delete it with the bin that shows on hover */
+    .hist { position: relative; border-radius: 12px; }
+    .hist:hover, .hist.active { background: var(--hover); }
+    .hist.active .nav-item { font-weight: 600; }
+    .hist .nav-item:hover { background: transparent; }
+    .del { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent;
+      color: var(--muted); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .15s, background .15s, color .15s; }
+    .hist:hover .del, .hist:focus-within .del, .hist.active .del { opacity: 1; }
+    .del:hover { background: color-mix(in srgb, #ef4444 16%, transparent); color: #ef4444; }
+    .del i { font-size: 1rem; }
+    @media (hover: none) { .del { opacity: 1; } }
+    .side-label-row { display: flex; align-items: center; justify-content: space-between; padding-right: 6px; }
+    .clear-all { border: 0; background: transparent; color: var(--faint); font-size: .74rem; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+    .clear-all:hover { color: #ef4444; background: color-mix(in srgb, #ef4444 12%, transparent); }
+    .clear-all.confirm { color: #fff; background: #ef4444; }
+    .clear-all[hidden] { display: none; }
+    .app.collapsed .clear-all { display: none; }
+    .history-empty { padding: 4px 12px; color: var(--faint); font-size: .8rem; }
+    .side-foot { border-top: 1px solid var(--border); padding-top: 10px; display: flex; align-items: center; gap: 8px; }
+    .status { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); padding: 0 8px; white-space: nowrap; overflow: hidden; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+    .status.on i { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+    .status.off i { background: var(--off); }
+    .side-foot .icon-btn { margin-left: auto; }
+    .app.collapsed .brand-name, .app.collapsed .nav-item span, .app.collapsed .nav-item small, .app.collapsed .nav-item .txt,
+    .app.collapsed .side-label, .app.collapsed .history, .app.collapsed .status span { display: none; }
+    .app.collapsed .side-top { flex-direction: column; }
+    .app.collapsed .side-top .icon-btn { margin: 0; }
+    .app.collapsed .nav-item { justify-content: center; padding: 10px; }
+    .app.collapsed .side-foot { flex-direction: column; }
+    .app.collapsed .side-foot .icon-btn { margin: 0; }
+
+    /* ---------- Main ---------- */
+    .main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; isolation: isolate; }
+    .main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(60% 55% at 50% 48%, var(--glow-1), transparent 70%), radial-gradient(40% 40% at 50% 58%, var(--glow-2), transparent 70%); transition: opacity .6s; }
+    .main.chatting::before { opacity: .35; }
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
+    .topbar .menu { display: none; }
+    .topbar .title { font-weight: 700; color: var(--muted); }
+    .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 8px 14px; font-size: .84rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+    .pill:hover { border-color: var(--blue); }
+
+    .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    /* Welcome: logo, greeting, the input in the middle */
+    .welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px 8vh; text-align: center; }
+    .welcome-logo { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 22px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 14%, transparent), 0 0 60px color-mix(in srgb, var(--sky) 45%, transparent);
+      animation: float 6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-6px); } }
+    .greet { margin: 0 0 6px; font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.15;
+      background: linear-gradient(95deg, var(--blue) 10%, var(--sky) 45%, var(--lime) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .greet-sub { margin: 0 0 30px; color: var(--muted); font-size: 1.02rem; }
+    .main.chatting .welcome { display: none; }
+
+    /* Conversation */
+    .thread { flex: 1; min-height: 0; overflow-y: auto; display: none; }
+    .main.chatting .thread { display: block; }
+    .thread-inner { max-width: 780px; margin: 0 auto; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 22px; }
+    .row { display: flex; gap: 14px; animation: rise .35s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    .row.user { justify-content: flex-end; }
+    .row .avatar { width: 30px; height: 30px; border-radius: 50%; flex: none; margin-top: 2px; }
+    .bubble { max-width: 100%; overflow-wrap: anywhere; }
+    .row.user .bubble { max-width: 78%; background: var(--user); color: var(--user-text); padding: 10px 16px; border-radius: 22px 22px 6px 22px; }
+    .row.bot .bubble { padding-top: 3px; }
+    .row.bot .bubble b { font-weight: 700; }
+    .row.note { justify-content: center; color: var(--faint); font-size: .82rem; }
+    .dots { display: inline-flex; gap: 5px; padding-top: 12px; }
+    .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); animation: blink 1.2s infinite ease-in-out; }
+    .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: none; } }
+    .reply-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .reply-btns button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: .84rem; cursor: pointer; }
+    .reply-btns button:hover { border-color: var(--blue); color: var(--blue); }
+    .reply-btns button:disabled { opacity: .45; cursor: default; }
+    /* Link to a module's website, under the answer */
+    .open-links { margin-top: 12px; }
+    .open-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .88rem;
+      color: var(--on-blue); background: linear-gradient(95deg, var(--blue), var(--sky)); padding: 9px 16px; border-radius: 999px;
+      box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--blue) 70%, transparent); transition: transform .15s, box-shadow .2s; }
+    .open-link:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--blue) 80%, transparent); }
+    .open-link i { font-size: 1.05rem; }
+
+    /* Composer: the big rounded input (centred on the welcome screen, docked at the bottom while chatting) */
+    .composer-wrap { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 16px 18px; }
+    .welcome .composer-wrap { padding-bottom: 0; }
+    .composer { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 32px; padding: 8px 8px 8px 10px;
+      box-shadow: var(--shadow); transition: border-color .2s, box-shadow .2s; }
+    .composer:focus-within { border-color: color-mix(in srgb, var(--blue) 55%, var(--border)); box-shadow: var(--shadow), 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent); }
+    .composer input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1rem; padding: 12px 6px; }
+    .composer input::placeholder { color: var(--faint); }
+    .send { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--blue); color: var(--on-blue); display: grid; place-items: center; cursor: pointer; flex: none; transition: transform .15s, opacity .2s; }
+    .send i { font-size: 1.2rem; }
+    .send:hover { transform: scale(1.05); }
+    .send:disabled { opacity: .35; cursor: default; transform: none; }
+    .fine { text-align: center; color: var(--faint); font-size: .74rem; margin-top: 10px; }
+    .welcome .fine { display: none; }
+    .main:not(.chatting) .docked { display: none; }
+
+    /* Suggestions under the welcome input, and the "+" menu */
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; max-width: 780px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent);
+      border-radius: 999px; padding: 9px 16px; font-size: .88rem; cursor: pointer; transition: border-color .2s, transform .2s; }
+    .chip:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .chip i { color: var(--blue); font-size: 1.05rem; }
+    .plus-menu { position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 280px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 8px; display: none; z-index: 5; text-align: left; }
+    .plus-menu.open { display: block; }
+    .composer-box { position: relative; }
+    .welcome .plus-menu { bottom: auto; top: calc(100% + 8px); }
+
+    .side-backdrop { display: none; }
+    @media (max-width: 860px) {
+      .app, .app.collapsed { grid-template-columns: 1fr; }
+      .side { position: fixed; inset: 0 auto 0 0; width: 280px; z-index: 20; transform: translateX(-100%); transition: transform .25s; }
+      .app.side-open .side { transform: none; }
+      .app.side-open .side-backdrop { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, .4); }
+      .side-top .collapse { display: none; }
+      .topbar .menu { display: grid; }
+      .row.user .bubble { max-width: 88%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ===== Sidebar: new chat, the team's modules, recent chats ===== -->
+    <aside class="side" aria-label="Chats and modules">
+      <div class="side-top">
+        <!-- Logo: back to the home screen ("How can I help you today?") -->
+        <button type="button" class="brand" id="homeBtn" aria-label="MP Chatbot home" title="Home">
+          <img class="brand-logo" src="logo.png" alt="">
+          <span class="brand-name">MP Chatbot</span>
+        </button>
+        <button type="button" class="icon-btn collapse" id="collapseBtn" aria-label="Collapse the sidebar" title="Collapse"><i class="ph ph-sidebar-simple"></i></button>
+      </div>
+      <button type="button" class="nav-item primary" id="newChat"><i class="ph ph-note-pencil"></i><span class="txt">New chat</span></button>
+
+      <div class="side-label">Modules</div>
+      <!-- One entry per team module. data-ask is the question it sends: a general one, so the chatbot then asks
+           which programme / qualification (never a fixed example such as one programme). -->
+      <button type="button" class="nav-item" data-ask="What are the programme fees?"><i class="ph ph-receipt"></i>
+        <span class="txt"><span class="tag">MODULE 3</span><small>Fees, scholarships and aid</small></span></button>
+      <button type="button" class="nav-item" data-ask="Estimate my cost"><i class="ph ph-calculator"></i>
+        <span class="txt"><span class="tag">MODULE 3</span><small>Estimate my total cost</small></span></button>
+      <button type="button" class="nav-item" data-ask="What facilities are on campus?"><i class="ph ph-buildings"></i>
+        <span class="txt"><span class="tag">MODULE 4</span><small>Campus facilities and student life</small></span></button>
+
+      <div class="side-label-row">
+        <div class="side-label">Recent</div>
+        <button type="button" class="clear-all" id="clearAll" hidden>Clear all</button>
+      </div>
+      <div class="history" id="history"></div>
+
+      <div class="side-foot">
+        <div class="status" id="status" role="status"><i></i><span id="statusText">Connecting…</span></div>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode" title="Light / dark"><i class="ph ph-moon"></i></button>
+      </div>
+    </aside>
+    <div class="side-backdrop" id="backdrop"></div>
+
+    <!-- ===== Main ===== -->
+    <main class="main" id="main">
+      <div class="topbar">
+        <button type="button" class="icon-btn menu" id="menuBtn" aria-label="Open the sidebar"><i class="ph ph-list"></i></button>
+        <span class="title" id="chatTitle">MP Chatbot</span>
+        <button type="button" class="pill" id="newChatTop"><i class="ph ph-plus"></i>New chat</button>
+      </div>
+
+      <div class="stage">
+        <!-- Welcome screen (before the first message) -->
+        <section class="welcome" aria-label="Start a chat">
+          <img class="welcome-logo" src="logo.png" alt="MP Chatbot logo">
+          <h1 class="greet">How can I help you today?</h1>
+          <p class="greet-sub">Fees, scholarships, your total cost, campus life. One chatbot for every module.</p>
+          <div class="composer-wrap">
+            <div class="composer-box">
+              <form class="composer" data-composer>
+                <button type="button" class="icon-btn" data-plus aria-label="Show what I can ask" title="What I can ask"><i class="ph ph-plus"></i></button>
+                <input type="text" autocomplete="off" placeholder="Ask about fees, scholarships, campus life…" aria-label="Your message">
+                <button type="submit" class="send" aria-label="Send"><i class="ph ph-arrow-up"></i></button>
+              </form>
+              <div class="plus-menu" data-menu></div>
+            </div>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-ask="What are the programme fees?"><i class="ph ph-receipt"></i>Programme fees</button>
+            <button type="button" class="chip" data-ask="Estimate my cost"><i class="ph ph-calculator"></i>Estimate my cost</button>
+            <button type="button" class="chip" data-ask="What scholarships are available?"><i class="ph ph-medal"></i>Scholarships</button>
+            <button type="button" class="chip" data-ask="Is there any financial aid?"><i class="ph ph-hand-heart"></i>Financial aid</button>
+            <button type="button" class="chip" data-ask="What clubs can I join?"><i class="ph ph-users-three"></i>Student life</button>
+          </div>
+        </section>
+
+        <!-- Conversation -->
+        <section class="thread" id="thread" aria-live="polite"><div class="thread-inner" id="log"></div></section>
+        <div class="composer-wrap docked">
+          <div class="composer-box">
+            <form class="composer" data-composer>
+              <button type="button" class="icon-btn" data-plus aria-label="Show what I can ask" title="What I can ask"><i class="ph ph-plus"></i></button>
+              <input type="text" autocomplete="off" placeholder="Ask a follow-up…" aria-label="Your message">
+              <button type="submit" class="send" aria-label="Send"><i class="ph ph-arrow-up"></i></button>
+            </form>
+            <div class="plus-menu" data-menu></div>
+          </div>
+          <p class="fine">Answers come from each module's own data. Fees may vary by about 10%.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var URL_BASE = String(window.RASA_URL).replace(/\/$/, "");
+    var app = document.getElementById("app"), main = document.getElementById("main");
+    var log = document.getElementById("log"), thread = document.getElementById("thread");
+    var forms = document.querySelectorAll("[data-composer]");
+    var socket = null, live = false, typing = null, waitTimer = null, busyNow = false;
+    var MENU = [
+      ["ph-receipt", "Module 3", "Programme fees", "What are the programme fees?"],
+      ["ph-calculator", "Module 3", "Estimate my total cost", "Estimate my cost"],
+      ["ph-medal", "Module 3", "Scholarships", "What scholarships are available?"],
+      ["ph-hand-heart", "Module 3", "Financial aid", "Is there any financial aid?"],
+      ["ph-buildings", "Module 4", "Campus facilities", "What facilities are on campus?"],
+      ["ph-users-three", "Module 4", "Student life", "What clubs can I join?"]
+    ];
+
+    // ---------- Saved chats (this browser only) ----------
+    function store(k, v) { try { if (v === undefined) { return JSON.parse(localStorage.getItem(k) || "null"); } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+    var chats = store("mpChats") || [];   // [{id, title, msgs: [{who, html}]}], newest first
+    var chat = null;
+    function newId() { return "web-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+    function save() {
+      if (!chat || !chat.msgs.length) { return; }
+      chats = [chat].concat(chats.filter(function (c) { return c.id !== chat.id; })).slice(0, 30);
+      store("mpChats", chats);
+      drawHistory();
+    }
+    function drawHistory() {
+      var h = document.getElementById("history");
+      h.innerHTML = chats.length ? chats.map(function (c) {
+        return '<div class="hist' + (chat && c.id === chat.id ? " active" : "") + '">' +
+          '<button type="button" class="nav-item" data-chat="' + c.id + '"><i class="ph ph-chat-circle"></i><span>' + esc(c.title) + "</span></button>" +
+          '<button type="button" class="del" data-del="' + c.id + '" aria-label="Delete the chat ' + esc(c.title) + '" title="Delete"><i class="ph ph-trash"></i></button></div>';
+      }).join("") : '<div class="history-empty">Your chats will show here.</div>';
+      var clear = document.getElementById("clearAll");
+      clear.hidden = !chats.length;
+      clear.classList.remove("confirm"); clear.textContent = "Clear all";
+    }
+    // Delete one saved chat. Deleting the open chat goes back to the home screen.
+    function deleteChat(id) {
+      chats = chats.filter(function (c) { return c.id !== id; });
+      store("mpChats", chats);
+      if (chat && chat.id === id) { newChat(); } else { drawHistory(); }
+    }
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    // Rasa replies use **bold**, new lines and "- " lists
+    function toHtml(t) {
+      return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")
+        // web addresses in answers (Module 4 sends Google Maps routes) become short clickable links
+        .replace(/https?:\/\/[^\s<]+/g, function (u) {
+          var label = /google\.[a-z.]+\/maps|maps\.google/.test(u) ? "Open in Google Maps" : u.replace(/^https?:\/\//, "").split("/")[0];
+          return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+        });
+    }
+
+    function addRow(who, html, keep) {
+      var row = document.createElement("div");
+      row.className = "row " + who;
+      row.innerHTML = (who === "bot" ? '<img class="avatar" src="logo.png" alt="">' : "") + '<div class="bubble">' + html + "</div>";
+      log.appendChild(row);
+      thread.scrollTop = thread.scrollHeight;
+      if (keep !== false && chat && who !== "note") { chat.msgs.push({ who: who, html: html }); }
+      return row;
+    }
+    function setStatus(state, text) {
+      document.getElementById("status").className = "status " + state;
+      document.getElementById("statusText").textContent = text;
+    }
+    function busy(on) {
+      busyNow = on;
+      Array.prototype.forEach.call(document.querySelectorAll(".send"), function (b) { b.disabled = on; });
+      if (on && !typing) { typing = addRow("bot", '<span class="dots"><span></span><span></span><span></span></span>', false); }
+      if (!on && typing) { typing.remove(); typing = null; }
+    }
+    function startChatting() {
+      if (!main.classList.contains("chatting")) {
+        main.classList.add("chatting");
+        setTimeout(function () { var i = document.querySelector(".docked input"); if (i) { i.focus(); } }, 50);
+      }
+    }
+
+    // ---------- One Rasa message: text and optional buttons ----------
+    // Bot messages wait in a queue and are typed out one character at a time, one message after another.
+    // Send stays disabled until the last one has finished typing. Clicking a bubble finishes it at once.
+    var queue = [], typingNow = false, skipTyping = null;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(m) {
+      clearTimeout(waitTimer);
+      if (typing) { typing.remove(); typing = null; }   // the "..." dots go, the answer starts typing
+      queue.push(m);
+      if (!typingNow) { nextMessage(); }
+    }
+    function nextMessage() {
+      var m = queue.shift();
+      if (!m) { typingNow = false; busy(false); return; }
+      typingNow = true;
+      renderMessage(m, nextMessage);
+    }
+    function renderMessage(m, done) {
+      var finish = function () {
+        if (m.image) { addRow("bot", '<img src="' + esc(m.image) + '" alt="" style="max-width:100%;border-radius:12px">'); }
+        // A link to a module's website: {"open_url", "label", "auto"} (Socket.IO sends it as is, REST inside "custom.data")
+        var link = m.custom ? (m.custom.data || m.custom) : (m.open_url ? m : null);
+        if (link && link.open_url) { showLink(link); }
+        save();
+        done();
+      };
+      if (!m.text) { finish(); return; }
+      var btns = ((m.buttons && m.buttons.length) ? m.buttons : (m.quick_replies || [])).map(function (b) {   // REST: buttons, Socket.IO: quick_replies
+        return '<button type="button" data-payload="' + esc(b.payload) + '">' + esc(b.title) + "</button>";
+      }).join("");
+      var row = addRow("bot", toHtml(m.text) + (btns ? '<div class="reply-btns">' + btns + "</div>" : ""));
+      typeOut(row.querySelector(".bubble"), finish);
+    }
+    // Empties every text node in the bubble (keeping <b> and <br>), then puts the characters back one by one.
+    function typeOut(bubble, done) {
+      var extras = bubble.querySelectorAll(".reply-btns");
+      var nodes = [], texts = [], total = 0;
+      var walker = document.createTreeWalker(bubble, NodeFilter.SHOW_TEXT, null, false), n;
+      while ((n = walker.nextNode())) {
+        if (n.parentNode.closest(".reply-btns")) { continue; }
+        nodes.push(n); texts.push(n.nodeValue); total += n.nodeValue.length; n.nodeValue = "";
+      }
+      if (reduceMotion || !total) { nodes.forEach(function (x, i) { x.nodeValue = texts[i]; }); done(); return; }
+      Array.prototype.forEach.call(extras, function (x) { x.style.display = "none"; });
+      // Short answers type at about 25 ms a character; long ones speed up so they finish in about 4 s
+      var delay = Math.max(8, Math.min(25, 4000 / total));
+      var step = delay === 8 ? Math.ceil(total * 8 / 4000) : 1;
+      var ni = 0, ci = 0, timer = null, ended = false;
+      function end() {
+        if (ended) { return; }
+        ended = true; clearTimeout(timer); skipTyping = null;
+        bubble.removeEventListener("click", end);
+        for (; ni < nodes.length; ni++) { nodes[ni].nodeValue = texts[ni]; }
+        Array.prototype.forEach.call(extras, function (x) { x.style.display = ""; });
+        thread.scrollTop = thread.scrollHeight;
+        done();
+      }
+      function tick() {
+        for (var k = 0; k < step && ni < nodes.length; k++) {
+          ci++;
+          nodes[ni].nodeValue = texts[ni].slice(0, ci);
+          if (ci >= texts[ni].length) { ni++; ci = 0; }
+        }
+        thread.scrollTop = thread.scrollHeight;
+        if (ni >= nodes.length) { end(); return; }
+        timer = setTimeout(tick, delay);
+      }
+      skipTyping = end;
+      bubble.addEventListener("click", end);
+      tick();
+    }
+
+    // The link goes under the bot's last answer as a button. auto: open it in a new tab straight away
+    // (the browser allows this right after the student pressed Send; if it blocks the tab, the button is there).
+    function showLink(link) {
+      var url = String(link.open_url);
+      if (!/^https?:\/\//i.test(url)) { return; }
+      var html = '<div class="open-links"><a class="open-link" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        '<i class="ph ph-arrow-square-out"></i>' + esc(link.label || "Open") + "</a></div>";
+      var rows = log.querySelectorAll(".row.bot:not(.typing-row) .bubble");
+      var last = rows[rows.length - 1];
+      if (last && log.lastElementChild && log.lastElementChild.contains(last)) {
+        last.insertAdjacentHTML("beforeend", html);
+        if (chat && chat.msgs.length) { chat.msgs[chat.msgs.length - 1].html = last.innerHTML; }
+      } else {
+        addRow("bot", html);
+      }
+      if (link.auto) {
+        var win = null;
+        try { win = window.open(url, "_blank"); } catch (e) { win = null; }
+        if (win) { try { win.opener = null; } catch (e) {} }   // the new tab cannot reach back into the chat
+        else { addRow("note", "Your browser did not open a new tab. Press the button above.", false); }
+      }
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function restSend(message) {
+      return fetch(URL_BASE + "/webhooks/rest/webhook", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sender: chat.id, message: message })
+      }).then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+        .then(function (list) {
+          if (!list.length) { show({ text: "Sorry, I have no answer for that. Try asking in another way." }); return; }
+          setStatus("on", "Online");
+          list.forEach(show);
+        });
+    }
+    function offline() {
+      busy(false);
+      setStatus("off", "Offline");
+      addRow("note", "The chatbot server is not running. Start it with: rasa run --enable-api --cors \"*\"", false);
+    }
+
+    // display = what the student sees; message = what Rasa receives (a button's payload)
+    function send(display, message) {
+      if (busyNow || !String(display).trim()) { return; }
+      if (!chat) { chat = { id: newId(), title: "", msgs: [] }; }
+      if (!chat.title) { chat.title = display.length > 42 ? display.slice(0, 40) + "…" : display; document.getElementById("chatTitle").textContent = chat.title; }
+      closeMenus();
+      startChatting();
+      Array.prototype.forEach.call(log.querySelectorAll(".reply-btns button"), function (b) { b.disabled = true; });
+      addRow("user", esc(display));
+      save();
+      busy(true);
+      if (live && socket) {
+        socket.emit("user_uttered", { message: message, session_id: chat.id });
+        // no answer on the socket in 6 s: ask again over REST and keep using REST
+        waitTimer = setTimeout(function () { if (typing) { live = false; restSend(message).catch(offline); } }, 6000);
+      } else {
+        restSend(message).catch(offline);
+      }
+    }
+
+    // ---------- Chats: new, open a saved one ----------
+    function connectSocket() {
+      if (typeof io === "undefined") { return; }
+      if (socket) { socket.off(); socket.disconnect(); }
+      live = false;
+      socket = io(URL_BASE, { path: "/socket.io", transports: ["websocket", "polling"], reconnectionAttempts: 3, timeout: 4000, forceNew: true });
+      socket.on("connect", function () { socket.emit("session_request", { session_id: chat ? chat.id : null }); });
+      socket.on("session_confirm", function () { live = true; setStatus("on", "Online"); });
+      socket.on("bot_uttered", show);
+      socket.on("disconnect", function () { live = false; });
+      socket.on("connect_error", function () { live = false; });
+    }
+    // Leaving a chat: drop the waiting answers and finish the one being typed, so nothing lands in the next chat
+    function stopTyping() { queue = []; if (skipTyping) { skipTyping(); } typingNow = false; }
+    function newChat() {
+      stopTyping();
+      chat = { id: newId(), title: "", msgs: [] };
+      log.innerHTML = "";
+      main.classList.remove("chatting");
+      document.getElementById("chatTitle").textContent = "MP Chatbot";
+      busy(false);
+      drawHistory();
+      connectSocket();   // a fresh conversation for Rasa too
+      app.classList.remove("side-open");
+      var i = document.querySelector(".welcome input"); if (i) { i.focus(); }
+    }
+    function openChat(id) {
+      var c = chats.filter(function (x) { return x.id === id; })[0];
+      if (!c) { return; }
+      stopTyping();
+      chat = c;
+      log.innerHTML = "";
+      c.msgs.forEach(function (m) { addRow(m.who, m.html, false); });
+      Array.prototype.forEach.call(log.querySelectorAll(".reply-btns button"), function (b) { b.disabled = true; });
+      document.getElementById("chatTitle").textContent = c.title;
+      startChatting();
+      drawHistory();
+      connectSocket();
+      app.classList.remove("side-open");
+    }
+
+    // ---------- "+" menu ----------
+    function closeMenus() { Array.prototype.forEach.call(document.querySelectorAll("[data-menu]"), function (m) { m.classList.remove("open"); }); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-menu]"), function (m) {
+      m.innerHTML = MENU.map(function (x) {
+        return '<button type="button" class="nav-item" data-ask="' + esc(x[3]) + '"><i class="ph ' + x[0] + '"></i><span class="txt"><span class="tag">' +
+          esc(x[1].toUpperCase()) + "</span><small>" + esc(x[2]) + "</small></span></button>";
+      }).join("");
+    });
+
+    // ---------- Events ----------
+    Array.prototype.forEach.call(forms, function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = f.querySelector("input"), q = input.value.trim();
+        if (!q || busyNow) { return; }
+        input.value = "";
+        send(q, q);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      var plus = e.target.closest("[data-plus]");
+      if (plus) {
+        var menu = plus.closest(".composer-box").querySelector("[data-menu]");
+        var open = !menu.classList.contains("open");
+        closeMenus(); if (open) { menu.classList.add("open"); }
+        return;
+      }
+      if (!e.target.closest("[data-menu]")) { closeMenus(); }
+      var ask = e.target.closest("[data-ask]");
+      if (ask) { if (chat && chat.msgs.length && ask.closest(".side")) { newChat(); } send(ask.getAttribute("data-ask"), ask.getAttribute("data-ask")); app.classList.remove("side-open"); return; }
+      var pay = e.target.closest("[data-payload]");
+      if (pay && !pay.disabled) { send(pay.textContent, pay.getAttribute("data-payload")); return; }
+      var del = e.target.closest("[data-del]");
+      if (del) { deleteChat(del.getAttribute("data-del")); return; }
+      var saved = e.target.closest("[data-chat]");
+      if (saved) { openChat(saved.getAttribute("data-chat")); }
+    });
+    // "Clear all" asks once: the first click turns it red ("Click again to delete all"), the second deletes
+    var clearTimer = null;
+    document.getElementById("clearAll").addEventListener("click", function () {
+      var b = this;
+      if (!b.classList.contains("confirm")) {
+        b.classList.add("confirm"); b.textContent = "Click again to delete all";
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(function () { b.classList.remove("confirm"); b.textContent = "Clear all"; }, 3000);
+        return;
+      }
+      clearTimeout(clearTimer);
+      chats = []; store("mpChats", chats);
+      newChat();
+    });
+    document.getElementById("newChat").addEventListener("click", newChat);
+    document.getElementById("homeBtn").addEventListener("click", newChat);   // the logo goes back to the home screen
+    document.getElementById("newChatTop").addEventListener("click", newChat);
+    document.getElementById("collapseBtn").addEventListener("click", function () { app.classList.toggle("collapsed"); });
+    document.getElementById("menuBtn").addEventListener("click", function () { app.classList.add("side-open"); });
+    document.getElementById("backdrop").addEventListener("click", function () { app.classList.remove("side-open"); });
+
+    // Light / dark
+    function isDark() {
+      var t = document.documentElement.getAttribute("data-theme");
+      return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function paintTheme() { document.querySelector("#themeBtn i").className = "ph " + (isDark() ? "ph-sun" : "ph-moon"); }
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("mpTheme", next); } catch (e) {}
+      paintTheme();
+    });
+    paintTheme();
+
+    // Is Rasa running?
+    fetch(URL_BASE + "/").then(function (r) { return r.text(); })
+      .then(function () { setStatus("on", "Online"); })
+      .catch(function () { setStatus("off", "Offline"); });
+
+    newChat();
+  })();
+  </script>
+</body>
+</html>

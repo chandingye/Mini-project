@@ -10,6 +10,9 @@ rasa-env/
 models/
 *.tar.gz
 
+# Node.js (npm install makes it again)
+node_modules/
+
 # Secrets (API keys, database passwords)
 .env
 *.env
@@ -19,4 +22,3 @@ models/
 Thumbs.db
 .vscode/
 .idea/
-node_modules/

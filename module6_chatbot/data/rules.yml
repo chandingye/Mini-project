@@ -31,6 +31,11 @@ rules:
     - intent: nlu_fallback
     - action: utter_default
 
+- rule: Out of scope (nonsense or other topics)
+  steps:
+    - intent: out_of_scope
+    - action: utter_default
+
 - rule: Fee question
   steps:
     - intent: ask_fee
@@ -43,6 +48,10 @@ rules:
   steps:
     - intent: inform
     - action: action_programme_fee
+    # the action answers and clears pending_intent; without this line the rule no longer matches afterwards and
+    # Rasa adds "Sorry, I did not understand that" after the fee
+    - slot_was_set:
+        - pending_intent: none
 
 - rule: Scholarship question
   steps:
@@ -64,79 +73,13 @@ rules:
     - intent: ask_student_life
     - action: action_module4_answer
 
-# ---- the cost estimate form ----
-- rule: Start the estimate form
+# ---- the cost estimate: Module 3's website does it (the chat opens its cost estimator) ----
+- rule: Cost estimate opens Module 3's estimator
   steps:
     - intent: ask_estimate
-    - action: estimate_form
-    - active_loop: estimate_form
-
-- rule: Finish the estimate form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - action: estimate_form
-    - active_loop: null
-    - slot_was_set:
-        - requested_slot: null
-    - action: action_estimate_cost
-
-- rule: Stop the form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - intent: stop
-    - action: action_deactivate_loop
-    - active_loop: null
-    - slot_was_set:
-        - requested_slot: null
-    - action: utter_cancelled
+    - action: action_open_estimate
 
 - rule: Stop anytime
   steps:
     - intent: stop
     - action: utter_cancelled
-
-# questions asked in the middle of the form: answer, then go on with the form
-- rule: Out of scope
-  condition:
-    - active_loop: null
-  steps:
-    - intent: out_of_scope
-    - action: utter_default
-
-- rule: Out of scope inside the form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - intent: out_of_scope
-    - action: utter_default
-    - action: estimate_form
-    - active_loop: estimate_form
-
-- rule: Fee question inside the form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - intent: ask_fee
-    - action: action_programme_fee
-    - action: estimate_form
-    - active_loop: estimate_form
-
-- rule: Scholarship question inside the form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - intent: ask_scholarships
-    - action: action_list_scholarships
-    - action: estimate_form
-    - active_loop: estimate_form
-
-- rule: Financial aid question inside the form
-  condition:
-    - active_loop: estimate_form
-  steps:
-    - intent: ask_financial_aid
-    - action: action_financial_aid
-    - action: estimate_form
-    - active_loop: estimate_form

@@ -120,91 +120,132 @@ nlu:
     - reset
 - intent: ask_fee
   examples: |
-    - how much is [Economics Global Economics](programme)
-    - how much is [Accounting](programme)
-    - how much is [Science Agricultural Science](programme)
+    - how much is [Educational Technology](programme)
+    - how much is [Strategic Communication](programme)
+    - how much is [Technology in Industrial Management](programme)
     - what is the fee for [Corporate Communication](programme)
-    - what is the fee for [Arts Journalism in Chinese Media](programme)
-    - what is the fee for [Software Engineering](programme)
-    - tuition fee of [Science Food Science](programme)
-    - tuition fee of [Sustainable Construction Management](programme)
-    - tuition fee of [Science in Mathematics](programme)
-    - how much does [Arts English Language](programme) cost
-    - how much does [Software Engineering - 2u2i Mode](programme) cost
-    - how much does [Data Science](programme) cost
-    - fees for [Arts](programme) for [domestic](student_type) students
-    - fees for [Software Engineering - 2u2i Mode](programme) for [Malaysian](student_type) students
-    - fees for [Technology in Electronic Systems](programme) for [international](student_type) students
-    - what is the [Technology in Electronic Systems](programme) fee for [foreign](student_type) students
-    - what is the [Strategic Communication](programme) fee for [domestic](student_type) students
-    - what is the [Building and Property Management](programme) fee for [Malaysian](student_type) students
-    - tell me the price of [Science Dietetics](programme)
-    - tell me the price of [Medical Science](programme)
-    - tell me the price of [Corporate Communication](programme)
-    - how expensive is [Technology in Industrial Management](programme)
-    - how expensive is [Technology in Electronic Systems](programme)
-    - how expensive is [Quantity Surveying](programme)
-    - what is the total fee of [Business Administration Entrepreneurship](programme)
-    - what is the total fee of [Science Biotechnology](programme)
-    - what is the total fee of [Technology in Industrial Management](programme)
-    - [Science Logistics and International Shipping](programme) fee
-    - [Educational Technology](programme) fee
-    - how much for [CS](programme) as a [domestic](student_type) student
-    - how much for [Chinese Studies](programme) as a [Malaysian](student_type) student
-    - how much for [Chinese Studies](programme) as a [foreign](student_type) student
-    - what is the tuition for [Electrical and Electronic Engineering](programme)
-    - what is the tuition for [Communication Public Relations](programme)
-    - what is the tuition for [Philosophy](programme)
-    - can you tell me the fees of [Business Administration Retail Management](programme)
-    - can you tell me the fees of [Educational Technology](programme)
-    - can you tell me the fees of [Business Administration Entrepreneurship](programme)
-    - i want to know the fee of [Science Biotechnology](programme)
-    - i want to know the fee of [Educational Technology](programme)
-    - i want to know the fee of [Finance](programme)
-    - how much do [Malaysian](student_type) students pay for [Educational Technology](programme)
-    - how much do [international](student_type) students pay for [Software Engineering](programme)
-    - how much do [Malaysian](student_type) students pay for [Software Engineering](programme)
-    - what does [Science Architecture](programme) cost in total
-    - what does [Science Dietetics](programme) cost in total
-    - what does [Chinese Studies](programme) cost in total
-    - fee for [Science Actuarial Science](programme)
-    - fee for [Data Science](programme)
-    - fee for [Communication Public Relations](programme)
-    - [Arts](programme) tuition fees
-    - [Science Logistics and International Shipping](programme) tuition fees
-    - [Electrical Engineering](programme) tuition fees
+    - what is the fee for [Business Administration with Healthcare Management](programme)
+    - what is the fee for [Science Biomedical Science](programme)
+    - tuition fee of [Computer Science](programme)
+    - tuition fee of [Accounting](programme)
+    - tuition fee of [Arts Game Design](programme)
+    - how much does [Strategic Communication](programme) cost
+    - how much does [Software Engineering](programme) cost
+    - how much does [Electrical and Electronic Engineering](programme) cost
+    - fees for [Arts Digital Animation](programme) for [international](student_type) students
+    - fees for [Science Dietetics](programme) for [foreign](student_type) students
+    - fees for [Sustainable Construction Management](programme) for [domestic](student_type) students
+    - what is the [Business Administration Retail Management](programme) fee for [foreign](student_type) students
+    - what is the [Business Administration Retail Management](programme) fee for [domestic](student_type) students
+    - what is the [Science Occupational Safety and Health with Environmental Health](programme) fee for [Malaysian](student_type) students
+    - tell me the price of [foundation in arts](programme)
+    - tell me the price of [Science Agricultural Science](programme)
+    - tell me the price of [Science Actuarial Science](programme)
+    - how expensive is [Foundation in Arts](programme)
+    - how expensive is [Nursing](programme)
+    - how expensive is [Biomedical Engineering](programme)
+    - what is the total fee of [Strategic Communication](programme)
+    - what is the total fee of [Science Occupational Safety and Health with Environmental Health](programme)
+    - what is the total fee of [Science Food Science](programme)
+    - [Electrical Engineering](programme) fee
+    - [Medical Science](programme) fee
+    - [CS](programme) fee
+    - how much for [Science](programme) as a [domestic](student_type) student
+    - how much for [Science Applied Mathematics with Computing](programme) as a [local](student_type) student
+    - how much for [Business Administration Banking and Finance](programme) as a [foreign](student_type) student
+    - what is the tuition for [Technology in Electronic Systems](programme)
+    - what is the tuition for [Arts Graphic Design and Multimedia](programme)
+    - what is the tuition for [foundation in science](programme)
+    - can you tell me the fees of [Medical Science](programme)
+    - can you tell me the fees of [Science Game Development](programme)
+    - can you tell me the fees of [Electrical Engineering](programme)
+    - i want to know the fee of [Technology in Electronic Systems](programme)
+    - i want to know the fee of [Materials Engineering](programme)
+    - i want to know the fee of [Financial Economics Analytics](programme)
+    - how much do [local](student_type) students pay for [foundation in science](programme)
+    - how much do [foreign](student_type) students pay for [Strategic Communication](programme)
+    - how much do [domestic](student_type) students pay for [Medical Science](programme)
+    - what does [Science Actuarial Science](programme) cost in total
+    - what does [Science in Mathematics](programme) cost in total
+    - what does [Science Applied Mathematics with Computing](programme) cost in total
+    - fee for [Electrical Engineering](programme)
+    - fee for [Educational Technology](programme)
+    - fee for [Business Administration Retail Management](programme)
+    - [Arts Game Design](programme) tuition fees
+    - [Biomedical Engineering](programme) tuition fees
+    - [Arts Journalism in Chinese Media](programme) tuition fees
     - how much is the tuition fee
     - what are the fees
     - i want to know the tuition fees
     - what is the fee for [international](student_type) students
-    - what is the fee for [foreign](student_type) students
+    - what is the fee for [overseas](student_type) students
     - how much is a degree at UTAR
     - what are the programme fees
     - how much is the fee
     - tell me the tuition fees
     - show me the fees
+    - give me [Arts Game Design](programme) programme fee
+    - give me [Software Engineering](programme) programme fee
+    - give me [CS](programme) programme fee
+    - give me [Science Actuarial Science](programme) and [Science Occupational Safety and Health with Environmental Health](programme) programme fees
+    - give me [Project Management](programme) and [Strategic Communication](programme) programme fees
+    - give me [Science Dietetics](programme) and [Science](programme) programme fees
+    - give me [Doctor of Philosophy](programme), [Accounting](programme) and [Creative Media](programme) programme fee
+    - give me [Financial Economics Analytics](programme), [Science in Mathematics](programme) and [Civil Engineering](programme) programme fee
+    - give me [Business Administration Retail Management](programme), [Science in Mathematics](programme) and [Arts Graphic Design and Multimedia](programme) programme fee
+    - how much are [Electrical and Electronic Engineering](programme) and [Business Administration Banking and Finance](programme)
+    - how much are [Electrical Engineering](programme) and [Software Engineering](programme)
+    - how much are [Arts Digital Animation](programme) and [Foundation in Arts](programme)
+    - fees for [Doctor of Philosophy](programme) and [Industrial and Organisational Psychology](programme)
+    - fees for [Foundation in Science](programme) and [Nursing](programme)
+    - fees for [Electrical Engineering](programme) and [Biomedical Engineering](programme)
+    - what are the fees of [Arts Graphic Design and Multimedia](programme), [Science](programme) and [Software Engineering - 2u2i Mode](programme)
+    - what are the fees of [Computer Science](programme), [Arts Journalism in Chinese Media](programme) and [Industrial and Organisational Psychology](programme)
+    - what are the fees of [Sustainable Construction Management](programme), [Computer Science](programme) and [Arts Journalism in Chinese Media](programme)
+    - compare the fees of [Accounting](programme) and [Technology in Electronic Systems](programme)
+    - compare the fees of [Science in Mathematics](programme) and [Science Dietetics](programme)
+    - compare the fees of [Creative Media](programme) and [Business Administration](programme)
+    - [Science Game Development](programme), [Biomedical Engineering](programme) and [Science Agricultural Science](programme) fees
+    - [Science Game Development](programme), [Business Administration](programme) and [Financial Economics Analytics](programme) fees
+    - [Business Administration](programme), [Environmental Technology](programme) and [Electrical Engineering](programme) fees
+    - show me the fees for [Educational Technology](programme) and [Science Agricultural Science](programme)
+    - show me the fees for [Mechatronics Engineering](programme) and [Doctor of Philosophy](programme)
+    - show me the fees for [Environmental Technology](programme) and [Science Game Development](programme)
+    - tell me the programme fees of [Technology in Electronic Systems](programme) and [Chinese Studies](programme)
+    - tell me the programme fees of [Business Administration with Healthcare Management](programme) and [Electrical and Electronic Engineering](programme)
+    - tell me the programme fees of [Strategic Communication](programme) and [Science Chemistry](programme)
+    - how much do [Industrial and Organisational Psychology](programme) and [Science Actuarial Science](programme) cost
+    - how much do [Science Biotechnology](programme) and [Electrical and Electronic Engineering](programme) cost
+    - how much do [Project Management](programme) and [Science Dietetics](programme) cost
+    - list the fees of [Foundation in Science](programme), [Software Engineering](programme) and [Business Administration Retail Management](programme)
+    - list the fees of [Foundation in Arts](programme), [Science Dietetics](programme) and [Computer Science](programme)
+    - list the fees of [Software Engineering - 2u2i Mode](programme), [Science Biomedical Science](programme) and [Arts Applied Chinese Language](programme)
+    - i want the fees of [Technology in Industrial Management](programme) and [Software Engineering - 2u2i Mode](programme)
+    - i want the fees of [Software Engineering](programme) and [Corporate Communication](programme)
+    - i want the fees of [Arts Game Design](programme) and [Arts Digital Animation](programme)
 - intent: ask_scholarships
   examples: |
     - what scholarships are available
-    - which scholarships can i get with [Foundation](qualification)
-    - which scholarships can i get with [Diploma](qualification)
-    - which scholarships can i get with [SPM](qualification)
+    - which scholarships can i get with [Bachelor's degree](qualification)
+    - which scholarships can i get with [A-Level](qualification)
+    - which scholarships can i get with [STPM](qualification)
     - list all scholarships
-    - scholarships for [UEC](qualification) students
-    - scholarships for [Foundation](qualification) students
-    - scholarships for [Bachelor's degree](qualification) students
-    - do you have any scholarship for [Arts Graphic Design and Multimedia](programme)
-    - do you have any scholarship for [Chinese Studies](programme)
-    - do you have any scholarship for [Arts English Language](programme)
+    - scholarships for [Diploma](qualification) students
+    - scholarships for [SPM](qualification) students
+    - scholarships for [STPM](qualification) students
+    - do you have any scholarship for [Environmental Technology](programme)
+    - do you have any scholarship for [Strategic Communication](programme)
+    - do you have any scholarship for [Science Game Development](programme)
     - tell me about the Top Achievers scholarship
     - how do i apply for a scholarship
-    - is there any scholarship for [Malaysian](student_type) students
+    - is there any scholarship for [foreign](student_type) students
+    - is there any scholarship for [local](student_type) students
     - is there any scholarship for [domestic](student_type) students
     - show me the scholarships
     - what scholarships does UTAR offer
-    - are there scholarships for [UEC](qualification) holders
-    - are there scholarships for [A-Level](qualification) holders
+    - are there scholarships for [SPM](qualification) holders
     - are there scholarships for [STPM](qualification) holders
+    - are there scholarships for [A Levels](qualification) holders
     - what is the Top Achievers scholarship
     - which scholarship gives 100 percent
     - what scholarships are there
@@ -212,81 +253,82 @@ nlu:
     - scholarship information
     - what are the scholarship requirements
     - do you offer scholarships
+    - scholarships for [Diploma](qualification)
+    - scholarships for [UEC](qualification)
     - scholarships for [A-Level](qualification)
-    - scholarships for [A Levels](qualification)
-    - scholarships for [Foundation](qualification)
     - which scholarships do not need an application
     - what scholarships can i apply for
 - intent: ask_estimate
   examples: |
     - estimate my total cost
     - how much will i pay in total
-    - i want to study [Science Biotechnology](programme), how much will i pay
-    - i want to study [Quantity Surveying](programme), how much will i pay
-    - i want to study [Arts](programme), how much will i pay
-    - i got [three](result) As in [A Levels](qualification), how much will [CS](programme) cost me
-    - i got [two](result) As in [A-Level](qualification), how much will [Medical Science](programme) cost me
-    - i got [two](result) As in [UEC](qualification), how much will [Science Chemistry](programme) cost me
-    - i am a [foreign](student_type) student with [5](result) As in [STPM](qualification)
-    - i am a [domestic](student_type) student with [5](result) As in [Diploma](qualification)
-    - i am a [international](student_type) student with [4](result) As in [UEC](qualification)
+    - i want to study [Technology in Industrial Management](programme), how much will i pay
+    - i want to study [Mechatronics Engineering](programme), how much will i pay
+    - i want to study [Science in Mathematics](programme), how much will i pay
+    - i got [5](result) As in [A Levels](qualification), how much will [Arts Applied Chinese Language](programme) cost me
+    - i got [2](result) As in [STPM](qualification), how much will [Electrical Engineering](programme) cost me
+    - i got [1](result) As in [UEC](qualification), how much will [Arts Applied Chinese Language](programme) cost me
+    - i am a [domestic](student_type) student with [2](result) As in [A-Level](qualification)
+    - i am a [local](student_type) student with [two](result) As in [A Levels](qualification)
+    - i am a [overseas](student_type) student with [4](result) As in [UEC](qualification)
     - calculate my fees after scholarship
-    - work out my cost for [Data Science](programme)
-    - work out my cost for [Strategic Communication](programme)
-    - can you estimate the cost for [Technology Construction Management](programme)
-    - can you estimate the cost for [Science Logistics and International Shipping](programme)
-    - can you estimate the cost for [Arts Graphic Design and Multimedia](programme)
-    - my family income is [80000](income), what will i pay for [Technology in Electronic Systems](programme)
-    - my family income is [RM50,001 to RM100,000](income), what will i pay for [Technology in Electronic Systems](programme)
-    - my family income is [Above RM100,000](income), what will i pay for [Nursing](programme)
-    - what scholarship can i get with [2](result) As in [Foundation](qualification)
-    - what scholarship can i get with [1](result) As in [UEC](qualification)
-    - what scholarship can i get with [4](result) As in [STPM](qualification)
-    - i scored [3](result) As in [Foundation](qualification) what scholarship do i get
+    - work out my cost for [Science Actuarial Science](programme)
+    - work out my cost for [Arts Graphic Design and Multimedia](programme)
+    - work out my cost for [Science Food Science](programme)
+    - can you estimate the cost for [Civil Engineering](programme)
+    - can you estimate the cost for [Arts Digital Animation](programme)
+    - can you estimate the cost for [Science Food Science](programme)
+    - my family income is [Above RM100,000](income), what will i pay for [Science Game Development](programme)
+    - my family income is [20000](income), what will i pay for [Civil Engineering](programme)
+    - my family income is [20000](income), what will i pay for [Science Occupational Safety and Health with Environmental Health](programme)
+    - what scholarship can i get with [two](result) As in [STPM](qualification)
+    - what scholarship can i get with [two](result) As in [A Levels](qualification)
+    - what scholarship can i get with [5](result) As in [A Levels](qualification)
+    - i scored [3](result) As in [A Levels](qualification) what scholarship do i get
     - i scored [three](result) As in [A-Level](qualification) what scholarship do i get
     - i scored [5](result) As in [Diploma](qualification) what scholarship do i get
-    - estimate the cost of [Software Engineering](programme) for a [local](student_type) student
-    - estimate the cost of [Technology in Industrial Management](programme) for a [Malaysian](student_type) student
-    - estimate the cost of [International Business](programme) for a [Malaysian](student_type) student
-    - how much will [Science Occupational Safety and Health with Environmental Health](programme) cost me after my scholarship
-    - how much will [Arts English Language](programme) cost me after my scholarship
-    - i have [5](result) As in [A-Level](qualification) and want to study [Science in Mathematics](programme)
-    - i have [5](result) As in [A Levels](qualification) and want to study [Philosophy](programme)
-    - i have [three](result) As in [A Levels](qualification) and want to study [Nursing](programme)
-    - i want to join [Chinese Studies](programme)
-    - i want to join [Arts Chinese Studies](programme)
-    - i want to join [Science Chemistry](programme)
-    - i am interested in [Chinese Medicine](programme)
-    - i am interested in [Technology Construction Management](programme)
-    - i am interested in [International Business](programme)
-    - i would like to apply for [Science Architecture](programme)
-    - i would like to apply for [Arts](programme)
-    - i would like to apply for [Science Logistics and International Shipping](programme)
-    - can i get a scholarship for [Arts Journalism in Chinese Media](programme)
-    - can i get a scholarship for [Building and Property Management](programme)
-    - can i get a scholarship for [International Business](programme)
+    - estimate the cost of [Foundation in Arts](programme) for a [foreign](student_type) student
+    - estimate the cost of [Medical Science](programme) for a [overseas](student_type) student
+    - estimate the cost of [Business Administration](programme) for a [foreign](student_type) student
+    - how much will [foundation in arts](programme) cost me after my scholarship
+    - how much will [foundation in science](programme) cost me after my scholarship
+    - how much will [Corporate Communication](programme) cost me after my scholarship
+    - i have [three](result) As in [A-Level](qualification) and want to study [Software Engineering - 2u2i Mode](programme)
+    - i have [two](result) As in [A-Level](qualification) and want to study [Corporate Communication](programme)
+    - i have [5](result) As in [UEC](qualification) and want to study [Science in Mathematics](programme)
+    - i want to join [CS](programme)
+    - i want to join [Civil Engineering](programme)
+    - i am interested in [foundation in arts](programme)
+    - i am interested in [Arts Journalism in Chinese Media](programme)
+    - i am interested in [Arts Applied Chinese Language](programme)
+    - i would like to apply for [Mechatronics Engineering](programme)
+    - i would like to apply for [Corporate Communication](programme)
+    - i would like to apply for [Science Actuarial Science](programme)
+    - can i get a scholarship for [Science Applied Mathematics with Computing](programme)
+    - can i get a scholarship for [Science in Mathematics](programme)
+    - can i get a scholarship for [Science](programme)
     - what is my net cost
     - calculate my total cost
     - estimate my fees
     - i want a cost estimate
     - help me work out how much i need to pay
     - how much will i need to pay after scholarship
-    - i am [domestic](student_type) and got [1](result) As in [Foundation](qualification)
-    - i am [international](student_type) and got [4](result) As in [Foundation](qualification)
-    - i am [overseas](student_type) and got [2](result) As in [A-Level](qualification)
-    - i want to study [CS](programme) as a [foreign](student_type) student
-    - i want to study [Science Occupational Safety and Health with Environmental Health](programme) as a [Malaysian](student_type) student
-    - i want to study [Data Science](programme) as a [local](student_type) student
-    - what will i pay for [Science Chemistry](programme) with [3](result) As in [Diploma](qualification)
-    - what will i pay for [Software Engineering - 2u2i Mode](programme) with [3](result) As in [Diploma](qualification)
-    - what will i pay for [Software Engineering - 2u2i Mode](programme) with [1](result) As in [A-Level](qualification)
+    - i am [overseas](student_type) and got [4](result) As in [A Levels](qualification)
+    - i am [local](student_type) and got [3](result) As in [STPM](qualification)
+    - i am [Malaysian](student_type) and got [1](result) As in [A-Level](qualification)
+    - i want to study [Medical Science](programme) as a [Malaysian](student_type) student
+    - i want to study [Arts Applied Chinese Language](programme) as a [foreign](student_type) student
+    - i want to study [Electrical and Electronic Engineering](programme) as a [local](student_type) student
+    - what will i pay for [Arts Applied Chinese Language](programme) with [two](result) As in [A Levels](qualification)
+    - what will i pay for [Project Management](programme) with [2](result) As in [Foundation](qualification)
+    - what will i pay for [Business Administration Banking and Finance](programme) with [1](result) As in [Foundation](qualification)
     - which scholarship will i get and how much will i pay
-    - i have a CGPA of 3.7 in my diploma, how much will [Computer Science](programme) cost
+    - i have a CGPA of 3.7 in my diploma, how much will [foundation in science](programme) cost
     - i have a CGPA of 3.7 in my diploma, how much will [Corporate Communication](programme) cost
-    - i have a CGPA of 3.7 in my diploma, how much will [Arts Journalism in Chinese Media](programme) cost
-    - i got 3.8 CGPA in [A Levels](qualification), what scholarship can i get
-    - i got 3.8 CGPA in [Foundation](qualification), what scholarship can i get
+    - i have a CGPA of 3.7 in my diploma, how much will [Arts Applied Chinese Language](programme) cost
     - i got 3.8 CGPA in [A-Level](qualification), what scholarship can i get
+    - i got 3.8 CGPA in [UEC](qualification), what scholarship can i get
+    - i got 3.8 CGPA in [Foundation](qualification), what scholarship can i get
 - intent: ask_financial_aid
   examples: |
     - is there any financial aid
@@ -476,84 +518,83 @@ nlu:
     - Show me future events in Kampar
 - intent: inform
   examples: |
-    - [SPM](qualification)
-    - [UEC](qualification)
     - [Diploma](qualification)
-    - i took [Diploma](qualification)
+    - [STPM](qualification)
+    - [Foundation](qualification)
+    - [Bachelor's degree](qualification)
+    - i took [Foundation](qualification)
     - i took [STPM](qualification)
-    - i took [Bachelor's degree](qualification)
     - i took [A-Level](qualification)
     - i did [A-Level](qualification)
-    - i did [Diploma](qualification)
+    - i did [SPM](qualification)
     - i did [Bachelor's degree](qualification)
-    - my qualification is [STPM](qualification)
-    - my qualification is [Foundation](qualification)
     - my qualification is [A-Level](qualification)
-    - [domestic](student_type)
-    - [international](student_type)
+    - my qualification is [Bachelor's degree](qualification)
+    - my qualification is [Diploma](qualification)
+    - [foreign](student_type)
     - [Malaysian](student_type)
-    - i am [international](student_type)
+    - [local](student_type)
     - i am [local](student_type)
-    - i am [domestic](student_type)
-    - i'm a [local](student_type) student
-    - i'm a [domestic](student_type) student
-    - [domestic](student_type) student
-    - [international](student_type) student
-    - [foreign](student_type) student
+    - i am [overseas](student_type)
+    - i'm a [foreign](student_type) student
+    - i'm a [overseas](student_type) student
+    - i'm a [Malaysian](student_type) student
+    - i'm a [international](student_type) student
     - [Malaysian](student_type) student
-    - [2](result)
-    - [1](result)
-    - [two](result)
+    - [local](student_type) student
+    - [domestic](student_type) student
+    - [3](result)
+    - [4](result)
+    - [5](result)
     - [three](result) As
-    - [3](result) As
     - [5](result) As
+    - [4](result) As
+    - i got [5](result) As
+    - i got [1](result) As
     - i got [three](result) As
-    - i got [4](result) As
-    - i got [two](result) As
+    - i got [3](result) As
+    - [2](result) A's
+    - [two](result) A's
+    - [4](result) A's
     - [1](result) A's
-    - [3](result) A's
-    - [three](result) A's
-    - [5](result) A's
-    - my CGPA is [1](result)
     - my CGPA is [two](result)
-    - my CGPA is [2](result)
+    - my CGPA is [5](result)
+    - my CGPA is [three](result)
+    - [RM50,001 to RM100,000](income)
+    - [20000](income)
     - [30000](income)
-    - [80000](income)
-    - [RM 60,000](income)
     - my family income is [30000](income)
-    - my family income is [80000](income)
-    - my family income is [Above RM100,000](income)
-    - my family income is [Up to RM50,000](income)
-    - household income is [RM120,000](income)
+    - my family income is [20000](income)
+    - my family income is [45000](income)
+    - household income is [80000](income)
+    - household income is [30000](income)
     - household income is [45000](income)
-    - household income is [Up to RM50,000](income)
-    - about [Above RM100,000](income)
-    - about [RM50,001 to RM100,000](income)
     - about [30000](income)
-    - [Technology in Industrial Management](programme)
-    - [Medical Science](programme)
-    - [Building and Property Management](programme)
-    - [Sustainable Construction Management](programme)
-    - i want [Building and Property Management](programme)
-    - i want [Economics Global Economics](programme)
-    - i want [Communication Public Relations](programme)
-    - i want [Arts Chinese Studies](programme)
-    - i am interested in [Philosophy](programme)
-    - i am interested in [Quantity Surveying](programme)
-    - i am interested in [Engineering in Electronic Systems](programme)
-    - i am interested in [Electrical Engineering](programme)
-    - [Mathematics](programme) please
-    - [Arts Game Design](programme) please
-    - [Science Dietetics](programme) please
-    - [Electrical Engineering](programme) please
-    - it is [Science Occupational Safety and Health with Environmental Health](programme)
-    - it is [Accounting](programme)
-    - it is [CS](programme)
-    - it is [Science Applied Mathematics with Computing](programme)
-    - the programme is [Business Administration](programme)
-    - the programme is [Quantity Surveying](programme)
-    - the programme is [Medical Science](programme)
-    - the programme is [Arts Game Design](programme)
+    - about [80000](income)
+    - about [RM 60,000](income)
+    - [Computer Science](programme)
+    - [Software Engineering](programme)
+    - [Science Chemistry](programme)
+    - [Science Dietetics](programme)
+    - i want [Science Food Science](programme)
+    - i want [Computer Science](programme)
+    - i want [Arts Applied Chinese Language](programme)
+    - i am interested in [foundation in arts](programme)
+    - i am interested in [Foundation in Arts](programme)
+    - i am interested in [Science Biomedical Science](programme)
+    - i am interested in [Computer Science](programme)
+    - [Software Engineering](programme) please
+    - [Nursing](programme) please
+    - [Corporate Communication](programme) please
+    - [Arts Journalism in Chinese Media](programme) please
+    - it is [Materials Engineering](programme)
+    - it is [Foundation in Arts](programme)
+    - it is [Science Biomedical Science](programme)
+    - it is [Science Biotechnology](programme)
+    - the programme is [Science](programme)
+    - the programme is [Computer Science](programme)
+    - the programme is [Civil Engineering](programme)
+    - the programme is [foundation in science](programme)
     - 3.5
     - 3.75
     - 2.9
@@ -570,7 +611,6 @@ nlu:
     - Bachelor of Computer Science (Honours)
     - Computer Science
     - Foundation in Science
-    - Science
     - Bachelor of Technology (Honours) in Electronic Systems
     - Technology in Electronic Systems
     - Bachelor of Telecommunications Engineering with Honours
@@ -730,7 +770,6 @@ nlu:
     - Bachelor of Technology (Honours) Construction Management
     - Technology Construction Management
     - Foundation in Arts
-    - Arts
     - Postgraduate Diploma in Data Science
     - Master of Business Administration (Corporate Management)
     - Business Administration (Corporate Management)
@@ -776,6 +815,7 @@ nlu:
     - Master of Philosophy (Social Science)
     - Philosophy (Social Science)
     - Master of Science
+    - Science
     - Master of Science (Computer Science)
     - Science (Computer Science)
     - Master of Science in Mathematics

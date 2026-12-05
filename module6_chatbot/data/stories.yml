@@ -10,10 +10,7 @@ stories:
         - programme: Computer Science
     - action: action_programme_fee
     - intent: ask_estimate
-    - action: estimate_form
-    - active_loop: estimate_form
-    - active_loop: null
-    - action: action_estimate_cost
+    - action: action_open_estimate
     - intent: thanks
     - action: utter_thanks
 

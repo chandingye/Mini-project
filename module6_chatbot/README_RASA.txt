@@ -1,61 +1,96 @@
-UTAR Fee & Scholarship chatbot - Rasa Open Source 3.6 (Team Mooncell Processor)
-==============================================================================
-English only. Module 3 (fees, scholarships, financial aid, cost estimate) is finished.
-Module 4 (campus facilities, student life) is a placeholder for the teammate - see "Module 4" below.
+Mooncell main chatbot - Rasa Open Source 3.6 (Team Mooncell Processor)
+======================================================================
+The team's ONE chatbot. Rasa understands the student's question, decides which module owns it, and passes it on.
+Each module keeps its own server and data; the chatbot only connects them.
+
+    web/chat.html  (the main chatbot page)                the student types here
+            |  Socket.IO / REST, port 5006
+    Rasa (this folder)                                       understands the question (intents)
+            |  custom actions, port 5055
+    +-------+----------------------+------------------------+
+    Module 3 (fees & scholarships)   Module 4 (facilities)       more modules ... (add more)
+    its Flask app, port 5000         Node.js, POST /api/chat,     their own servers
+                                     port 3000 (+ its Rasa NLU
+                                     on port 5005)
+
+Modules
+  Module 3  fees, scholarships, financial aid, cost estimate     DONE   actions/module3.py + actions/m3.py
+            (connected deeply: it has its own actions and the estimate form, and calls Module 3's Flask API)
+  Module 4  campus facilities, student life (Chan Ding Ye)       DONE   actions/modules.py + actions/modules.json
+            (Module 4 already had its own chat API, so modules.json uses  "format": "chat_api"  and the chatbot
+             forwards the question to http://127.0.0.1:3000/api/chat; its cards become text with links)
+  Other teammates join the same way as Module 4. The contract and the steps are in MODULE_API.md.
 
 Folder
-  config.yml        NLU pipeline (DIET) and policies
-  domain.yml        intents, entities, slots, replies, the estimate form
-  data/nlu.yml      training sentences (made by tools/gen_nlu.py from static/data.js, so the programme names are real)
-  data/rules.yml    how the conversation goes
-  data/stories.yml  a few example conversations
-  actions/          actions.py (Module 3 and the form), m3.py (data + calls to Flask)
-  credentials.yml   channels: rest and socketio (WebSocket)
-  endpoints.yml     where the actions server is
-  flask_rasa_proxy.py  optional: /api/rasa-chat route to paste into app.py
-  tests/chat_test.py   15 checks against the running bot
+  config.yml          NLU pipeline (DIET) and policies
+  domain.yml          intents, entities, slots, replies, the estimate form
+  data/nlu.yml        training sentences (made by tools/gen_nlu.py from Module 3's data.js, so programme names are real)
+  data/rules.yml      which action answers which intent
+  data/stories.yml    a few example conversations
+  actions/module3.py  Module 3 actions and the estimate form
+  actions/m3.py       Module 3 service client (reads /api/data, calls /api/module3/estimate)
+  actions/modules.py  the shared contract: one action_<module>_answer per module in modules.json
+  actions/modules.json  the teammates' modules: label, title, url, intents
+  web/chat.html       the main chatbot page (open it in a browser)
+  tools/module_server_template.py  a ready-to-run module server for teammates (standard library only)
+  tools/gen_nlu.py    makes data/nlu.yml
+  credentials.yml     channels: rest and socketio (WebSocket)
+  endpoints.yml       where the actions server is
+  flask_rasa_proxy.py optional: /api/rasa-chat route for a Flask app (one address, no CORS)
+  tests/chat_test.py  15 checks against the running bot (Module 3 and Module 4 questions)
+  MODULE_API.md       for teammates: how to connect a module
 
-Run it (4 PowerShell windows; the Rasa ones need:  rasa-env\Scripts\activate , in this folder)
-  1. The website:      python app.py                       (in the prototype1 folder, with MySQL started)
-  2. Actions server:   rasa run actions
-  3. The bot:          rasa run --enable-api --cors "*" --port 5006
-  4. Test:             python tests/chat_test.py     or     rasa shell
+Run it (PowerShell windows; the Rasa ones need  rasa-env\Scripts\activate  in this folder)
+  1. Module 3:         python app.py                       (in ..\module3_fees, with MySQL started)
+  2. Module 4:         in ..\module4_campus\rasa_assistant:  rasa run --enable-api --model models --port 5005
+                       in ..\module4_campus:                  npm start          (see module4_campus\README.md)
+  3. Actions server:   rasa run actions
+  4. The bot:          rasa run --enable-api --cors "*" --port 5006
+  5. Chat:             open web/chat.html in the browser
+  6. Test:             python tests/chat_test.py     or     rasa shell
 First time, or after changing data/ , domain.yml or config.yml:   rasa train
+After changing actions/*.py:   restart  rasa run actions .  A changed URL in modules.json needs no restart.
 
-If app.py is not running, or MySQL is off, the actions read the data from the file given in
-  set MODULE3_DATA_FILE=C:\path\to\prototype1\static\data.js      (PowerShell:  $env:MODULE3_DATA_FILE = "...")
-Estimates always need app.py running (POST /api/module3/estimate).
+Module 3 without MySQL: the actions read the data from the file given in
+  $env:MODULE3_DATA_FILE = "C:\path\to\prototype1\static\data.js"     (set before  rasa run actions)
+Estimates always need Module 3's app.py running (POST /api/module3/estimate).
 
-Windows note (Rasa 3.6 bug with paths): if "rasa shell" / "rasa run" fails with
-  OSError: [WinError 123] ... local_model_storage.py line 125 ... tar.extractall(f"\\\\?\\{temporary_directory}")
-open  rasa-env\Lib\site-packages\rasa\engine\storage\local_model_storage.py  and change that line to
-  tar.extractall(temporary_directory)
+Windows notes (Rasa 3.6)
+  - If "rasa shell" / "rasa run" fails with
+      OSError: [WinError 123] ... local_model_storage.py line 125 ... tar.extractall(f"\\\\?\\{temporary_directory}")
+    open  rasa-env\Lib\site-packages\rasa\engine\storage\local_model_storage.py  and change that line to
+      tar.extractall(temporary_directory)
+  - Keep  session_persistence: false  in credentials.yml. With true, Rasa 3.6 and python-socketio 5.10+ lose every
+    Socket.IO answer (Rasa calls enter_room() without await), and web pages wait forever.
 
-What it can do (all answers come from the team's MySQL data)
-  "How much is Computer Science?"                       programme fee, local and international
-  "Which scholarships can I get with STPM?"             rules that apply to a qualification
-  "Tell me about the study grant"                       financial aid rules
-  "Estimate my cost for Accounting"                     asks programme, local/international, qualification,
-                                                        result (As or CGPA) and household income, then ranks the
-                                                        scholarships (0.4 x match + 0.6 x award) and gives the total
-  Questions can be asked in the middle of the form; "never mind" stops it.
-
-Module 4 (Chan Ding Ye, Node.js)
-  Intents ask_facilities and ask_student_life call action_module4_answer, which forwards the question to
-  Module 4's own chat API and shows its answer as text (routes, facilities, clubs, events, contacts ...):
-      POST MODULE4_CHAT_URL   (default http://127.0.0.1:3000/api/chat)
-      request   {"message": "where is the library", "sessionId": "module6-<sender>"}
-      reply     [{"text": "..."}, {"custom": {"type": "facility_cards", ...}}]
-  Module 4 must be running (npm start, port 3000, with its Rasa NLU on port 5005).
-  If it is not running, the bot says so and still answers fee questions.
-  Training sentences for the two intents are in tools/gen_nlu.py (some are copied from Module 4's own data).
-  After changing them: python tools/gen_nlu.py ../module3_fees/static/data.js  then  rasa train
+What it can do now
+  The chatbot answers short questions itself, and sends the student to Module 3's website for the full pages:
+  "How much is Computer Science?"                 Module 3: fee in the chat, plus a button to its cost estimate
+  "How much are Accounting and Nursing?"          Module 3: the fee of each programme named
+  "Show me all the programme fees"                opens Module 3's fee table              (SITE/fees)
+  "Which scholarships can I get with STPM?"       Module 3: the rules in the chat, plus a button to the full list
+  "List all scholarships for STPM"                opens Module 3's scholarship list, STPM  (SITE/scholarships?qual=STPM)
+  "Tell me about the study grant"                 Module 3: financial aid rules, plus a button to the aid page
+  "Estimate my cost for Accounting, I am international"
+                                                  opens Module 3's cost estimator with Accounting and International
+                                                  already chosen (SITE/estimate?programme=P005&type=International)
+  "Where is the library?" / "Is the library open now?" / "What clubs can I join?"
+  "How do I get from Library to Faculty of Science?"
+                                                  Module 4: answered by its server (location, hours, route with a
+                                                  Google Maps link, clubs, events, contacts); if it is not running,
+                                                  the bot says Module 4 is not answering and Module 3 still works
+  Nonsense or other topics ("blah blah", "tell me a joke") get the "I did not understand" reply (intent out_of_scope).
+  SITE is Module 3's website, default http://127.0.0.1:5000 (MODULE3_SITE_URL to change it).
+  Pages are opened by web/chat.html in a new tab; if the browser blocks it, the button under the answer opens it.
+  Starting everything at once: double-click start_all.bat.
 
 Web page / WebSocket
   rest:      POST http://localhost:5006/webhooks/rest/webhook   {"sender": "id", "message": "hi"}
   socketio:  Socket.IO on http://localhost:5006 (events user_uttered / bot_uttered), switched on in credentials.yml.
-  Through Flask: paste flask_rasa_proxy.py into app.py, then the page calls /api/rasa-chat.
+  The chat page is web/chat.html only. The modules' own websites do not talk to Rasa: Rasa calls the modules.
+
+Training is repeatable: config.yml fixes random_seed, so the same data gives the same model on every computer.
 
 Limits
   Rasa picks the closest intent it was trained on, so unusual wording can be misread; unknown input gets
-  the "I did not understand" reply. The fee and scholarship numbers are never made up: they come from the data.
+  the "I did not understand" reply. Module 3's fee and scholarship numbers are never made up: they come from its data.

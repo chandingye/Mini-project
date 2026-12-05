@@ -4,7 +4,7 @@
 |---|---|---|
 | `module3_fees/` | Module 3 - Tuition Fees & Scholarship Information (Flask + MySQL + web UI) | Ho Guan Ting |
 | `module4_campus/` | Module 4 - Campus Facilities & Student Life (Node.js + Express + MySQL + Rasa NLU) | Chan Ding Ye |
-| `module6_chatbot/` | Module 6 - Main chatbot (Rasa) that links Module 3 and Module 4 | Ho Guan Ting & Chan Ding Ye |
+| `module6_chatbot/` | Module 6 - Main chatbot "MP Chatbot" (Rasa + `web/chat.html`) that links Module 3 and Module 4 | Ho Guan Ting & Chan Ding Ye |
 
 Each person edits only their own folder, so there are no merge conflicts.
 
@@ -84,13 +84,14 @@ rasa run --enable-api --cors "*" --port 5006
 
 **Open**
 
+- Main chatbot (Module 6): open `module6_chatbot/web/chat.html` in the browser (double-click it)
 - Module 3 website: http://127.0.0.1:5000
 - Module 4 website: http://localhost:3000
 
 Module 3 and Module 4 each work on their own. The Module 6 main chatbot answers fee questions from Module 3 and forwards campus facilities / student life questions to Module 4 (`http://127.0.0.1:3000/api/chat`), so Module 4 must be running for those answers.
-To make the Module 3 website chat use the main chatbot, see `module6_chatbot/website_integration/`.
+Each module's own website keeps its own chat; the main chatbot has its own page (`web/chat.html`). How a module connects: `module6_chatbot/MODULE_API.md` and `module6_chatbot/README_RASA.txt`.
 
-`start_all.bat` opens the Module 3 and Module 6 windows in one click (edit the paths inside if your folders are different).
+`start_all.bat` opens all the windows (Module 3, Module 4, Module 6) and then the chat page in one click (edit the paths inside `module6_chatbot/start_all.bat` if your folders are different).
 
 ## Git basics
 

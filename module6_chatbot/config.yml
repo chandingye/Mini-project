@@ -15,7 +15,7 @@ pipeline:
   - name: DIETClassifier
     epochs: 100
     constrain_similarities: true
-    random_seed: 42
+    random_seed: 42      # same training data -> same model on every computer
   - name: EntitySynonymMapper
   - name: FallbackClassifier         # below this confidence the bot says it did not understand
     threshold: 0.45

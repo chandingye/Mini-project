@@ -1,8 +1,17 @@
-"""Custom actions of the UTAR Fee & Scholarship chatbot.
-Module 3 (this file): fees, scholarships, financial aid and the cost estimate, all read from the team's data
-and from POST /api/module3/estimate of the Flask server.
-Module 4 (teammate): action_module4_answer forwards the question to Module 4's POST /api/chat (MODULE4_CHAT_URL, port 3000)."""
+"""Module 3 actions (fees, scholarships, financial aid and the cost estimate).
+Owner: Module 3. Everything here reads the Module 3 service through actions/m3.py:
+    GET  FLASK_URL/api/data               programmes and scholarship rules (MySQL)
+    POST FLASK_URL/api/module3/estimate   the cost estimate
+Module 3 is connected "deeply" (its own actions), the other modules use the shared contract in actions/modules.py.
+
+The chatbot answers short questions itself. For the things Module 3's website does better, it sends the student
+there (the chat page opens the link):
+    "estimate my cost ..."           -> SITE_URL/estimate      always opened, programme / type / qualification filled in
+    "show me ALL the fees"           -> SITE_URL/fees          opened when the student asks for the full list
+    "list every scholarship ..."     -> SITE_URL/scholarships  opened when asked for the full list, else a button
+The link is sent as a custom message {"data": {"open_url", "label", "auto"}} that web/chat.html understands."""
 import re
+import urllib.parse
 from typing import Any, Dict, List, Text
 
 from rasa_sdk import Action, FormValidationAction, Tracker
@@ -22,6 +31,76 @@ def latest_entity(tracker: Tracker, name: Text):
     return values[-1] if values else None
 
 
+# ------------------------------------------------------------------ links to Module 3's website
+# "all the fees", "full list", "complete table" ... : the student wants the whole page, not a short answer
+WANTS_FULL = re.compile(r"\b(all|full|complete|whole|entire|every|list|table|compare)\b", re.I)
+
+
+def site_url(page: Text, **params) -> Text:
+    """A Module 3 page, e.g. site_url("estimate", programme="P001") -> http://127.0.0.1:5000/estimate?skipintro&programme=P001.
+    skipintro: the opening title screen is skipped, the student lands on the page straight away."""
+    query = ["skipintro"] + ["%s=%s" % (k, urllib.parse.quote(str(v))) for k, v in params.items() if v]
+    return "%s/%s?%s" % (m3.SITE_URL, page, "&".join(query))
+
+
+def open_page(dispatcher: CollectingDispatcher, page: Text, label: Text, auto: bool = False, **params) -> None:
+    """Send a link to a Module 3 page. auto=True: the chat page opens it at once; otherwise it shows a button."""
+    dispatcher.utter_message(json_message={"data": {"open_url": site_url(page, **params), "label": label, "auto": bool(auto)}})
+
+
+def said_student_type(tracker: Tracker):
+    """'Local' / 'International' only from clear words ("international students", "Malaysian"),
+    never from a programme name such as "International Business"."""
+    said = re.search(r"\b(?:international|foreign|overseas|local)\s+students?\b|\bmalaysians?\b", tracker.latest_message.get("text", ""), re.I)
+    return m3.norm_student_type(latest_entity(tracker, "student_type") or (said.group(0) if said else ""))
+
+
+# Words around programme names in a fee question ("give me ... programme fees"), removed before matching a piece
+FILLER = re.compile(r"\b(give|show|tell|list|me|us|please|pls|what|whats|how|much|are|is|was|the|programmes?|programs?|"
+                    r"courses?|fees?|tuition|prices?|costs?|about|for|also|i|want|to|know|can|could|you|both|all|"
+                    r"malaysian|local|international|foreign|students?)\b|what's", re.I)
+
+
+def programmes_in_text(text: Text, qual, data) -> List[Dict[Text, Any]]:
+    """Every programme named in a message such as "computer science, information systems and foundation in arts fees".
+    The message is cut at commas, semicolons, '&' and 'and'. Each piece is first tried together with the next one,
+    so a name that itself contains 'and' ("Banking and Finance") stays one programme; then on its own."""
+    pieces = [p for p in re.split(r"\s*(?:[,;&+]|\band\b)\s*", text or "", flags=re.I) if p.strip()]
+    found, seen, i = [], set(), 0
+    while i < len(pieces):
+        hit = None
+        for span in (2, 1):   # the piece joined with the next one, then the piece alone
+            if i + span > len(pieces):
+                continue   # the last piece has no next piece to join
+            part = " and ".join(pieces[i:i + span])
+            cleaned = re.sub(r"\s+", " ", FILLER.sub(" ", part)).strip()
+            if cleaned:
+                p, _ = m3.find_programmes(cleaned, qual, data, part)
+                if p:
+                    hit = (p, span)
+                    break
+        if hit:
+            if hit[0]["programmeId"] not in seen:
+                seen.add(hit[0]["programmeId"])
+                found.append(hit[0])
+            i += hit[1]
+        else:
+            i += 1
+    return found
+
+
+def fee_lines(p: Dict[Text, Any], stype) -> List[Text]:
+    """The fee of one programme: local and / or international, duration, campus, intakes."""
+    lines = ["**%s** (%s)" % (p["name"], p["level"])]
+    local, intl = p.get("totalFeeLocalRm"), p.get("totalFeeIntl")
+    if stype != "International":
+        lines.append("- Malaysian students: %s" % (m3.fmt_fee(local) if local is not None else "not available"))
+    if stype != "Local":
+        lines.append("- International students: %s" % ((m3.fmt_fee(intl, p.get("intlCurrency") or "RM") + m3.sst_tag(p)) if intl is not None else "not available"))
+    lines.append("- Duration: %s year(s) | Campus: %s | Intakes: %s" % (p.get("durationYears"), " / ".join(p.get("campus") or []), ", ".join(p.get("intakes") or [])))
+    return lines
+
+
 def no_data(dispatcher: CollectingDispatcher):
     dispatcher.utter_message(text="Sorry, I cannot reach the fee data right now. Please check that the Flask server (python app.py) is running and try again.")
     return []
@@ -36,29 +115,46 @@ class ActionProgrammeFee(Action):
         data = m3.load_data()
         if not data:
             return no_data(dispatcher)
-        text = latest_entity(tracker, "programme") or tracker.get_slot("programme")
         qual = m3.norm_qualification(tracker.get_slot("qualification") or "")
+        message = tracker.latest_message.get("text", "")
+        stype = said_student_type(tracker)
+        # Several programmes in one question: answer each of them (the NLU entities are not reliable for lists)
+        several = programmes_in_text(message, qual, data)
+        if len(several) >= 2:
+            lines = ["Here are the fees of the %d programmes you asked about:" % len(several)]
+            for p in several:
+                lines.append("")
+                lines.extend(fee_lines(p, stype))
+            lines.append("")
+            lines.append("UTAR says the total fee may vary by about 10%. Say \"estimate my cost\" and I will work out what you pay after scholarship.")
+            dispatcher.utter_message(text="\n".join(lines))
+            open_page(dispatcher, "fees", "Open the full fee table")
+            return [SlotSet("pending_intent", "none")]
+        text = latest_entity(tracker, "programme") or tracker.get_slot("programme")
+        if several and not latest_entity(tracker, "programme"):
+            text = several[0]["programmeId"]   # one programme named in the text that the NLU missed
+        # "show me all the fees" / "full fee list" without a programme: open Module 3's fee page
+        if not several and not latest_entity(tracker, "programme") and WANTS_FULL.search(message):
+            dispatcher.utter_message(text="UTAR has %d programmes with published fees. I am opening the full fee table on the Module 3 website, "
+                                          "where you can pick the level, faculty and campus." % len(data["programmes"]))
+            open_page(dispatcher, "fees", "Open the full fee table", auto=True)
+            return [SlotSet("pending_intent", "none")]
         if not text:
             dispatcher.utter_message(response="utter_ask_programme")
+            open_page(dispatcher, "fees", "Or browse every programme's fee")
             return [SlotSet("pending_intent", "fee")]
         p, others = m3.find_programmes(text, qual, data, tracker.latest_message.get("text", ""))
         if not p:
             dispatcher.utter_message(text="I could not find a programme called \"%s\". Try the name as UTAR writes it, for example Computer Science, Accounting or Civil Engineering." % text)
             return [SlotSet("pending_intent", "fee"), SlotSet("programme", None)]
-        stype = m3.norm_student_type(latest_entity(tracker, "student_type") or "")
-        lines = ["**%s** (%s)" % (p["name"], p["level"])]
-        local = p.get("totalFeeLocalRm")
-        intl = p.get("totalFeeIntl")
-        if stype != "International":
-            lines.append("- Malaysian students: %s" % (m3.fmt_fee(local) if local is not None else "not available"))
-        if stype != "Local":
-            lines.append("- International students: %s%s" % ((m3.fmt_fee(intl, p.get("intlCurrency") or "RM") + m3.sst_tag(p)) if intl is not None else "not available", ""))
-        lines.append("- Duration: %s year(s) | Campus: %s | Intakes: %s" % (p.get("durationYears"), " / ".join(p.get("campus") or []), ", ".join(p.get("intakes") or [])))
+        lines = fee_lines(p, stype)
         lines.append("UTAR says the total fee may vary by about 10%.")
         if others:
             lines.append("I also found: " + "; ".join(o["name"] for o in others) + ". Tell me if you meant one of these.")
-        lines.append("Say \"estimate my cost\" and I will work out what you pay after scholarship.")
+        lines.append("Say \"estimate my cost\" and I will open the cost estimator for this programme.")
         dispatcher.utter_message(text="\n".join(lines))
+        open_page(dispatcher, "estimate", "Estimate my cost for this programme", programme=p["programmeId"],
+                  type=stype or "")
         in_form = (tracker.active_loop or {}).get("name") == "estimate_form"
         return [SlotSet("pending_intent", "none")] + ([] if in_form else [SlotSet("programme", p["programmeId"])])
 
@@ -90,8 +186,13 @@ class ActionListScholarships(Action):
             lines.append("- %s: %s%s" % (r["name"], award, "" if r.get("autoAwarded") else " (apply)"))
         if len(picked) > 8:
             lines.append("...and %d more. Say your qualification, for example \"scholarships for STPM\", to narrow it down." % (len(picked) - 8))
-        lines.append("Tell me \"estimate my cost\" and I will rank them for your results and work out your total.")
+        lines.append("Say \"estimate my cost\" and the cost estimator will rank them for your results and work out your total.")
+        full = bool(WANTS_FULL.search(tracker.latest_message.get("text", "")))
+        if full:
+            lines.append("I am opening the full scholarship list on the Module 3 website%s." % (" (filtered to %s)" % qual if qual and qual != "Bachelor's degree" else ""))
         dispatcher.utter_message(text="\n".join(lines))
+        open_page(dispatcher, "scholarships", "See every scholarship rule", auto=full,
+                  qual=qual if qual and qual != "Bachelor's degree" else "")
         return []
 
 
@@ -113,26 +214,53 @@ class ActionFinancialAid(Action):
             lines.append("- %s. How to get it: %s" % (r["name"], r.get("application") or "see the UTAR website"))
         lines.append("For needs-based aid, contact UTAR's Department of Student Financial Aid (dsfa.utar.edu.my).")
         dispatcher.utter_message(text="\n".join(lines))
+        open_page(dispatcher, "aid", "See all financial aid", auto=bool(WANTS_FULL.search(tracker.latest_message.get("text", ""))))
         return []
 
 
-# ------------------------------------------------------------------ Module 4 (teammate)
-class ActionModule4Answer(Action):
+# ------------------------------------------------------------------ cost estimate: Module 3's estimator page
+class ActionOpenEstimate(Action):
+    """'Estimate my cost (for Accounting, I am international, I took STPM ...)': open Module 3's cost estimator with
+    what the student already said filled in. The estimator asks for the results, ranks the scholarships and shows
+    the total, so the chat does not ask the same questions again."""
+
     def name(self) -> Text:
-        return "action_module4_answer"
+        return "action_open_estimate"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
-        question = tracker.latest_message.get("text", "")
-        intent = tracker.latest_message.get("intent", {}).get("name", "")
-        reply = m3.module4_answer(question, intent, tracker.sender_id)
-        if reply:
-            dispatcher.utter_message(text=reply)
-        else:
-            dispatcher.utter_message(text="That is a question about campus facilities and student life (Module 4), but Module 4 is not running right now (it should be on http://127.0.0.1:3000). I can still help with fees, scholarships and financial aid.")
-        return []
+        data = m3.load_data()
+        message = tracker.latest_message.get("text", "")
+        qual = m3.norm_qualification(latest_entity(tracker, "qualification") or "")
+        if qual == "Foundation/Diploma" and re.search(r"\bfoundation\s+(in|of)\b", message, re.I):
+            qual = None   # "Foundation" from a programme name, not the student's qualification
+        stype = said_student_type(tracker)
+        p = None
+        if data:
+            named = programmes_in_text(message, qual, data)
+            if named:
+                p = named[0]
+            elif latest_entity(tracker, "programme"):
+                p, _ = m3.find_programmes(latest_entity(tracker, "programme"), qual, data, message)
+            elif tracker.get_slot("programme"):   # the programme of the last fee question
+                p, _ = m3.find_programmes(tracker.get_slot("programme"), qual, data, message)
+        bits = []
+        if p:
+            bits.append("**%s**" % p["name"])
+        if stype:
+            bits.append("%s student" % ("Malaysian" if stype == "Local" else "international"))
+        if qual:
+            bits.append(qual)
+        dispatcher.utter_message(text=(
+            "Sure! I am opening the cost estimator on the Module 3 website%s. Enter your results there: it checks every "
+            "scholarship rule, ranks the ones you qualify for, and works out what you pay in total." %
+            (" with " + ", ".join(bits) + " filled in" if bits else "")))
+        open_page(dispatcher, "estimate", "Open the cost estimator", auto=True,
+                  programme=p["programmeId"] if p else "", type=stype or "", qual=qual or "")
+        return [SlotSet("pending_intent", "none")]
 
 
-# ------------------------------------------------------------------ the estimate form
+# ------------------------------------------------------------------ the estimate form (kept for reference; the rules
+# now send "estimate my cost" to action_open_estimate instead)
 class ActionAskResult(Action):
     def name(self) -> Text:
         return "action_ask_result"
@@ -177,7 +305,7 @@ def previous(tracker: Tracker, slot: Text) -> Any:
 
 def keep(tracker: Tracker, slot: Text) -> Dict[Text, Any]:
     """Result for an unusable value: when the form was asking for this slot, clear it so it is asked again;
-    otherwise keep what the student said before."""
+    otherwise keep what the student said before (e.g. '45000' wrongly read as the number of As keeps the earlier 2)."""
     return {slot: None if asked(tracker, slot) else previous(tracker, slot)}
 
 
@@ -218,6 +346,10 @@ class ValidateEstimateForm(FormValidationAction):
 
     def validate_qualification(self, slot_value: Any, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> Dict[Text, Any]:
         q = m3.norm_qualification(slot_value)
+        # "Foundation" inside a programme name ("foundation in arts") is not the student's qualification
+        if q == "Foundation/Diploma" and not asked(tracker, "qualification") and \
+                re.search(r"\bfoundation\s+(in|of)\b", tracker.latest_message.get("text", ""), re.I):
+            return keep(tracker, "qualification")
         if not q:
             if asked(tracker, "qualification"):
                 dispatcher.utter_message(text="I know SPM, STPM, A-Level, UEC, Foundation / Diploma, and Bachelor's degree. Which one do you have?")

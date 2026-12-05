@@ -11,10 +11,12 @@ random.seed(7)
 
 
 def alias(name):
-    """Short way a student would say it: no 'Bachelor of', no '(Honours)'."""
+    """Short way a student would say it: no 'Bachelor of', no '(Honours)'.
+    'Foundation in Arts' keeps its full name: "Arts" alone is not how students say it, and without it the model
+    learns that "Foundation" is always a qualification (then "foundation in arts" starts the CGPA question)."""
     a = re.sub(r"\((Honours|Hons)\)", "", name, flags=re.I)
     a = re.sub(r"\bwith Honours\b", "", a, flags=re.I)
-    a = re.sub(r"^(Bachelor|Master|Foundation)( of| in)?\s+", "", a, flags=re.I)
+    a = re.sub(r"^(Bachelor|Master)( of| in)?\s+", "", a, flags=re.I)
     return re.sub(r"\s+", " ", a).strip(" -")
 
 
@@ -35,6 +37,12 @@ for must in ["Computer Science", "Accounting", "Software Engineering"]:
     if must in safe and must not in sample:
         sample.append(must)
 sample += ["CS"]
+# Every Foundation programme by its full name, in lower case too, the way students type it
+for p in programmes:
+    if p["level"] == "Foundation":
+        for n in (p["name"], p["name"].lower()):
+            if n not in sample and not re.search(r"[()\[\],]", n):
+                sample.append(n)
 
 LOCAL = ["local", "Malaysian", "domestic"]
 INTL = ["international", "foreign", "overseas"]
@@ -64,12 +72,24 @@ def I():
     return "[" + random.choice(INCOME) + "](income)"
 
 
+FILL = {"P": P, "T": T, "Q": Q, "UQ": lambda: Q(UG_QUAL), "N": N, "I": I}
+
+
+def fill(t):
+    """Each placeholder gets its own random value, so "{P} and {P}" names two different programmes."""
+    out = re.sub(r"\{(UQ|P|T|Q|N|I)\}", lambda m: FILL[m.group(1)](), t)
+    if out.count("](programme)") > 1:   # the same programme twice in one question reads oddly: pick again
+        names = re.findall(r"\[([^\]]+)\]\(programme\)", out)
+        if len(set(names)) < len(names):
+            return fill(t)
+    return out
+
+
 def many(templates, k):
     out = []
     for t in templates:
         for _ in range(k if "{" in t else 1):
-            s = (t.replace("{P}", P()).replace("{T}", T()).replace("{Q}", Q()).replace("{UQ}", Q(UG_QUAL))
-                  .replace("{N}", N()).replace("{I}", I()))
+            s = fill(t)
             if s not in out:
                 out.append(s)
     return out
@@ -99,7 +119,13 @@ intents["ask_fee"] = many([
     "how much do {T} students pay for {P}", "what does {P} cost in total", "fee for {P}", "{P} tuition fees",
     "how much is the tuition fee", "what are the fees", "i want to know the tuition fees",
     "what is the fee for {T} students", "how much is a degree at UTAR", "what are the programme fees",
-    "how much is the fee", "tell me the tuition fees", "show me the fees"], 3)
+    "how much is the fee", "tell me the tuition fees", "show me the fees",
+    # fees of several programmes in one question (the action lists each of them)
+    "give me {P} programme fee", "give me {P} and {P} programme fees", "give me {P}, {P} and {P} programme fee",
+    "how much are {P} and {P}", "fees for {P} and {P}", "what are the fees of {P}, {P} and {P}",
+    "compare the fees of {P} and {P}", "{P}, {P} and {P} fees", "show me the fees for {P} and {P}",
+    "tell me the programme fees of {P} and {P}", "how much do {P} and {P} cost",
+    "list the fees of {P}, {P} and {P}", "i want the fees of {P} and {P}"], 3)
 
 intents["ask_scholarships"] = many([
     "what scholarships are available", "which scholarships can i get with {Q}", "list all scholarships",
