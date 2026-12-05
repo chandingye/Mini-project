@@ -3,9 +3,8 @@
 | Folder | Module | Owner |
 |---|---|---|
 | `module3_fees/` | Module 3 - Tuition Fees & Scholarship Information (Flask + MySQL + web UI) | Ho Guan Ting |
-| `module4_campus/` | Module 4 - Campus Facilities & Student Life | (name) |
-| `module6_chatbot/` | Module 6 - Main chatbot (Rasa) that links Module 3 and Module 4 | (name) |
-
+| `module4_campus/` | Module 4 - Campus Facilities & Student Life (Node.js + Express + MySQL + Rasa NLU) | Chan Ding Ye |
+| `module6_chatbot/` | Module 6 - Main chatbot (Rasa) that links Module 3 and Module 4 | Ho Guan Ting & Chan Ding Ye |
 Each person edits only their own folder, so there are no merge conflicts.
 
 ## Ports
