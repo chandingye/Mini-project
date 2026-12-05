@@ -179,7 +179,9 @@
     function frame(now) {
       raf = 0;
       bursts.slice().forEach(function (burst) {
-        var elapsed = now - burst.start;
+        // the frame's timestamp can be a few ms earlier than the click's performance.now(): never let the time
+        // run backwards, or the ring's radius comes out negative ("arc: the radius provided is negative")
+        var elapsed = Math.max(0, now - burst.start);
         var ctx = burst.ctx;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, burst.canvas.width, burst.canvas.height);
