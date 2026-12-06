@@ -199,6 +199,7 @@ async function aiUnderstand(message, history){
   // Node.js remains the trusted execution layer for SQL, directions and images.
   try{
     const parsed=normalizeRasaPrediction(await callRasaForNlu(message),message);
+    if(parsed.intent==='nlu_fallback'){const rule=ruleIntent(message);if(rule.intent!=='nlu_fallback')return {...rule,confidence:0.5};}
     return intents.includes(parsed.intent) ? parsed : {...ruleIntent(message),confidence:Math.min(parsed.confidence||0.35,0.49)};
   }
   catch(e){
@@ -519,7 +520,10 @@ async function directions(message,entities={}){
 async function clubSearch(message){
   const s=norm(message); const stop=new Set(['what','which','club','clubs','society','societies','utar','kampar','there','like','interested','recommend','find','show','any','about','join','please']);
   const rawInterests=s.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!stop.has(w));
-  const interestWords=[...new Set(rawInterests.flatMap(w=>({coding:['computer'],programming:['computer'],technology:['computer'],ai:['computer'],hiking:['outdoor'],trekking:['outdoor'],fitness:['sports'],photography:['art'],design:['art'],painting:['art'],culture:['cultural']}[w]||[w])))];
+  const interestWords=[...new Set(rawInterests.flatMap(w=>({coding:['computer'],programming:['computer'],technology:['computer'],ai:['computer'],hiking:['outdoor'],trekking:['outdoor'],fitness:['sports'],photography:['art'],design:['art'],painting:['art'],culture:['cultural'],
+    volunteering:['voluntary','community','service'],volunteer:['voluntary','community','service'],volunteers:['voluntary','community','service'],charity:['voluntary','community','service'],community:['community','voluntary'],
+    sport:['sports'],badminton:['sports','badminton'],football:['sports','football'],futsal:['sports','futsal'],basketball:['sports','basketball'],volleyball:['sports','volleyball'],tennis:['sports','tennis'],swimming:['sports','swimming'],
+    singing:['music'],choir:['music'],band:['music'],gaming:['games','sports'],games:['games']}[w]||[w])))];
   const [rows]=await pool.execute('SELECT * FROM student_club WHERE campus=? ORDER BY clubName LIMIT 100',['Kampar']);
   const ranked=[];
   for(const r of rows){

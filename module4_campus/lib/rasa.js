@@ -24,7 +24,10 @@ function samePlace(typed, entity) {
 function pickPlace(typed, entity, message) {
   if (typed && /^(?:there|here|it|that|this|that place|this place)$/i.test(typed.trim())) typed = null;
   // With no place typed for this slot, use the entity only if its words are really in the sentence.
-  if (!typed) return entity && words(entity).every(w => words(message).includes(w)) ? entity : null;
+  if (!typed) {
+    const entityWords = words(entity);
+    return entity && entityWords.length && entityWords.every(w => words(message).includes(w)) ? entity : null;
+  }
   if (!entity) return typed;
   return samePlace(typed, entity) ? entity : typed;
 }

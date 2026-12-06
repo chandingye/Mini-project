@@ -303,7 +303,10 @@
             <button type="button" class="chip" data-ask="Estimate my cost"><i class="ph ph-calculator"></i>Estimate my cost</button>
             <button type="button" class="chip" data-ask="What scholarships are available?"><i class="ph ph-medal"></i>Scholarships</button>
             <button type="button" class="chip" data-ask="Is there any financial aid?"><i class="ph ph-hand-heart"></i>Financial aid</button>
-            <button type="button" class="chip" data-ask="I am interested in computer science clubs"><i class="ph ph-users-three"></i>Student life</button>
+            <button type="button" class="chip" data-prompt="facilities"><i class="ph ph-buildings"></i>Campus facilities</button>
+            <button type="button" class="chip" data-prompt="hostels"><i class="ph ph-bed"></i>Hostels</button>
+            <button type="button" class="chip" data-prompt="clubs"><i class="ph ph-users-three"></i>Clubs &amp; events</button>
+            <button type="button" class="chip" data-prompt="directions"><i class="ph ph-signpost"></i>Directions</button>
           </div>
         </section>
 
@@ -341,9 +344,61 @@
       ["ph-calculator", "Module 3", "Estimate my total cost", "Estimate my cost"],
       ["ph-medal", "Module 3", "Scholarships", "What scholarships are available?"],
       ["ph-hand-heart", "Module 3", "Financial aid", "Is there any financial aid?"],
-      ["ph-buildings", "Module 4", "Campus facilities", "What facilities are on campus?"],
-      ["ph-users-three", "Module 4", "Student life", "I want to join a sports club"]
+      ["ph-buildings", "Module 4", "Campus facilities", "", "facilities"],
+      ["ph-bed", "Module 4", "Hostels", "", "hostels"],
+      ["ph-users-three", "Module 4", "Clubs & events", "", "clubs"],
+      ["ph-signpost", "Module 4", "Directions", "", "directions"]
     ];
+    // Module 4 buttons first ask what the student wants (with examples to pick from), instead of sending a fixed
+    // question. A typed answer is turned into a full question before it goes to Rasa (wrap).
+    var PROMPTS = {
+      facilities: {
+        user: "Campus facilities",
+        ask: "Which facility are you looking for? For example the library, the gym, a cafeteria or a lecture hall. Pick one below or type its name.",
+        options: [["Library", "Is the library open now?"], ["Gym", "Is the gym open now?"], ["Cafeteria", "Where can I eat on campus?"],
+                  ["Sports complex", "Is the sports complex open now?"], ["Student Pavilion", "Where is the Student Pavilion I?"]],
+        wrap: function (t) { return /\b(where|what|when|is|are|open|find|how)\b/i.test(t) ? t : "Where is the " + t + " on campus?"; }
+      },
+      hostels: {
+        user: "Hostels",
+        ask: "Which campus do you need a place to stay near? You can also say a room type, for example a single room with Wi-Fi.",
+        options: [["Near Kampar", "Hostels near Kampar campus"], ["Near Sungai Long", "Hostels near Sungai Long campus"],
+                  ["Single rooms", "Show me single rooms near Kampar campus"]],
+        wrap: function (t) { return /hostel|accommodation|room|condo|stay/i.test(t) ? t : "Hostels and accommodation near " + t; }
+      },
+      clubs: {
+        user: "Clubs & events",
+        ask: "What kind of club are you interested in? For example computer science, sports, music, photography or volunteering. Pick one below or type your own.",
+        options: [["Computer science", "I am interested in computer science clubs"], ["Sports", "I want to join a sports club"],
+                  ["Music & dance", "I am interested in music and dance clubs"], ["Photography & art", "I am interested in photography and art clubs"],
+                  ["Volunteering", "I am interested in volunteering clubs"], ["Upcoming events", "Any upcoming events on campus?"]],
+        wrap: function (t) { return /club|society|societies|event/i.test(t) ? t : "I am interested in " + t + " clubs"; }
+      },
+      directions: {
+        user: "Directions",
+        ask: "Where do you want to go? Tell me the start and the destination, for example “from the Library to the Sports Complex”.",
+        options: [["Library → Sports Complex", "How do I get from the Library to the Sports Complex?"],
+                  ["Main Gate → FICT", "How do I get from the Main Gate to FICT?"], ["KA Block → KB Block", "How do I get from KA Block to KB Block?"]],
+        wrap: function (t) { return /\b(to|from|get|go|route|directions?|way)\b/i.test(t) ? t : "How do I get to the " + t + "?"; }
+      }
+    };
+    var pendingPrompt = null;   // the Module 4 question we just asked; shapes the next typed answer
+    function askPrompt(kind) {
+      var P = PROMPTS[kind];
+      if (!P || busyNow) { return; }
+      if (!chat) { chat = { id: newId(), title: "", msgs: [] }; }
+      if (!chat.title) { chat.title = P.user; document.getElementById("chatTitle").textContent = chat.title; }
+      closeMenus();
+      startChatting();
+      Array.prototype.forEach.call(log.querySelectorAll(".reply-btns button"), function (b) { b.disabled = true; });
+      addRow("user", esc(P.user));
+      save();
+      busy(true);
+      pendingPrompt = P;
+      setTimeout(function () {
+        show({ text: P.ask, buttons: P.options.map(function (o) { return { title: o[0], payload: o[1] }; }) });
+      }, 350);
+    }
 
     // ---------- Saved chats (this browser only) ----------
     // the sidebar's module links point at the module websites
@@ -579,6 +634,7 @@
     function stopTyping() { queue = []; if (skipTyping) { skipTyping(); } typingNow = false; }
     function newChat() {
       stopTyping();
+      pendingPrompt = null;
       chat = { id: newId(), title: "", msgs: [] };
       log.innerHTML = "";
       main.classList.remove("chatting");
@@ -608,7 +664,7 @@
     function closeMenus() { Array.prototype.forEach.call(document.querySelectorAll("[data-menu]"), function (m) { m.classList.remove("open"); }); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-menu]"), function (m) {
       m.innerHTML = MENU.map(function (x) {
-        return '<button type="button" class="nav-item" data-ask="' + esc(x[3]) + '"><i class="ph ' + x[0] + '"></i><span class="txt"><span class="tag">' +
+        return '<button type="button" class="nav-item" ' + (x[4] ? 'data-prompt="' + esc(x[4]) + '"' : 'data-ask="' + esc(x[3]) + '"') + '><i class="ph ' + x[0] + '"></i><span class="txt"><span class="tag">' +
           esc(x[1].toUpperCase()) + "</span><small>" + esc(x[2]) + "</small></span></button>";
       }).join("");
     });
@@ -620,7 +676,8 @@
         var input = f.querySelector("input"), q = input.value.trim();
         if (!q || busyNow) { return; }
         input.value = "";
-        send(q, q);
+        var P = pendingPrompt; pendingPrompt = null;
+        send(q, P ? P.wrap(q) : q);
       });
     });
     document.addEventListener("click", function (e) {
@@ -632,10 +689,12 @@
         return;
       }
       if (!e.target.closest("[data-menu]")) { closeMenus(); }
+      var prompt = e.target.closest("[data-prompt]");
+      if (prompt) { if (chat && chat.msgs.length && prompt.closest(".side")) { newChat(); } askPrompt(prompt.getAttribute("data-prompt")); app.classList.remove("side-open"); return; }
       var ask = e.target.closest("[data-ask]");
       if (ask) { if (chat && chat.msgs.length && ask.closest(".side")) { newChat(); } send(ask.getAttribute("data-ask"), ask.getAttribute("data-ask")); app.classList.remove("side-open"); return; }
       var pay = e.target.closest("[data-payload]");
-      if (pay && !pay.disabled) { send(pay.textContent, pay.getAttribute("data-payload")); return; }
+      if (pay && !pay.disabled) { pendingPrompt = null; send(pay.textContent, pay.getAttribute("data-payload")); return; }
       var del = e.target.closest("[data-del]");
       if (del) { deleteChat(del.getAttribute("data-del")); return; }
       var saved = e.target.closest("[data-chat]");

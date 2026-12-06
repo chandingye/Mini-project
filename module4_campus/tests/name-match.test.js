@@ -84,3 +84,12 @@ test('a Rasa entity that is not in the sentence is ignored', () => {
   assert.equal(result.entities.from, null);
   assert.equal(result.entities.to, 'gym');
 });
+
+test('a Rasa entity made only of filler words such as "the" is ignored', () => {
+  const result = normalizeRasaPrediction({
+    intent: { name: 'directions', confidence: 0.9 },
+    entities: [{ entity: 'from_place', value: 'the' }, { entity: 'to_place', value: 'Heritage Hall' }]
+  }, 'How do I get to the Heritage Hall?');
+  assert.equal(result.entities.from, null);
+  assert.equal(result.entities.to, 'Heritage Hall');
+});
