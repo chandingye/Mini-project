@@ -139,9 +139,12 @@ def site_link(cfg: Dict[Text, Any], text: Text, card_types: List[Text]) -> Optio
             "auto": bool(WANTS_ALL.search(text or ""))}
 
 
-def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[Dict[Text, Any]]:
-    """A module with its own chat API (format "chat_api", e.g. Module 4's POST /api/chat)."""
-    msg = tracker.latest_message or {}
+def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker, text: Optional[Text] = None) -> Optional[Dict[Text, Any]]:
+    """A module with its own chat API (format "chat_api", e.g. Module 4's POST /api/chat).
+    text: send this instead of the student's message (e.g. without a leading "thanks,")."""
+    msg = dict(tracker.latest_message or {})
+    if text is not None:
+        msg["text"] = text
     js = _post(url, {"message": msg.get("text", ""), "sessionId": "module6-" + str(tracker.sender_id)},
                float(cfg.get("timeout") or TIMEOUT))
     if not isinstance(js, list):
@@ -160,14 +163,16 @@ def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[
     return {"reply": "\n".join(lines), "buttons": [], "link": site_link(cfg, msg.get("text", ""), types)}
 
 
-def ask_module(key: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[Dict[Text, Any]]:
-    """Send the latest message to the module. Returns {"reply": str, "buttons": [...]}, or None if it cannot answer."""
+def ask_module(key: Text, cfg: Dict[Text, Any], tracker: Tracker, text: Optional[Text] = None) -> Optional[Dict[Text, Any]]:
+    """Send the latest message (or `text`) to the module. Returns {"reply": str, "buttons": [...]}, or None if it cannot answer."""
     url = module_url(key, cfg)
     if not url:
         return None
     if cfg.get("format") == "chat_api":
-        return ask_chat_api(url, cfg, tracker)
-    msg = tracker.latest_message or {}
+        return ask_chat_api(url, cfg, tracker, text)
+    msg = dict(tracker.latest_message or {})
+    if text is not None:
+        msg["text"] = text
     body = {
         "question": msg.get("text", ""),
         "intent": (msg.get("intent") or {}).get("name", ""),
@@ -189,8 +194,22 @@ class _ModuleAnswer:
         return "action_%s_answer" % self.module_key
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        from actions import route
+        if self.module_key == "module4":
+            moved = route.reroute(self, "module4", dispatcher, tracker, domain)   # a clear Module 3 question
+            if moved is not None:
+                return moved
         cfg = load_modules().get(self.module_key, {})   # read each time, so a changed URL needs no restart
-        answer = ask_module(self.module_key, cfg, tracker)
+        said = (tracker.latest_message or {}).get("text", "") or ""
+        question = route.LEAD_IN.sub("", said).strip()
+        answer = ask_module(self.module_key, cfg, tracker, question if question and question != said else None)
+        if answer and route.is_fallback_reply(answer["reply"]) and not getattr(self, "_no_reroute", False):
+            # the module could not answer (or says fees belong to Module 3): try Module 3 with the same words
+            topic = route.module3_topic((tracker.latest_message or {}).get("text", ""))
+            if topic:
+                other = route.handler(topic)
+                other._no_reroute = True
+                return other.run(dispatcher, tracker, domain)
         if answer:
             dispatcher.utter_message(text=answer["reply"], buttons=answer["buttons"] or None)
             if answer.get("link"):   # the chat page shows it as a button, or opens it at once when "auto" is true

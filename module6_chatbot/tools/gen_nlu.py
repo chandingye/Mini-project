@@ -176,6 +176,34 @@ intents["ask_facilities"] += ['Where is the Faculty of ICT?', 'Which block is th
 
 intents["ask_student_life"] += ['I am interested in computer science clubs', 'Which clubs are related to engineering?', 'Can you find a cultural society?', 'I want to join a sports club', 'Are there any computer societies?', 'Show me clubs for business students', 'I enjoy baking; is there a related club?', 'Find a society for Chinese culture', 'What student clubs are available at Kampar?', 'Recommend a club based on technology interests', 'Are there any language societies?', 'I want to join a student society', 'What events are coming up on campus?', 'Show me upcoming student activities', 'Are there any workshops this week?', 'List the next campus events', 'What is happening at UTAR Kampar?', 'Are there any events organised by student clubs?', 'Show the event dates and locations', 'Find upcoming university activities', 'What events can students register for?', 'Are there any orientation activities?', 'Tell me about the next campus workshop', 'Show me future events in Kampar']
 
+# ---- every programme and every scholarship / grant by name, so no name in Module 3's data is new to the model
+def plain(name):
+    return re.sub(r"\s+", " ", name.replace("[", "(").replace("]", ")")).strip()
+
+
+for p in programmes:
+    full, short = plain(p["name"]), plain(alias(p["name"]))
+    intents["ask_fee"].append(random.choice(["how much is {}", "fee for {}", "{} fees", "tuition fee of {}", "what does {} cost"]).format(full))
+    if short != full and not re.search(r"[()]", short):
+        intents["ask_fee"].append("[" + short + "](programme) " + random.choice(["fees", "tuition fee", "intake", "duration"]))
+    elif short != full:
+        intents["ask_fee"].append(random.choice(["how much is {}", "fee of {}", "{} tuition"]).format(short))
+AID_NAME = re.compile(r"grant|rebate|bursary|assist|muhibbah", re.I)
+for name in sorted(set(r["name"] for r in data["scholarships"])):
+    target = "ask_financial_aid" if AID_NAME.search(name) else "ask_scholarships"
+    for t in random.sample(["tell me about the {}", "what is the {}", "{}", "how do i get the {}", "who can apply for the {}"], 2):
+        intents[target].append(t.format(plain(name)))
+intents["ask_fee"] += ["intake", "intakes", "when is the intake", "when are the intakes", "programme duration",
+                       "how long is the course", "which programmes are there", "list of programmes", "what courses are offered",
+                       "foundation fees", "diploma fees", "master fees", "postgraduate fees", "phd fees",
+                       "international student fees", "fees for international students", "how much is a master degree",
+                       "cheapest programme", "most expensive programme", "does the fee include SST"]
+intents["ask_financial_aid"] += ["fee rebate", "sibling discount", "alumni grant", "ptptn", "study loan", "bursary",
+                                 "fee waiver", "can i pay in instalments", "help for poor students", "emergency bursary"]
+intents["ask_scholarships"] += ["STPM scholarship", "SPM scholarship", "UEC scholarship", "A-Level scholarship",
+                                "sports scholarship", "merit scholarship", "scholarship requirements", "scholarship for foundation",
+                                "scholarship for international students", "full scholarship", "100 percent scholarship"]
+
 inform = many([
     "{Q}", "i took {Q}", "i did {Q}", "my qualification is {Q}", "{T}", "i am {T}", "i'm a {T} student", "{T} student",
     "{N}", "{N} As", "i got {N} As", "{N} A's", "my CGPA is {N}", "{I}", "my family income is {I}", "household income is {I}",
@@ -185,10 +213,15 @@ inform = many([
 intents["inform"] = inform
 
 yml = ["version: \"3.1\"", "", "nlu:"]
+seen = set()   # one sentence, one intent: a sentence listed under two intents would confuse the model
 for name, ex in intents.items():
     yml.append("- intent: " + name)
     yml.append("  examples: |")
     for e in ex:
+        key = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", e).strip().lower()
+        if key in seen:
+            continue
+        seen.add(key)
         yml.append("    - " + e)
 yml.append("- lookup: programme")
 yml.append("  examples: |")

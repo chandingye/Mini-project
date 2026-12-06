@@ -524,7 +524,14 @@ async function clubSearch(message){
     volunteering:['voluntary','community','service'],volunteer:['voluntary','community','service'],volunteers:['voluntary','community','service'],charity:['voluntary','community','service'],community:['community','voluntary'],
     sport:['sports'],badminton:['sports','badminton'],football:['sports','football'],futsal:['sports','futsal'],basketball:['sports','basketball'],volleyball:['sports','volleyball'],tennis:['sports','tennis'],swimming:['sports','swimming'],
     singing:['music'],choir:['music'],band:['music'],gaming:['games','sports'],games:['games']}[w]||[w])))];
-  const [rows]=await pool.execute('SELECT * FROM student_club WHERE campus=? ORDER BY clubName LIMIT 100',['Kampar']);
+  const askedCampus=/sungai long|sg\.? ?long/.test(s)?'Sungai Long':/kampar/.test(s)?'Kampar':null;
+  const [rows]=askedCampus?await pool.execute('SELECT * FROM student_club WHERE campus=? ORDER BY clubName',[askedCampus]):await pool.query('SELECT * FROM student_club ORDER BY clubName');
+  if(!interestWords.filter(w=>!['sungai','long','campu','campus','student','students','join','want'].includes(w)).length){
+    // "what clubs are there": one club from each category, so the student sees the range
+    const byCat=new Map(); for(const r of rows){if(!byCat.has(r.category))byCat.set(r.category,r);}
+    const picks=[...byCat.values()].slice(0,6);
+    return reply(`There are ${rows.length} clubs and societies${askedCampus?' at '+askedCampus:''}. Here is one from each category; tell me an interest (for example computer science, dance or volunteering) to narrow it down:`,{type:'club_cards',clubs:picks.map(r=>clubCard(r))});
+  }
   const ranked=[];
   for(const r of rows){
     const [tagRows]=await pool.execute('SELECT tag FROM club_interest_tag WHERE clubID=? AND verified=1',[r.clubID]);
@@ -586,13 +593,100 @@ async function namedAccommodationReply(found){
   exportSharedFile('accommodation_info',items.slice(0,6));
   return {intent:'accommodation_info',out:reply(text,{type:'accommodation_cards',items:items.slice(0,6)})};
 }
+function clubCard(r,events=[]){return {club_id:r.clubID,name:r.clubName,category:r.category,tags:r.category,description:r.description||'',contact_email:r.contactInfo||'',source_url:r.sourceURL||'',verified_at:r.verifiedAt||null,campus:r.campus,events:events.map(e=>({...e,start_time:new Date(e.start_time).toLocaleString()}))};}
+async function clubEvents(clubID){
+  const [evts]=await pool.execute(`SELECT e.eventName title,e.organiser,e.eventDate start_time,e.location venue,e.registrationURL reg_link,e.sourceURL source_url,e.verifiedAt verified_at,e.photoURL photo_url FROM campus_event e WHERE e.clubID=? AND ((e.endDate IS NULL AND e.eventDate>=CURDATE()) OR e.endDate>=CURDATE()) ORDER BY e.eventDate LIMIT 2`,[clubID]);
+  return evts;
+}
+function eventCard(e){return {title:e.eventName,organiser:e.organiser||e.club_name||'Not listed',club_name:e.club_name||e.organiser||'Campus event',start_time:e.eventDate,end_time:e.endDate||null,venue:e.location,description:e.description,reg_link:e.registrationURL||null,source_url:e.sourceURL,verified_at:e.verifiedAt,photo_url:e.photoURL};}
+function contactCard(c,emergency=false){return {type:'contact_card',is_emergency:emergency,department:c.departmentName,email:c.email,phone:c.phoneNo,location:c.location,office_hours:c.officeHours||null,website:c.website,source_url:c.sourceURL||c.website,verified_at:c.verifiedAt,email_sent:false};}
+async function namedClubReply(found){
+  const clubs=[];
+  for(const i of found.items){clubs.push(clubCard(i.record,await clubEvents(i.record.clubID)));}
+  if(!clubs.length) return null;
+  exportSharedFile('club_search',clubs.map(c=>({clubID:c.club_id,clubName:c.name,similarity:1})));
+  return {intent:'club_search',out:reply(clubs.length===1?`Here is ${clubs[0].name} (${clubs[0].campus} campus). To join, contact the club or look out for the Clubs & Societies recruitment drive:`:`I found ${clubs.length} clubs with that name:`,{type:'club_cards',clubs})};
+}
+async function namedEventReply(found){
+  const ids=found.items.map(i=>String(i.id));
+  const [rows]=await pool.execute(`SELECT e.*,c.clubName club_name FROM campus_event e LEFT JOIN student_club c ON c.clubID=e.clubID WHERE e.eventID IN (${ids.map(()=>'?').join(',')})`,ids);
+  if(!rows.length) return null;
+  return {intent:'event_info',out:reply(rows.length===1?`Here are the details of ${rows[0].eventName}:`:'Here are the matching events:',{type:'event_cards',events:rows.map(eventCard)})};
+}
+function namedContactReply(found){
+  const c=found.items[0].record;
+  const more=found.items.length>1?` It is also listed for the other campus: ${found.items.slice(1).map(i=>i.record.departmentName).join('; ')}.`:'';
+  return {intent:'contact_staff',out:reply(`Here is the contact for ${c.departmentName}.${more}`,contactCard(c,/emergency|security|police|hospital|999/i.test(c.departmentName)))};
+}
 async function namedPlaceReply(message){
   let found=null;
   try{found=await nameIndex.find(message);}catch(err){console.warn('[name match]',err.message);return null;}
   if(!found) return null;
   const guard=ruleIntent(found.maskedMessage||'').intent;
-  if(NAME_PROTECTED_INTENTS.has(guard)) return null;
-  return found.kind==='facility'?namedFacilityReply(found):namedAccommodationReply(found);
+  // Clubs, events and contacts are themselves club/event/contact questions, so only routes, prices and emergencies stay protected.
+  const protectedHere=['club','event','contact'].includes(found.kind)?new Set(['directions','price_redirect','emergency']):NAME_PROTECTED_INTENTS;
+  if(protectedHere.has(guard)) return null;
+  if(found.kind==='facility') return namedFacilityReply(found);
+  if(found.kind==='accommodation') return namedAccommodationReply(found);
+  if(found.kind==='club') return namedClubReply(found);
+  if(found.kind==='event') return namedEventReply(found);
+  if(found.kind==='contact') return namedContactReply(found);
+  return null;
+}
+// ---------- FAQ: a question that is (almost) one of the approved FAQ questions gets that answer ----------
+const SEARCH_STOP=new Set(['the','and','for','are','is','was','what','which','where','when','who','how','can','could','would','should','does','did','do','you','your','there','any','about','tell','show','give','list','please','with','have','has','this','that','from','into','its','our','they','them','their','not','but','get','got','want','need','know','find','utar','campus','i','me','my','a','an','of','to','in','on','at','or','be','it','we','us','will','if','so','as','by','am','im','like','some','all','also','more']);
+function contentWords(text){return [...new Set(norm(text).split(/[^a-z0-9]+/).map(w=>w.length>4&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).filter(w=>w.length>2&&!SEARCH_STOP.has(w)))];}
+async function faqMatch(message){
+  const q=contentWords(message); if(q.length<2) return null;
+  const [rows]=await pool.query('SELECT * FROM faq');
+  let best=null;
+  for(const r of rows){
+    const f=contentWords(String(r.question).replace(/^\[[^\]]*\]\s*/,''));
+    if(!f.length) continue;
+    const inter=q.filter(w=>f.includes(w)).length;
+    const score=Math.min(inter/f.length, inter/q.length);
+    if(inter>=2&&(inter/f.length>=0.6||inter/q.length>=0.8)&&(!best||score>best.score)) best={r,score};
+  }
+  if(!best) return null;
+  const r=best.r;
+  return {score:best.score,intent:'faq',out:reply('Here is the approved FAQ answer:',{type:'faq_cards',cards:[{question:r.question,answer:safeNoPrice(r.answer),source_url:r.sourceURL||'',verified_at:r.verifiedAt||null,approved_by:r.approvedBy||null}]})};
+}
+// ---------- last resort: search everything Module 4 knows for the words in the question ----------
+// Everyday words mapped to the words the records use
+const SEARCH_SYNONYMS={volunteering:['voluntary','volunteer','community'],volunteer:['voluntary','community'],visa:['international','immigration','diss'],
+  wifi:['wifi','wi','internet'],parking:['parking','vehicle','car','sticker'],park:['parking','vehicle'],eat:['food','cafeteria','canteen','dining'],food:['food','cafeteria','canteen'],
+  print:['printing','photocopying'],printing:['printing','photocopying'],study:['study','discussion','reading'],sport:['sports','sport'],doctor:['clinic','hospital','medical'],
+  sick:['clinic','hospital','medical'],counselling:['counselling','healthy','minds','wellbeing'],counseling:['counselling','healthy','minds','wellbeing'],stress:['healthy','minds','wellbeing','counselling'],
+  bus:['bus','shuttle'],transport:['bus','shuttle','buggy','transport'],room:['room','accommodation'],rent:['accommodation','room'],stay:['accommodation','room']};
+async function searchEverything(message){
+  const own=contentWords(String(message).replace(/student\s+pass(es)?/ig,'visa')); if(!own.length) return null;
+  const wt=new Map(); for(const w of own){wt.set(w,1); for(const x of SEARCH_SYNONYMS[w]||[]) if(!wt.has(x)) wt.set(x,0.6);}   // a synonym counts a little less
+  const score=(text,weight=1)=>{const t=' '+contentWords(text).join(' ')+' ';let n=0;for(const [w,v] of wt) if(t.includes(' '+w+' ')) n+=v;return n*weight;};
+  const [fac]=await pool.query('SELECT f.*,(SELECT GROUP_CONCAT(attribute_name SEPARATOR " ") FROM facility_attribute a WHERE a.facilityID=f.facilityID) attrs FROM campus_facility f').catch(()=>pool.query('SELECT * FROM campus_facility'));
+  const [faq]=await pool.query('SELECT * FROM faq');
+  const [con]=await pool.query('SELECT * FROM support_contact');
+  const [clubs]=await pool.query('SELECT * FROM student_club');
+  const [evts]=await pool.query('SELECT * FROM campus_event');
+  const [acc]=await pool.query(`${ACCOMMODATION_SELECT} GROUP BY a.accommodationID`);
+  const groups=[
+    ['facility',fac.map(r=>({r,s:score(r.facilityName,3)+score(`${r.category} ${r.location||''} ${r.attrs||''}`)+score(r.description||'',0.5)}))],
+    ['faq',faq.map(r=>({r,s:score(r.question,2)+score(r.answer||'',0.5)}))],
+    ['contact',con.map(r=>({r,s:score(`${r.departmentName} ${r.supportType}`,2)+score(r.location||'',0.5)}))],
+    ['club',clubs.map(r=>({r,s:score(r.clubName,3)+score(r.category)+score(r.description||'',0.5)}))],
+    ['event',evts.map(r=>({r,s:score(r.eventName,3)+score(r.description||'',0.5)}))],
+    ['accommodation',acc.map(r=>({r,s:score(r.propertyName,3)+score(`${r.area||''} ${r.roomType||''} ${r.amenities||''}`)+score(r.description||'',0.5)}))]
+  ].map(([k,list])=>[k,list.filter(x=>x.s>0).sort((a,b)=>b.s-a.s)]);
+  groups.sort((a,b)=>((b[1][0]||{}).s||0)-((a[1][0]||{}).s||0));
+  const [kind,list]=groups[0];
+  if(!list.length||list[0].s<0.5) return null;
+  const top=list.slice(0,3).map(x=>x.r);
+  const lead='I could not match that exactly, so here is what I found in the campus directory for those words:';
+  if(kind==='facility'){const cards=[];for(const r of top)cards.push(facilityCard(r,await getStatus(r.facilityID)));return {intent:'facility_search',out:reply(lead,{type:'facility_cards',cards})};}
+  if(kind==='faq') return {intent:'faq',out:reply(lead,{type:'faq_cards',cards:top.slice(0,2).map(r=>({question:r.question,answer:safeNoPrice(r.answer),source_url:r.sourceURL||'',verified_at:r.verifiedAt||null,approved_by:r.approvedBy||null}))})};
+  if(kind==='contact') return {intent:'contact_staff',out:reply(lead,contactCard(top[0]))};
+  if(kind==='club'){const clubs=[];for(const r of top)clubs.push(clubCard(r,await clubEvents(r.clubID)));return {intent:'club_search',out:reply(lead,{type:'club_cards',clubs})};}
+  if(kind==='event') return {intent:'event_info',out:reply(lead,{type:'event_cards',events:top.map(eventCard)})};
+  return {intent:'accommodation_info',out:reply(lead+' '+ACCOMMODATION_NOTE+'.',{type:'accommodation_cards',items:top.map(accommodationItem)})};
 }
 async function accommodationInfo(message){
   const s=norm(message); const [rows]=await pool.execute(`${ACCOMMODATION_SELECT} WHERE LOWER(a.campus)=LOWER(?) GROUP BY a.accommodationID ORDER BY a.accommodationName`,[/sungai long|sg\.? ?long/.test(s)?'Sungai Long':'Kampar']);
@@ -639,6 +733,16 @@ function priceRedirect(){
   return reply('Price and fee information is handled by Module 3 (Tuition Fees & Scholarship Information), not this campus-information chatbot. The Module 3 link has not been configured yet. Set MODULE3_URL in your .env file to enable the direct link.');
 }
 
+// What Module 4 recognises in a question, without answering it (used by MP Chatbot to route questions):
+// {kind: facility|accommodation|club|event|contact|faq|null, names:[...], faqScore}
+app.get('/api/match',async(req,res)=>{
+  const q=String(req.query.q||'').slice(0,500);
+  let found=null,faq=null;
+  try{found=await nameIndex.find(q);}catch{}
+  if(!found){try{faq=await faqMatch(q);}catch{}}
+  const nameOf=r=>r.facilityName||r.propertyName||r.clubName||r.eventName||r.departmentName||'';
+  res.json({kind:found?found.kind:(faq?'faq':null),names:found?found.items.map(i=>nameOf(i.record)):[],phrase:found?found.phrase:null,faqScore:faq?faq.score:0});
+});
 app.post('/api/chat',async(req,res)=>{
   const message=clean(req.body.message||''); if(!message) return res.json(reply('Please type a question first.'));
   const sid=String(req.body.sessionId||'anonymous').slice(0,100); const history=sessions.get(sid)||[];
@@ -648,7 +752,11 @@ app.post('/api/chat',async(req,res)=>{
     // A question that names a specific facility or accommodation is answered with that record,
     // whatever intent was predicted, unless it is really a route, price, emergency, club/event or contact question.
     const named=await namedPlaceReply(message);
+    const ruleNow=ruleIntent(message).intent;
+    let faqHit=named||['directions','emergency'].includes(ruleNow)?null:await faqMatch(message);
+    if(faqHit&&ruleNow==='price_redirect'&&faqHit.score<0.8) faqHit=null;   // a fee question stays with Module 3 unless it is clearly the FAQ
     if(named){intent=named.intent;confidence=Math.max(confidence,0.9);out=named.out;}
+    else if(faqHit){intent=faqHit.intent;confidence=Math.max(confidence,0.85);out=faqHit.out;}
     else if(['smalltalk','thanks','goodbye','bot_identity'].includes(intent)) out=conversational(intent,message);
     else if(intent==='faculty_directory') out=await facultyDirectory(message);
     else if(intent==='price_redirect') out=priceRedirect();
@@ -663,6 +771,10 @@ app.post('/api/chat',async(req,res)=>{
     else if(intent==='emergency') out=await contacts(message,true);
     else if(intent==='contact_staff') out=await contacts(message,false);
     else out=parsed.entities?.topic==='crowding_unavailable'?reply('This chatbot does not measure occupancy or crowding. It can show the latest staff-updated operational status when a verified status record is available.') : reply('I’m not completely sure what you mean. I can help with campus locations, faculties, rooms, walking directions, facilities, accommodation, clubs, events and contacts. Could you rephrase your question?');
+    // Nothing found by the normal route: search every record Module 4 has for the words in the question.
+    if(/^(I’m not completely sure|I could not find|I cannot verify)/.test((out[0]&&out[0].text)||'')){
+      try{const found=await searchEverything(message); if(found){intent=found.intent;out=found.out;}}catch(err){console.warn('[search everything]',err.message);}
+    }
     const plain=out.map(x=>x.text||'').join(' '); history.push({role:'user',text:message},{role:'assistant',text:plain}); sessions.set(sid,history.slice(-12));
     try{await pool.execute('INSERT INTO chatbot_interaction_log(session_id,predicted_intent,confidence,created_at) VALUES(?,?,?,NOW())',[sid,intent,confidence]);}catch{}
     try { await attachAutomaticImages(out); } catch (imageError) { console.warn('[image enrichment skipped]', imageError.message); }

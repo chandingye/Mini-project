@@ -19,7 +19,7 @@ from rasa_sdk.events import SlotSet
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.types import DomainDict
 
-from actions import m3
+from actions import m3, route
 
 RESULT_MAX = {"SPM": 10, "STPM": 5, "A-Level": 4, "UEC": 10, "Foundation/Diploma": 4}
 FORM_SLOTS = ["programme", "student_type", "qualification", "result", "income"]
@@ -65,7 +65,8 @@ def programmes_in_text(text: Text, qual, data) -> List[Dict[Text, Any]]:
     """Every programme named in a message such as "computer science, information systems and foundation in arts fees".
     The message is cut at commas, semicolons, '&' and 'and'. Each piece is first tried together with the next one,
     so a name that itself contains 'and' ("Banking and Finance") stays one programme; then on its own."""
-    pieces = [p for p in re.split(r"\s*(?:[,;&+]|\band\b)\s*", text or "", flags=re.I) if p.strip()]
+    text = route.HONOURS.sub(" ", text or "")
+    pieces = [p for p in re.split(r"\s*(?:[,;&+]|\band\b)\s*", text, flags=re.I) if p.strip()]
     found, seen, i = [], set(), 0
     while i < len(pieces):
         hit = None
@@ -112,6 +113,9 @@ class ActionProgrammeFee(Action):
         return "action_programme_fee"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        moved = route.reroute(self, "fee", dispatcher, tracker, domain)
+        if moved is not None:
+            return moved
         data = m3.load_data()
         if not data:
             return no_data(dispatcher)
@@ -133,8 +137,16 @@ class ActionProgrammeFee(Action):
         text = latest_entity(tracker, "programme") or tracker.get_slot("programme")
         if several and not latest_entity(tracker, "programme"):
             text = several[0]["programmeId"]   # one programme named in the text that the NLU missed
+        clear = route.strong_programme(message, data)
+        guess, cover, common = route.best_programme(message, data)
+        if not clear and guess and cover >= 0.6 and common >= 2:
+            clear = guess                 # most of a programme's name is in the question
+        if clear:
+            text = clear["programmeId"]   # the programme named in the question wins over a partial entity
+        elif not text and guess:
+            text = guess["programmeId"]   # e.g. "how much is philosophy": the closest programme, others listed below
         # "show me all the fees" / "full fee list" without a programme: open Module 3's fee page
-        if not several and not latest_entity(tracker, "programme") and WANTS_FULL.search(message):
+        if not several and not clear and not latest_entity(tracker, "programme") and WANTS_FULL.search(message):
             dispatcher.utter_message(text="UTAR has %d programmes with published fees. I am opening the full fee table on the Module 3 website, "
                                           "where you can pick the level, faculty and campus." % len(data["programmes"]))
             open_page(dispatcher, "fees", "Open the full fee table", auto=True)
@@ -149,7 +161,14 @@ class ActionProgrammeFee(Action):
             return [SlotSet("pending_intent", "fee"), SlotSet("programme", None)]
         lines = fee_lines(p, stype)
         lines.append("UTAR says the total fee may vary by about 10%.")
-        if others:
+        alike = [o for o in route.matching_programmes(message, data, exclude=p) if o["programmeId"] != p["programmeId"]]
+        if alike:
+            names_seen, others = {p["name"]}, []
+            for o in alike:                    # every programme that has all the words asked, at any level
+                if o["name"] not in names_seen:
+                    names_seen.add(o["name"])
+                    others.append(o)
+            others = others[:4]
             lines.append("I also found: " + "; ".join(o["name"] for o in others) + ". Tell me if you meant one of these.")
         lines.append("Say \"estimate my cost\" and I will open the cost estimator for this programme.")
         dispatcher.utter_message(text="\n".join(lines))
@@ -160,16 +179,56 @@ class ActionProgrammeFee(Action):
 
 
 # ------------------------------------------------------------------ scholarships
+AWARD = {"percent_tuition": "%s%% of tuition fees", "fixed_rm": "RM%s", "percent_rebate": "%s%% fee rebate"}
+
+
+def scholarship_details(dispatcher: CollectingDispatcher, tracker: Tracker, data) -> bool:
+    """A question naming one scholarship or grant ("tell me about the UTAR Sports Scholarship") gets that rule's
+    details: the award, who it is for, what is needed and how to get it. Returns True when it answered."""
+    named = route.named_scholarships(tracker.latest_message.get("text", ""), data)
+    if not named:
+        return False
+    first = named[0]
+    award = AWARD.get(first.get("awardType"), "%s")
+    lines = ["**%s**" % first["name"]]
+    if first.get("awardValue") is not None and first.get("awardType") in AWARD:
+        lines.append("- Award: " + award % first["awardValue"])
+    lines.append("- For: %s%s" % (first.get("appliesTo") or "UTAR students",
+                                  "" if first.get("citizenship") in (None, "", "unspecified") else " (%s students)" % first["citizenship"]))
+    for r in named[:4]:
+        need = r.get("metric") or ""
+        if r.get("minValue") is not None:
+            need = "%s, at least %s" % (need, r["minValue"])
+        if r.get("incomeCapRm"):
+            need += "; household income up to RM%s" % r["incomeCapRm"]
+        if need or r.get("qualification"):
+            lines.append("- Needs (%s): %s" % (r.get("qualification") or "any qualification", need or "see conditions"))
+    if first.get("conditions"):
+        lines.append("- Conditions: " + first["conditions"])
+    lines.append("- How to get it: " + (first.get("application") or "see the UTAR website"))
+    src = (first.get("source") or {}).get("url")
+    if src:
+        lines.append("- Official page: " + src)
+    lines.append("Say \"estimate my cost\" and the cost estimator will check this rule against your results.")
+    dispatcher.utter_message(text="\n".join(lines))
+    return True
+
+
 class ActionListScholarships(Action):
     def name(self) -> Text:
         return "action_list_scholarships"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        moved = route.reroute(self, "scholarship", dispatcher, tracker, domain)
+        if moved is not None:
+            return moved
         data = m3.load_data()
         if not data:
             return no_data(dispatcher)
+        if scholarship_details(dispatcher, tracker, data):
+            return []
         rules = data["scholarships"]
-        qual = m3.norm_qualification(latest_entity(tracker, "qualification") or "")
+        qual = m3.norm_qualification(latest_entity(tracker, "qualification") or tracker.latest_message.get("text", "") or "")
         if qual and qual != "Bachelor's degree":
             wanted = {qual, "Any"}
             if qual == "Foundation/Diploma":
@@ -201,9 +260,14 @@ class ActionFinancialAid(Action):
         return "action_financial_aid"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        moved = route.reroute(self, "aid", dispatcher, tracker, domain)
+        if moved is not None:
+            return moved
         data = m3.load_data()
         if not data:
             return no_data(dispatcher)
+        if scholarship_details(dispatcher, tracker, data):
+            return []
         aid = [r for r in data["scholarships"] if r.get("qualification") in ("family_link", "UTAR alumni")
                or any(k in r["name"].lower() for k in ("grant", "needs", "financial aid", "rebate"))]
         if not aid:
@@ -228,6 +292,9 @@ class ActionOpenEstimate(Action):
         return "action_open_estimate"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        moved = route.reroute(self, "estimate", dispatcher, tracker, domain)
+        if moved is not None:
+            return moved
         data = m3.load_data()
         message = tracker.latest_message.get("text", "")
         qual = m3.norm_qualification(latest_entity(tracker, "qualification") or "")

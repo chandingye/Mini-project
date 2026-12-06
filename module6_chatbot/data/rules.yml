@@ -4,37 +4,39 @@ rules:
 - rule: Greet
   steps:
     - intent: greet
-    - action: utter_greet
+    - action: action_small_talk
 
 - rule: Say goodbye
   steps:
     - intent: goodbye
-    - action: utter_goodbye
+    - action: action_small_talk
 
 - rule: Thanks
   steps:
     - intent: thanks
-    - action: utter_thanks
+    - action: action_small_talk
 
 - rule: Bot challenge
   steps:
     - intent: bot_challenge
-    - action: utter_iamabot
+    - action: action_small_talk
 
 - rule: Help
   steps:
     - intent: ask_help
-    - action: utter_help
+    - action: action_small_talk
 
+# Not sure / off-topic: action_smart_fallback still answers when Module 3 or Module 4 recognises the words,
+# and says "Sorry, I did not understand" only when neither does.
 - rule: Fallback
   steps:
     - intent: nlu_fallback
-    - action: utter_default
+    - action: action_smart_fallback
 
 - rule: Out of scope (nonsense or other topics)
   steps:
     - intent: out_of_scope
-    - action: utter_default
+    - action: action_smart_fallback
 
 - rule: Fee question
   steps:
@@ -82,4 +84,4 @@ rules:
 - rule: Stop anytime
   steps:
     - intent: stop
-    - action: utter_cancelled
+    - action: action_small_talk

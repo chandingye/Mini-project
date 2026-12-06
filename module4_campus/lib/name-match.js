@@ -88,7 +88,7 @@ function makeEntry(kind, id, record, campus, phrase) {
   return { kind, id, record, campus, phrase: norm, regex: new RegExp(`(?:^| )${escapeRegex(norm)}(?= |$)`) };
 }
 
-function buildEntries(facilities = [], accommodation = []) {
+function buildEntries(facilities = [], accommodation = [], clubs = [], events = [], contacts = []) {
   const entries = [];
   const seen = new Set();
   const add = entry => {
@@ -123,13 +123,37 @@ function buildEntries(facilities = [], accommodation = []) {
     const firstTwo = noBrackets.split(' ').slice(0, 2).join(' ');
     if (firstTwo !== noBrackets && firstTwo.length >= 8 && !BLOCKED_SHORT_NAMES.has(firstTwo)) add(makeEntry('accommodation', id, p, p.campus, firstTwo));
   }
+  // Clubs: full name, and the name without the part in brackets ("Toastmasters Club (Drama and Public Speaking Society)").
+  for (const c of clubs) {
+    const id = String(c.clubID);
+    add(makeEntry('club', id, c, c.campus, c.clubName));
+    const short = String(c.clubName).replace(/\([^)]*\)/g, ' ');
+    if (normName(short).length >= 6) add(makeEntry('club', id, c, c.campus, short));
+  }
+  // Events: full name, and the part before " – " ("Sports Team Tryout – October 2026 trimester").
+  for (const e of events) {
+    const id = String(e.eventID);
+    add(makeEntry('event', id, e, e.campus || null, e.eventName));
+    const head = String(e.eventName).split(/\s+[–—-]\s+/)[0].replace(/\([^)]*\)/g, ' ');
+    if (normName(head).split(' ').length >= 2) add(makeEntry('event', id, e, e.campus || null, head));
+  }
+  // Contacts: full name, and the name without brackets or ", Kampar" / ", Sungai Long" / "– 24h line" endings.
+  for (const c of contacts) {
+    const id = String(c.contactID);
+    const campus = /sungai long/i.test(c.departmentName) ? 'Sungai Long' : /kampar/i.test(c.departmentName) ? 'Kampar' : null;
+    add(makeEntry('contact', id, c, campus, c.departmentName));
+    const short = String(c.departmentName).replace(/\([^)]*\)/g, ' ').split(/\s+[–—-]\s+|,/)[0];
+    if (normName(short).split(' ').length >= 2) add(makeEntry('contact', id, c, campus, short));
+    const abbr = (String(c.departmentName).match(/\(([A-Z]{2,5})\)/) || [])[1];
+    if (abbr) add(makeEntry('contact', id, c, campus, abbr));
+  }
   return entries;
 }
 
 // Find the facilities/properties a message names. Longer names win over names they contain
 // ("Mary KUOK Pick Hoo Library" beats "library"). When the same name exists at both campuses
 // and the message does not say which campus, both are returned (Kampar first).
-function findNamed(message, entries, { kinds = ['facility', 'accommodation'] } = {}) {
+function findNamed(message, entries, { kinds = ['facility', 'accommodation', 'club', 'event', 'contact'] } = {}) {
   const text = normName(message);
   if (!text) return null;
   const hits = [];
@@ -153,7 +177,7 @@ function findNamed(message, entries, { kinds = ['facility', 'accommodation'] } =
   for (const k of kept) masked = masked.replace(` ${k.phrase} `, ' ');
   const campus = detectCampus(masked);
   let picked = kept;
-  if (campus) picked = picked.filter(k => k.campus === campus);
+  if (campus) picked = picked.filter(k => !k.campus || k.campus === campus);
   if (!picked.length) return null;
   // Keep only the longest match (and equally long matches), then one entry per record.
   const best = Math.max(...picked.map(k => k.length));
@@ -167,7 +191,7 @@ function findNamed(message, entries, { kinds = ['facility', 'accommodation'] } =
     kind,
     items: sameKind.slice(0, 3),
     campusGiven: campus,
-    ambiguousCampus: !campus && new Set(sameKind.map(i => i.campus)).size > 1,
+    ambiguousCampus: !campus && new Set(sameKind.map(i => i.campus).filter(Boolean)).size > 1,
     maskedMessage: masked.trim(),
     phrase: sameKind[0].phrase
   };
@@ -179,7 +203,10 @@ function createNameIndex(pool) {
   async function load() {
     const [facilities] = await pool.query('SELECT * FROM campus_facility ORDER BY facilityID');
     const [accommodation] = await pool.query(`SELECT a.accommodationID,a.accommodationName,a.propertyName,a.propertyType,a.campus,a.area,a.roomType,a.distanceFromCampus,a.travelInfo,a.description,a.contactInfo,a.website,a.sourceURL,a.verifiedAt,GROUP_CONCAT(am.amenityName ORDER BY am.amenityName SEPARATOR ', ') amenities FROM accommodation a LEFT JOIN accommodation_amenity aa ON aa.accommodationID=a.accommodationID LEFT JOIN amenity am ON am.amenityID=aa.amenityID GROUP BY a.accommodationID ORDER BY a.accommodationID`);
-    return buildEntries(facilities, accommodation);
+    const [clubs] = await pool.query('SELECT * FROM student_club ORDER BY clubID');
+    const [events] = await pool.query('SELECT * FROM campus_event ORDER BY eventID');
+    const [contacts] = await pool.query('SELECT * FROM support_contact ORDER BY contactID');
+    return buildEntries(facilities, accommodation, clubs, events, contacts);
   }
   async function entries() {
     if (Date.now() - cache.at < INDEX_TTL_MS && cache.entries.length) return cache.entries;

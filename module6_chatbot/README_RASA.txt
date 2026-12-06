@@ -26,23 +26,32 @@ Modules
 Folder
   config.yml          NLU pipeline (DIET) and policies
   domain.yml          intents, entities, slots, replies, the estimate form
-  data/nlu.yml        training sentences (made by tools/gen_nlu.py from Module 3's data.js, so programme names are real)
+  data/nlu.yml        training sentences (made by tools/gen_nlu.py from Module 3's data.js: every programme and scholarship)
+  data/nlu_module4.yml  training sentences for every facility, hostel, club, event, contact and FAQ in Module 4
+                      (made by tools/gen_nlu_module4.py from Module 4's /api/student-life)
   data/rules.yml      which action answers which intent
   data/stories.yml    a few example conversations
   actions/module3.py  Module 3 actions and the estimate form
   actions/m3.py       Module 3 service client (reads /api/data, calls /api/module3/estimate)
   actions/modules.py  the shared contract: one action_<module>_answer per module in modules.json
   actions/modules.json  the teammates' modules: label, title, url, intents
+  actions/route.py    second opinion on where a question belongs (Module 3 words vs. names Module 4 recognises,
+                      via Module 4's /api/match); every answer action checks it and hands the question over if needed
+  actions/fallback.py action_smart_fallback: when Rasa is unsure or calls it off-topic, Module 3 or Module 4 still
+                      answers if either recognises the words; action_small_talk: greetings / thanks / bye / help / stop
   web/chat.html       the main chatbot page (open it in a browser)
   web/mp-widget.js    the MP Chatbot button for the module pages (bottom-right corner, follows the page topic).
                       Served on port 8006 (python -m http.server 8006 in web/); a module page adds one line:
                       <script src="http://localhost:8006/mp-widget.js" defer></script>   (Module 3: data-skip="/chat")
   tools/module_server_template.py  a ready-to-run module server for teammates (standard library only)
   tools/gen_nlu.py    makes data/nlu.yml
+  tools/gen_nlu_module4.py  makes data/nlu_module4.yml (Module 4 must be running)
   credentials.yml     channels: rest and socketio (WebSocket)
   endpoints.yml       where the actions server is
   flask_rasa_proxy.py optional: /api/rasa-chat route for a Flask app (one address, no CORS)
   tests/chat_test.py  15 checks against the running bot (Module 3 and Module 4 questions)
+  tests/coverage_test.py  asks about EVERY programme, scholarship, facility, hostel, club, event, contact and FAQ
+                      (about 750 questions built from both modules' data) and lists anything not answered
   MODULE_API.md       for teammates: how to connect a module
 
 Run it (PowerShell windows; the Rasa ones need  rasa-env\Scripts\activate  in this folder)
@@ -54,6 +63,12 @@ Run it (PowerShell windows; the Rasa ones need  rasa-env\Scripts\activate  in th
   5. Chat:             open web/chat.html in the browser
   6. Test:             python tests/chat_test.py     or     rasa shell
 First time, or after changing data/ , domain.yml or config.yml:   rasa train
+After adding programmes / scholarships (Module 3) or facilities / hostels / clubs / FAQs (Module 4), refresh the
+training sentences first (Module 3 and Module 4 running), then train and check:
+     python tools/gen_nlu.py ..\module3_fees\static\data.js
+     python tools/gen_nlu_module4.py
+     rasa train
+     python tests/coverage_test.py
 After changing actions/*.py:   restart  rasa run actions .  A changed URL in modules.json needs no restart.
 
 Module 3 without MySQL: the actions read the data from the file given in

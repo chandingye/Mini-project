@@ -114,6 +114,8 @@ actions:
   - action_ask_income
   - action_estimate_cost
   - validate_estimate_form
+  - action_smart_fallback       # Rasa unsure / off-topic: Module 3 or Module 4 still answers if either recognises the words
+  - action_small_talk           # greetings, thanks, bye, help, stop (a mistaken long question is answered instead)
 
 responses:
   utter_greet:

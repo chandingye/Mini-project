@@ -4,7 +4,7 @@ stories:
 - story: fee then estimate
   steps:
     - intent: greet
-    - action: utter_greet
+    - action: action_small_talk
     - intent: ask_fee
       entities:
         - programme: Computer Science
@@ -12,16 +12,16 @@ stories:
     - intent: ask_estimate
     - action: action_open_estimate
     - intent: thanks
-    - action: utter_thanks
+    - action: action_small_talk
 
 - story: scholarships then goodbye
   steps:
     - intent: ask_scholarships
     - action: action_list_scholarships
     - intent: thanks
-    - action: utter_thanks
+    - action: action_small_talk
     - intent: goodbye
-    - action: utter_goodbye
+    - action: action_small_talk
 
 - story: campus questions
   steps:
