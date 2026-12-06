@@ -95,7 +95,8 @@
     'header{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}' +
     'header img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain}header .t{flex:1;min-width:0}' +
     'header b{display:block;font-size:15px}header small{display:block;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    'header button{border:0;background:rgba(255,255,255,.18);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}' +
+    'header button,header a.home{border:0;background:rgba(255,255,255,.18);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}' +
+    'header a.home{display:grid;place-items:center;text-decoration:none;flex:none}header a.home:hover,header button:hover{background:rgba(255,255,255,.3)}header a.home svg{width:16px;height:16px}' +
     '.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}' +
     '.m{max-width:88%;padding:8px 12px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}' +
     '.m.me{align-self:flex-end;background:var(--me);color:var(--meink);border-bottom-right-radius:5px}' +
@@ -120,6 +121,8 @@
       '<button class="fab" type="button" aria-label="Open the MP Chatbot"><img alt="" src="' + LOGO + '"><span class="dot"></span></button>' +
       '<div class="panel" role="dialog" aria-label="MP Chatbot">' +
         '<header><img alt="" src="' + LOGO + '"><div class="t"><b>MP Chatbot</b><small></small></div>' +
+          '<a class="home" href="' + BASE + 'chat.html?skipintro" target="mpChatbot" title="Back to the MP Chatbot page" aria-label="Back to the MP Chatbot page">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>' +
           '<button class="new" type="button" title="New chat" aria-label="New chat">↺</button><button class="x" type="button" aria-label="Close">✕</button></header>' +
         '<div class="log" aria-live="polite"></div>' +
         '<div class="sugg"></div>' +

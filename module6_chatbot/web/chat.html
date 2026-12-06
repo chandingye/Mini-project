@@ -10,6 +10,8 @@
   <script>
     window.RASA_URL = window.RASA_URL || "http://localhost:5006";
     // The module websites that the "Modules" list in the sidebar opens (in a new tab). Change them if a module moves.
+    // The module pages' chat widget opens links with target="mpChatbot", so they come back to this tab
+    window.name = "mpChatbot";
     window.MODULE_SITES = window.MODULE_SITES || { module3: "http://127.0.0.1:5000", module4: "http://localhost:3000" };
     // Colour mode before the page paints: saved choice, else the system setting
     (function () {
@@ -295,9 +297,9 @@
 
       <div class="side-label">Modules</div>
       <!-- One entry per team module: opens that module's own website in a new tab (addresses: window.MODULE_SITES above) -->
-      <a class="nav-item" data-site="module3" data-path="/" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
+      <a class="nav-item" data-site="module3" data-path="/" target="_blank" rel="opener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
         <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Tuition Fees &amp; Scholarship Information</small></span></a>
-      <a class="nav-item" data-site="module4" data-path="/student-life.html" target="_blank" rel="noopener" title="Open the Module 4 Student Life page"><i class="ph ph-buildings"></i>
+      <a class="nav-item" data-site="module4" data-path="/student-life.html" target="_blank" rel="opener" title="Open the Module 4 Student Life page"><i class="ph ph-buildings"></i>
         <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus Facilities &amp; Student Life</small></span></a>
 
       <div class="side-label-row">
@@ -325,11 +327,11 @@
         <!-- Site menu: one place to reach every part of the project (pages open in a new tab) -->
         <nav class="site-nav" aria-label="Site menu">
           <button type="button" class="on" id="navHome"><i class="ph ph-house"></i>Home</button>
-          <a data-site="module3" data-path="/fees" target="_blank" rel="noopener" title="Tuition fees of every programme (Module 3)"><i class="ph ph-receipt"></i>Tuition Fees<i class="ph ph-arrow-up-right ext"></i></a>
-          <a data-site="module3" data-path="/scholarships" target="_blank" rel="noopener" title="Scholarships and who can get them (Module 3)"><i class="ph ph-medal"></i>Scholarships<i class="ph ph-arrow-up-right ext"></i></a>
-          <a data-site="module3" data-path="/estimate" target="_blank" rel="noopener" title="Your scholarship and total cost (Module 3)"><i class="ph ph-calculator"></i>Cost Estimate<i class="ph ph-arrow-up-right ext"></i></a>
-          <a data-site="module4" data-path="/student-life.html#facilities" target="_blank" rel="noopener" title="Campus facilities and hostels (Module 4)"><i class="ph ph-buildings"></i>Facilities<i class="ph ph-arrow-up-right ext"></i></a>
-          <a data-site="module4" data-path="/student-life.html#clubs" target="_blank" rel="noopener" title="Clubs, events and international support (Module 4)"><i class="ph ph-users-three"></i>Student Life<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module3" data-path="/fees" target="_blank" rel="opener" title="Tuition fees of every programme (Module 3)"><i class="ph ph-receipt"></i>Tuition Fees<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module3" data-path="/scholarships" target="_blank" rel="opener" title="Scholarships and who can get them (Module 3)"><i class="ph ph-medal"></i>Scholarships<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module3" data-path="/estimate" target="_blank" rel="opener" title="Your scholarship and total cost (Module 3)"><i class="ph ph-calculator"></i>Cost Estimate<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module4" data-path="/student-life.html#facilities" target="_blank" rel="opener" title="Campus facilities and hostels (Module 4)"><i class="ph ph-buildings"></i>Facilities<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module4" data-path="/student-life.html#clubs" target="_blank" rel="opener" title="Clubs, events and international support (Module 4)"><i class="ph ph-users-three"></i>Student Life<i class="ph ph-arrow-up-right ext"></i></a>
           <span class="contact-wrap">
             <button type="button" id="contactBtn" aria-expanded="false" aria-controls="contactPop"><i class="ph ph-phone"></i>Contact<i class="ph ph-caret-down ext"></i></button>
             <div class="contact-pop" id="contactPop" hidden>
@@ -349,7 +351,7 @@
                 <li><b>Sungai Long security</b><span>016-210 0861</span></li>
                 <li><b>Police / ambulance / fire</b><span>999</span></li>
               </ul>
-              <a class="all" data-site="module4" data-path="/student-life.html#faq" target="_blank" rel="noopener">All support contacts <i class="ph ph-arrow-up-right"></i></a>
+              <a class="all" data-site="module4" data-path="/student-life.html#faq" target="_blank" rel="opener">All support contacts <i class="ph ph-arrow-up-right"></i></a>
               <p class="src">From the Module 4 contact list (UTAR DSA, DISS and safety pages).</p>
             </div>
           </span>
