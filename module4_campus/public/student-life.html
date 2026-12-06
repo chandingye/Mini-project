@@ -97,6 +97,26 @@
     .count { color: var(--muted); font-size: 13px; margin-left: auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .card[data-open] { cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .card[data-open]:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+    .card[data-open]:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+    /* details pop-up for a facility, hostel or club */
+    dialog.detail { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.35); overflow: hidden; }
+    dialog.detail::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(3px); }
+    dialog.detail[open] { display: flex; flex-direction: column; animation: pop .18s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .detail .hero-pic { height: 280px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)) center / cover; display: grid; place-items: center; font-size: 64px; flex: none; position: relative; }
+    .detail .hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .detail .x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+    .detail .content { padding: 20px 24px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .detail h2 { margin: 0; padding-right: 36px; font: 800 24px/1.25 "Plus Jakarta Sans", Inter, sans-serif; }
+    .detail .rows { display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+    .detail .full { font-size: 14.5px; color: var(--ink-2); white-space: pre-line; }
+    .detail .sub { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .detail .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    @media (max-width: 760px) { .detail .hero-pic { height: 190px; } .detail .content { padding: 16px; } }
     .card .pic { height: 150px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); display: grid; place-items: center; font-size: 44px; position: relative; }
     .card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -191,6 +211,8 @@
 
   <main><div class="wrap" id="view"><div class="empty">Loading campus information…</div></div></main>
 
+  <dialog class="detail" id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+
   <section class="ask" id="ask" aria-label="Ask the Assistant">
     <header><img src="/mooncell-logo.png" alt="" /><div class="grow"><b>Campus assistant</b><small>Module 4 · facilities, routes, clubs, hostels, safety · <a href="/">full chat ↗</a></small></div>
       <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
@@ -271,7 +293,7 @@
       chips("facilities", cats) + '<span class="count">' + shown.length + " of " + list.length + "</span></div>" +
       (shown.length ? '<div class="grid">' + shown.map(function (f) {
         var st = f.state && f.state !== "UNKNOWN" ? '<span class="tag ' + esc(f.state) + '">' + esc(f.state) + "</span>" : "";
-        return '<article class="card"><div class="pic">' + (ICON[f.category] || "🏫") +
+        return '<article class="card" data-open="f|' + esc(f.id) + '" tabindex="0" role="button" aria-label="Show details: ' + esc(f.name) + '"><div class="pic">' + (ICON[f.category] || "🏫") +
           (f.photo ? '<img src="' + esc(photo(f.photo)) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>" +
           '<div class="body"><div class="tags"><span class="tag">' + esc(f.category) + "</span>" + campusTag(f.campus) + st + "</div>" +
           "<h3>" + esc(f.name) + '</h3><div class="meta">📍 ' + esc(f.location || f.campus) + "</div>" +
@@ -286,7 +308,7 @@
     return '<div class="note">🏠 ' + list.length + " places to stay near " + (campus === "both" ? "both campuses" : "the " + esc(campus) + " campus") +
       ", nearest first. Rent is not shown here: please confirm vacancy and the current rent with the provider. Fees and costs of study are in Module 3.</div>" +
       (list.length ? '<div class="grid">' + list.map(function (a) {
-        return '<article class="card"><div class="body"><div class="tags"><span class="tag">' + esc(a.type || "Accommodation") + "</span>" + campusTag(a.campus) +
+        return '<article class="card" data-open="a|' + esc(a.campus + "|" + a.property) + '" tabindex="0" role="button" aria-label="Show details: ' + esc(a.property) + '"><div class="body"><div class="tags"><span class="tag">' + esc(a.type || "Accommodation") + "</span>" + campusTag(a.campus) +
           (a.km != null ? '<span class="tag">' + a.km.toFixed(1) + " km from campus</span>" : "") + "</div>" +
           "<h3>" + esc(a.property) + '</h3><div class="meta">📍 ' + esc(a.area || a.campus) + (a.travel ? " · " + esc(a.travel) : "") + "</div>" +
           (a.roomTypes.length ? '<div class="meta"><b>Rooms:</b> ' + a.roomTypes.map(esc).join(", ") + "</div>" : "") +
@@ -319,7 +341,7 @@
       '<div class="bar"><input data-search="clubs" placeholder="Find a club, e.g. photography, robotics, dance" value="' + esc(query.clubs) + '">' + chips("clubs", cats) +
       '<span class="count">' + shown.length + " of " + list.length + "</span></div>" +
       (shown.length ? '<div class="grid dense">' + shown.map(function (k) {
-        return '<article class="card club"><div class="tags"><span class="tag">' + esc(k.category) + "</span>" + campusTag(k.campus) + "</div><h3 style=\"margin-top:6px\">" + esc(k.name) + "</h3>" +
+        return '<article class="card club" data-open="c|' + esc(k.id) + '" tabindex="0" role="button" aria-label="Show details: ' + esc(k.name) + '"><div class="tags"><span class="tag">' + esc(k.category) + "</span>" + campusTag(k.campus) + "</div><h3 style=\"margin-top:6px\">" + esc(k.name) + "</h3>" +
           (k.description ? '<div class="desc">' + esc(k.description) + "</div>" : "") +
           '<div class="foot">' + link(k.contact || k.source, "Page") + "</div></article>";
       }).join("") + "</div>" : '<div class="empty">No club matches.</div>');
@@ -370,8 +392,74 @@
     if (c) { filter[c.getAttribute("data-filter")] = c.getAttribute("data-value"); draw(); return; }
     var a = e.target.closest("[data-ask]");
     if (a) {
-      openAsk(); send(a.getAttribute("data-ask"));
+      openAsk(); send(a.getAttribute("data-ask")); return;
     }
+    if (e.target.closest("a, button, input")) { return; }   // links and buttons on a card keep their own job
+    var card = e.target.closest("[data-open]");
+    if (card) { openDetail(card.getAttribute("data-open")); }
+  });
+  view.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-open]")) { e.preventDefault(); openDetail(e.target.getAttribute("data-open")); }
+  });
+
+  // ---------- details pop-up ----------
+  var detail = document.getElementById("detail"), detailBody = document.getElementById("detailBody"), lastCard = null;
+  function row(icon, text) { return text ? "<div>" + icon + " " + esc(text) + "</div>" : ""; }
+  function when(ts) { var d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" }) : ""; }
+  function detailHtml(key) {
+    var parts = key.split("|"), kind = parts[0], x;
+    if (kind === "f") {
+      x = D.facilities.filter(function (f) { return String(f.id) === parts[1]; })[0]; if (!x) { return ""; }
+      var st = x.state && x.state !== "UNKNOWN" ? '<span class="tag ' + esc(x.state) + '">' + esc(x.state) + "</span>" : "";
+      return '<div class="hero-pic">' + (ICON[x.category] || "🏫") + (x.photo ? '<img src="' + esc(photo(x.photo)) + '" alt="' + esc(x.name) + '" onerror="this.remove()">' : "") +
+        '<button class="x" type="button" data-close aria-label="Close">×</button></div>' +
+        '<div class="content"><div class="tags"><span class="tag">' + esc(x.category) + '</span><span class="tag">' + esc(x.campus) + " campus</span>" + st + "</div>" +
+        '<h2 id="detailTitle">' + esc(x.name) + "</h2>" +
+        '<div class="rows">' + row("📍", x.location || x.campus) + row("🕘", x.hours || "Opening hours not published") +
+        row("🔄", x.state && x.state !== "UNKNOWN" ? "Status " + x.state + (x.stateUpdated ? " · updated " + when(x.stateUpdated) : "") : "No recent status update") + "</div>" +
+        (x.description ? '<div class="full">' + esc(x.description) + "</div>" : "") +
+        '<div class="acts">' + link(x.map, "Directions", "primary") + link(x.tour, "Virtual tour") + link(x.source, "Official page") +
+        askBtn("Is the " + x.name + " at " + x.campus + " campus open now?") + "</div></div>";
+    }
+    if (kind === "a") {
+      x = D.accommodation.filter(function (h) { return h.campus === parts[1] && h.property === parts.slice(2).join("|"); })[0]; if (!x) { return ""; }
+      return '<div class="content" style="padding-top:22px"><button class="x" type="button" data-close aria-label="Close">×</button>' +
+        '<div class="tags"><span class="tag">' + esc(x.type || "Accommodation") + '</span><span class="tag">' + esc(x.campus) + " campus</span>" +
+        (x.km != null ? '<span class="tag">' + x.km.toFixed(1) + " km from campus</span>" : "") + "</div>" +
+        '<h2 id="detailTitle">' + esc(x.property) + "</h2>" +
+        '<div class="rows">' + row("📍", x.area || x.campus) + row("🚶", x.travel) + row("☎", x.contact) + "</div>" +
+        (x.description ? '<div class="full">' + esc(x.description) + "</div>" : "") +
+        (x.roomTypes.length ? '<div class="sub">Room types</div><div class="tags">' + x.roomTypes.map(function (r) { return '<span class="tag">' + esc(r) + "</span>"; }).join("") + "</div>" : "") +
+        (x.amenities.length ? '<div class="sub">Amenities</div><div class="tags">' + x.amenities.map(function (m) { return '<span class="tag">' + esc(m) + "</span>"; }).join("") + "</div>" : "") +
+        '<div class="note" style="margin:4px 0 0">Rent is not shown here. Please confirm vacancy and the current rent with the provider; fees and costs of study are in Module 3.</div>' +
+        '<div class="acts">' + link(x.website, "Website", "primary") + (x.source && x.source !== x.website ? link(x.source, "Source") : "") +
+        askBtn("Tell me about " + x.property + " near " + x.campus + " campus") + "</div></div>";
+    }
+    if (kind === "c") {
+      x = D.clubs.filter(function (k) { return String(k.id) === parts[1]; })[0]; if (!x) { return ""; }
+      return '<div class="content" style="padding-top:22px"><button class="x" type="button" data-close aria-label="Close">×</button>' +
+        '<div class="tags"><span class="tag">' + esc(x.category) + '</span><span class="tag">' + esc(x.campus) + " campus</span></div>" +
+        '<h2 id="detailTitle">' + esc(x.name) + "</h2>" +
+        (x.description ? '<div class="full">' + esc(x.description) + "</div>" : '<div class="full">No description is listed for this club yet.</div>') +
+        '<div class="acts">' + link(x.contact || x.source, "Club page", "primary") + (x.source && x.contact && x.source !== x.contact ? link(x.source, "Source") : "") + "</div></div>";
+    }
+    return "";
+  }
+  function openDetail(key) {
+    var html = detailHtml(key); if (!html) { return; }
+    lastCard = document.activeElement;
+    detailBody.innerHTML = html;
+    if (typeof detail.showModal === "function") { detail.showModal(); } else { detail.setAttribute("open", ""); }
+    var x = detail.querySelector("[data-close]"); if (x) { x.focus(); }
+  }
+  function closeDetail() {
+    if (detail.open) { if (typeof detail.close === "function") { detail.close(); } else { detail.removeAttribute("open"); } }
+  }
+  detail.addEventListener("close", function () { if (lastCard && lastCard.focus) { lastCard.focus(); } });
+  detail.addEventListener("click", function (e) {
+    if (e.target === detail || e.target.closest("[data-close]")) { closeDetail(); return; }   // backdrop or ×
+    var a = e.target.closest("[data-ask]");
+    if (a) { closeDetail(); openAsk(); send(a.getAttribute("data-ask")); }
   });
   view.addEventListener("input", function (e) {
     var s = e.target.getAttribute("data-search"); if (!s) { return; }
