@@ -57,7 +57,8 @@
   // into a ring around the title, which then turns slowly. Click the title and the ring rushes past you.
   var ringSpin = document.getElementById("introRingSpin"), ringBox = document.getElementById("introRing");
   var RING_LABELS = ["Tuition Fees", "Scholarships", "Financial Aid", "Estimate Cost", "Facilities", "Hostels",
-                     "Clubs & Events", "Directions", "Kampar", "Sungai Long", "Module 3", "Module 4"];
+                     "Clubs & Events", "Directions", "Kampar", "Sungai Long",
+                     "Tuition Fees & Scholarships", "Campus Facilities & Student Life"];
   var RING_COLORS = LOGO_COLORS;
   if (ringSpin) {
     var W = window.innerWidth, small = W < 700;
