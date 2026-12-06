@@ -619,5 +619,6 @@ app.post('/api/admin/status',async(req,res)=>{try{if(!ADMIN_API_KEY || req.heade
 app.get('/module3',(req,res)=>{if(!MODULE3_URL)return res.status(503).send('Module 3 URL is not configured. Ask the administrator to set MODULE3_URL.');res.redirect(MODULE3_URL);});
 app.get('/api/shared-module-data',(req,res)=>{try{if(!fs.existsSync(SHARED_FILE))return res.json({version:'1.0',module:'Campus Facilities & Student Life',data:[]});res.json(JSON.parse(fs.readFileSync(SHARED_FILE,'utf8')));}catch(e){res.status(500).json({error:e.message});}});
 app.get('/api/wayfinding/locations',async(req,res)=>{try{const [r]=await pool.query('SELECT facilityID,facilityName,location,campus,mapURL FROM campus_facility ORDER BY campus,facilityName');res.json(r);}catch(e){res.status(500).json({error:e.message});}});
+require('./lib/student-life')(app, pool);
 if(require.main===module) app.listen(PORT,()=>console.log(`UTAR Campus Facilities chatbot running at http://localhost:${PORT}`));
 module.exports={app,parseDirectionEntities,ruleIntent,googleDirectionsBetween,campusAddress,cleanPlacePhrase,isDirectionsRequest};

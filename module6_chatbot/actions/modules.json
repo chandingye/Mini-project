@@ -1,5 +1,5 @@
 {
-  "_help": "One entry per teammate module that answers through the shared contract (see MODULE_API.md). The key is used for the action name: module4 -> action_module4_answer. The URL can also be set with an environment variable, e.g. MODULE4_URL, which wins over the url here. \"format\": \"chat_api\" means the module has its own chat API (POST {\"message\",\"sessionId\"} -> list of replies), as Module 4 does; without it the module follows MODULE_API.md. \"timeout\" is in seconds.",
+  "_help": "One entry per teammate module that answers through the shared contract (see MODULE_API.md). The key is used for the action name: module4 -> action_module4_answer. The URL can also be set with an environment variable, e.g. MODULE4_URL, which wins over the url here. \"format\": \"chat_api\" means the module has its own chat API (POST {\"message\",\"sessionId\"} -> list of replies), as Module 4 does; without it the module follows MODULE_API.md. \"timeout\" is in seconds. \"site\" is the module page the chat links to (each answer opens the matching #tab; MODULE4_SITE_URL overrides it).",
   "module4": {
     "label": "Module 4",
     "title": "campus facilities and student life",
@@ -9,6 +9,8 @@
     "intents": [
       "ask_facilities",
       "ask_student_life"
-    ]
+    ],
+    "site": "http://localhost:3000/student-life.html",
+    "site_env": "MODULE4_SITE_URL"
   }
 }

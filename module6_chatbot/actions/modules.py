@@ -25,6 +25,7 @@ a rule "intent -> action_<key>_answer" (data/rules.yml), the action name in doma
 No Python needs to be written here."""
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Text
@@ -109,6 +110,35 @@ def _post(url: Text, body: Dict[Text, Any], timeout: float) -> Any:
         return None
 
 
+# Which page of a module's website goes with an answer (modules.json "site" + one of these #tabs)
+TAB_FOR_CARD = {"club_cards": "clubs", "event_cards": "clubs", "accommodation_cards": "housing",
+                "facility_cards": "facilities", "faculty_cards": "facilities", "faq_cards": "faq", "contact_card": "faq"}
+TAB_FOR_WORDS = [("clubs", r"\b(clubs?|societ(?:y|ies)|events?|activit(?:y|ies))\b"),
+                 ("housing", r"\b(hostels?|accommodations?|rooms?|condos?|stay|rent(?:al)?)\b"),
+                 ("intl", r"\b(international|visa|student pass|foreign)\b"),
+                 ("faq", r"\b(safety|security|emergency|contact|phone|email|faq)\b"),
+                 ("facilities", r"\b(facilit(?:y|ies)|library|gym|labs?|hall|cafeteria|canteen|sports? complex|block)\b")]
+TAB_LABEL = {"clubs": "See all clubs & events", "housing": "See all hostels", "facilities": "See all facilities",
+             "faq": "See contacts & safety FAQ", "intl": "See international student support"}
+# "show me all the clubs", "list every hostel", "browse the facilities": open the page at once
+WANTS_ALL = re.compile(r"\b(show|list|see|browse|view)\b.*\b(all|every|whole|full)\b|\b(all|every)\s+(the\s+)?(clubs?|hostels?|facilit|events?|societ)|\bbrowse\b", re.I)
+
+
+def site_link(cfg: Dict[Text, Any], text: Text, card_types: List[Text]) -> Optional[Dict[Text, Any]]:
+    """A link to the page of the module's website that goes with this answer (modules.json "site"), or None.
+    Routes get no link: they already come with a Google Maps link."""
+    site = os.environ.get(str(cfg.get("site_env") or ""), "") or cfg.get("site")
+    if not site or "directions_card" in card_types:
+        return None
+    tab = next((TAB_FOR_CARD[t] for t in card_types if t in TAB_FOR_CARD), None)
+    if not tab:
+        tab = next((t for t, words in TAB_FOR_WORDS if re.search(words, text or "", re.I)), None)
+    if not tab:
+        return None
+    return {"open_url": site.rstrip("#") + "#" + tab, "label": TAB_LABEL[tab] + " on the %s website" % (cfg.get("label") or "module"),
+            "auto": bool(WANTS_ALL.search(text or ""))}
+
+
 def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[Dict[Text, Any]]:
     """A module with its own chat API (format "chat_api", e.g. Module 4's POST /api/chat)."""
     msg = tracker.latest_message or {}
@@ -117,13 +147,17 @@ def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[
     if not isinstance(js, list):
         return None
     lines: List[Text] = []
+    types: List[Text] = []
     for item in js:
         if isinstance(item, dict):
             if item.get("text"):
                 lines.append(str(item["text"]))
             if isinstance(item.get("custom"), dict):
                 lines += card_text(item["custom"])
-    return {"reply": "\n".join(lines), "buttons": []} if lines else None
+                types.append(str(item["custom"].get("type")))
+    if not lines:
+        return None
+    return {"reply": "\n".join(lines), "buttons": [], "link": site_link(cfg, msg.get("text", ""), types)}
 
 
 def ask_module(key: Text, cfg: Dict[Text, Any], tracker: Tracker) -> Optional[Dict[Text, Any]]:
@@ -159,6 +193,8 @@ class _ModuleAnswer:
         answer = ask_module(self.module_key, cfg, tracker)
         if answer:
             dispatcher.utter_message(text=answer["reply"], buttons=answer["buttons"] or None)
+            if answer.get("link"):   # the chat page shows it as a button, or opens it at once when "auto" is true
+                dispatcher.utter_message(json_message={"data": answer["link"]})
         else:
             label = cfg.get("label") or self.module_key
             title = cfg.get("title") or "that topic"

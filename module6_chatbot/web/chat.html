@@ -159,8 +159,8 @@
     .row.bot .bubble { padding-top: 3px; }
     .row.bot .bubble b { font-weight: 700; }
     /* links in answers (e.g. Google Maps routes): readable in light and dark mode, same colour after a click */
-    .bubble a, .bubble a:visited { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-    .bubble a:hover { text-decoration-thickness: 2.5px; }
+    .bubble a:not(.open-link), .bubble a:not(.open-link):visited { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    .bubble a:not(.open-link):hover { text-decoration-thickness: 2.5px; }
     .bubble a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
     .row.note { justify-content: center; color: var(--faint); font-size: .82rem; }
     .dots { display: inline-flex; gap: 5px; padding-top: 12px; }
@@ -238,7 +238,7 @@
       <!-- One entry per team module: opens that module's own website in a new tab (addresses: window.MODULE_SITES above) -->
       <a class="nav-item" data-site="module3" data-path="/?skipintro" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
         <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Fees, scholarships and aid</small></span></a>
-      <a class="nav-item" data-site="module4" data-path="/" target="_blank" rel="noopener" title="Open the Module 4 website"><i class="ph ph-buildings"></i>
+      <a class="nav-item" data-site="module4" data-path="/student-life.html" target="_blank" rel="noopener" title="Open the Module 4 Student Life page"><i class="ph ph-buildings"></i>
         <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus facilities and student life</small></span></a>
 
       <div class="side-label-row">

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Facilities &amp; Student Life — UTAR | Mooncell</title>
+  <link rel="icon" type="image/png" href="/mooncell-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // same light / dark choice as the chat page
+    try { document.documentElement.setAttribute("data-theme", localStorage.getItem("mooncell_theme") || "light"); } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #fafafa; --dot: #e4e4e7; --surface: #ffffff; --subtle: #f4f4f5; --ink: #09090b; --ink-2: #52525b; --muted: #71717a;
+      --line: #e4e4e7; --line-strong: #d4d4d8; --accent: #6366f1; --accent-soft: rgba(99, 102, 241, .1); --accent-ink: #4f46e5;
+      --ok-bg: #ecfdf5; --ok: #047857; --warn-bg: #fffbeb; --warn: #b45309; --bad-bg: #fef2f2; --bad: #b91c1c;
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .04); --r-lg: 18px; --r-md: 12px;
+      --hero-a: #eef2ff; --hero-b: #ecfeff;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0b0e; --dot: #1f1f26; --surface: #16161c; --subtle: #1f1f27; --ink: #f4f4f5; --ink-2: #a1a1aa; --muted: #8b8b95;
+      --line: #27272f; --line-strong: #3a3a45; --accent: #818cf8; --accent-soft: rgba(129, 140, 248, .14); --accent-ink: #a5b4fc;
+      --ok-bg: rgba(16, 185, 129, .12); --ok: #6ee7b7; --warn-bg: rgba(245, 158, 11, .12); --warn: #fcd34d; --bad-bg: rgba(239, 68, 68, .14); --bad: #fca5a5;
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .3); --hero-a: #1b1b3a; --hero-b: #0f2a2e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px; }
+    a { color: var(--accent-ink); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.01em; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; background: #fff; object-fit: contain; border: 1px solid var(--line); }
+    .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; line-height: 1.2; }
+    .grow { flex: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px;
+      padding: 7px 14px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink); white-space: nowrap; }
+    .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.07); color: #fff; }
+    .btn.sm { padding: 4px 11px; font-size: 13px; }
+
+    /* hero + campus picker */
+    .hero { padding: 38px 0 18px; }
+    .hero h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); }
+    .hero p { margin: 8px 0 0; color: var(--ink-2); max-width: 760px; }
+    .campuses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+    .campus { position: relative; text-align: left; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; background:
+      linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+    .campus:hover { transform: translateY(-2px); }
+    .campus.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
+    .campus h2 { margin: 0; font-size: 20px; }
+    .campus .where { color: var(--muted); font-size: 13px; }
+    .stats { display: flex; gap: 22px; margin: 12px 0 10px; }
+    .stats b { display: block; font: 800 24px/1.1 "Plus Jakarta Sans", sans-serif; }
+    .stats span { font-size: 12px; color: var(--ink-2); }
+    .campus .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .campus .pick { position: absolute; top: 16px; right: 16px; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+
+    /* tabs */
+    .tabs { position: sticky; top: 64px; z-index: 15; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line); margin-top: 22px; }
+    .tabs .wrap { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+    .seg { display: inline-flex; background: var(--subtle); border-radius: 999px; padding: 3px; margin-right: 10px; flex: none; }
+    .seg button { border: 0; background: none; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .seg button.on { background: var(--ink); color: var(--bg); }
+    .tab { border: 0; background: none; padding: 7px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+    .tab:hover { background: var(--subtle); }
+    .tab.on { color: var(--accent-ink); background: var(--accent-soft); }
+
+    /* content */
+    main { padding: 22px 0 110px; min-height: 60vh; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .bar input { flex: 1 1 240px; max-width: 360px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px;
+      padding: 8px 14px; font: inherit; outline: none; }
+    .bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .chip { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--ink-2); }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .count { color: var(--muted); font-size: 13px; margin-left: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .card .pic { height: 150px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); display: grid; place-items: center; font-size: 44px; position: relative; }
+    .card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card h3 { margin: 0; font-size: 16px; }
+    .meta { font-size: 13px; color: var(--ink-2); }
+    .desc { font-size: 13.5px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .foot { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--subtle); color: var(--ink-2); }
+    .tag.campus-tag { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag.OPEN { background: var(--ok-bg); color: var(--ok); } .tag.CLOSED { background: var(--bad-bg); color: var(--bad); }
+    .tag.MAINTENANCE { background: var(--warn-bg); color: var(--warn); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .note { background: var(--subtle); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
+    .club { padding: 12px 14px; }
+    .club h3 { font-size: 14.5px; }
+    .grid.dense { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .section-title { font-size: 18px; margin: 26px 0 12px; }
+    .timeline { display: grid; gap: 10px; }
+    .event { display: grid; grid-template-columns: 74px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; }
+    .date { text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); padding: 6px 0; font-weight: 700; line-height: 1.15; }
+    .date b { display: block; font: 800 22px/1 "Plus Jakarta Sans", sans-serif; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; font-size: 14px; }
+    .contact h3 { margin: 0 0 4px; font-size: 15px; }
+    .contact.sos { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+    details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); margin-bottom: 8px; }
+    details.faq summary { cursor: pointer; padding: 11px 14px; font-weight: 600; list-style: none; display: flex; gap: 8px; }
+    details.faq summary::before { content: "+"; color: var(--accent-ink); font-weight: 800; width: 12px; flex: none; }
+    details.faq[open] summary::before { content: "–"; }
+    details.faq .ans { padding: 0 14px 12px 34px; color: var(--ink-2); font-size: 14px; white-space: pre-line; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+    .err { background: var(--bad-bg); color: var(--bad); border-radius: var(--r-md); padding: 14px 16px; }
+
+    /* Ask the Assistant */
+    .ask-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px;
+      padding: 10px 18px 10px 10px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: var(--shadow); }
+    .ask-fab img { width: 30px; height: 30px; border-radius: 50%; background: #fff; object-fit: contain; }
+    .ask { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: min(400px, calc(100vw - 24px)); height: min(600px, calc(100vh - 100px));
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); display: none; flex-direction: column; overflow: hidden; }
+    .ask.open { display: flex; }
+    .ask header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .ask header img { width: 30px; height: 30px; border-radius: 50%; background: #fff; object-fit: contain; }
+    .ask header b { display: block; font-size: 14px; } .ask header small { color: var(--muted); font-size: 12px; }
+    .ask .x { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted); }
+    .ask .log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+    .msg.me { align-self: flex-end; background: var(--ink); color: var(--bg); border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-start; background: var(--subtle); border-bottom-left-radius: 4px; }
+    .msg.bot a { font-weight: 600; }
+    .ask .sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
+    .ask form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+    .ask input { flex: 1; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; outline: none; }
+    .ask input:focus { border-color: var(--accent); }
+    .past summary { cursor: pointer; color: var(--muted); font-weight: 600; margin: 14px 0 10px; }
+    .past .event { opacity: .7; }
+    /* when the team's MP Chatbot widget is on the page, it replaces this page's own assistant button */
+    body:has(#mp-widget) .ask-fab, body:has(#mp-widget) .ask { display: none !important; }
+    @media (max-width: 760px) { .campuses, .two { grid-template-columns: 1fr; } .top .hide-sm { display: none; }
+      .campus .pick { position: static; display: block; margin-bottom: 4px; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap">
+      <a class="brand" href="/student-life.html"><img src="/mooncell-logo.png" alt="" /><span>UTAR Campus &amp; Student Life<small>Module 4 · Mooncell</small></span></a>
+      <span class="grow"></span>
+      <a class="btn hide-sm" href="/">💬 Campus chatbot</a>
+      <button class="btn" id="themeBtn" type="button">🌙</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Campus Facilities &amp; Student Life</h1>
+      <p>Explore UTAR's Kampar and Sungai Long campuses: facilities and virtual tours, hostels and accommodation near campus, clubs and events, international student support, and answers on accommodation and campus safety.</p>
+      <div class="campuses" id="campuses"></div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap">
+      <div class="seg" id="seg" role="group" aria-label="Campus">
+        <button type="button" data-campus="Kampar">Kampar</button>
+        <button type="button" data-campus="Sungai Long">Sungai Long</button>
+        <button type="button" data-campus="both">Both</button>
+      </div>
+      <button class="tab" type="button" data-tab="facilities">🏛 Facilities</button>
+      <button class="tab" type="button" data-tab="housing">🏠 Hostels &amp; Accommodation</button>
+      <button class="tab" type="button" data-tab="clubs">🎭 Clubs &amp; Events</button>
+      <button class="tab" type="button" data-tab="intl">🌏 International Support</button>
+      <button class="tab" type="button" data-tab="faq">🛡 FAQ &amp; Safety</button>
+    </div>
+  </nav>
+
+  <main><div class="wrap" id="view"><div class="empty">Loading campus information…</div></div></main>
+
+  <button class="ask-fab" id="askOpen" type="button"><img src="/mooncell-logo.png" alt="" />Ask the Assistant</button>
+  <section class="ask" id="ask" aria-label="Ask the Assistant">
+    <header><img src="/mooncell-logo.png" alt="" /><div class="grow"><b>Ask the Assistant</b><small>Campus facilities, routes, clubs, hostels, safety</small></div>
+      <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
+    <div class="log" id="askLog"></div>
+    <div class="sugg" id="askSugg"></div>
+    <form id="askForm" autocomplete="off"><input id="askInput" placeholder="e.g. How do I get from the Library to FICT?" maxlength="300" /><button class="btn primary" type="submit">Send</button></form>
+  </section>
+
+<script>
+(function () {
+  var D = null, campus = "Kampar", tab = "facilities", filter = { facilities: "All", clubs: "All" }, query = { facilities: "", clubs: "" };
+  var view = document.getElementById("view");
+  var ICON = { "Academic & Learning": "📚", "Administration": "🏢", "Campus Landmarks": "📍", "Food & Dining": "🍜", "Sports & Recreation": "🏸", "Student Services": "🧑‍🎓" };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function link(url, text, cls) { return url ? '<a class="btn sm ' + (cls || "") + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + " ↗</a>" : ""; }
+  function inCampus(x) { return campus === "both" || x.campus === campus; }
+  function photo(p) { return !p ? "" : (/^https?:/i.test(p) ? p : "/" + String(p).replace(/^\/+/, "")); }
+  function campusTag(c) { return campus === "both" ? '<span class="tag campus-tag">' + esc(c) + "</span>" : ""; }
+  function askBtn(q) { return '<button class="btn sm" type="button" data-ask="' + esc(q) + '">Ask</button>'; }
+
+  // ---------- theme (shared with the chat page) ----------
+  function paintTheme() { document.getElementById("themeBtn").textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; }
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("mooncell_theme", next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  // ---------- campus cards + switch ----------
+  function drawCampuses() {
+    document.getElementById("campuses").innerHTML = D.campuses.map(function (c) {
+      var on = campus === c.name || campus === "both";
+      return '<div class="campus' + (on ? " on" : "") + '" role="button" tabindex="0" data-pick="' + esc(c.name) + '">' +
+        '<span class="pick">' + (campus === c.name ? "Showing" : "Show this campus →") + "</span>" +
+        "<h2>" + esc(c.name) + " Campus</h2><div class=\"where\">" + (c.name === "Kampar" ? "Kampar, Perak" : "Bandar Sungai Long, Selangor") + "</div>" +
+        '<div class="stats"><div><b>' + c.facilities + "</b><span>facilities</span></div><div><b>" + c.hostels + "</b><span>hostels &amp; condos</span></div><div><b>" + c.clubs + "</b><span>clubs</span></div></div>" +
+        '<div class="acts">' + link(c.tour, "360° virtual campus tour", "primary") + "</div></div>";
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.classList.toggle("on", b.getAttribute("data-campus") === campus); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
+  }
+  function setCampus(c) { campus = c; filter.facilities = "All"; drawCampuses(); draw(); }
+  document.getElementById("campuses").addEventListener("click", function (e) {
+    if (e.target.closest("a")) { return; }
+    var c = e.target.closest("[data-pick]"); if (c) { setCampus(c.getAttribute("data-pick")); }
+  });
+  document.getElementById("campuses").addEventListener("keydown", function (e) {
+    var c = e.target.closest("[data-pick]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setCampus(c.getAttribute("data-pick")); }
+  });
+  document.getElementById("seg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setCampus(b.getAttribute("data-campus")); } });
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () {
+      tab = b.getAttribute("data-tab"); drawCampuses(); draw(); history.replaceState(null, "", "#" + tab);
+      var hero = document.querySelector(".hero");
+      if (window.scrollY > hero.offsetTop + hero.offsetHeight - 70) { window.scrollTo(0, hero.offsetTop + hero.offsetHeight - 64); }
+    });
+  });
+
+  // ---------- sections ----------
+  function chips(kind, list) {
+    return ["All"].concat(list).map(function (c) { return '<button class="chip' + (filter[kind] === c ? " on" : "") + '" type="button" data-filter="' + kind + '" data-value="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
+  }
+  function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+
+  function facilitiesView() {
+    var list = D.facilities.filter(inCampus);
+    var cats = uniq(list.map(function (f) { return f.category; }));
+    var q = query.facilities.toLowerCase();
+    var shown = list.filter(function (f) { return (filter.facilities === "All" || f.category === filter.facilities) &&
+      (!q || (f.name + " " + f.location + " " + f.description).toLowerCase().indexOf(q) >= 0); });
+    return '<div class="bar"><input data-search="facilities" placeholder="Search facilities, e.g. library, gym, lab" value="' + esc(query.facilities) + '">' +
+      chips("facilities", cats) + '<span class="count">' + shown.length + " of " + list.length + "</span></div>" +
+      (shown.length ? '<div class="grid">' + shown.map(function (f) {
+        var st = f.state && f.state !== "UNKNOWN" ? '<span class="tag ' + esc(f.state) + '">' + esc(f.state) + "</span>" : "";
+        return '<article class="card"><div class="pic">' + (ICON[f.category] || "🏫") +
+          (f.photo ? '<img src="' + esc(photo(f.photo)) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>" +
+          '<div class="body"><div class="tags"><span class="tag">' + esc(f.category) + "</span>" + campusTag(f.campus) + st + "</div>" +
+          "<h3>" + esc(f.name) + '</h3><div class="meta">📍 ' + esc(f.location || f.campus) + "</div>" +
+          (f.hours ? '<div class="meta">🕘 ' + esc(f.hours) + "</div>" : "") +
+          '<div class="desc">' + esc(f.description) + "</div>" +
+          '<div class="foot">' + link(f.map, "Directions") + link(f.tour, "Virtual tour") + askBtn("Is the " + f.name + " open now?") + "</div></div></article>";
+      }).join("") + "</div>" : '<div class="empty">No facility matches.</div>');
+  }
+
+  function housingView() {
+    var list = D.accommodation.filter(inCampus);
+    return '<div class="note">🏠 ' + list.length + " places to stay near " + (campus === "both" ? "both campuses" : "the " + esc(campus) + " campus") +
+      ", nearest first. Rent is not shown here: please confirm vacancy and the current rent with the provider. Fees and costs of study are in Module 3.</div>" +
+      (list.length ? '<div class="grid">' + list.map(function (a) {
+        return '<article class="card"><div class="body"><div class="tags"><span class="tag">' + esc(a.type || "Accommodation") + "</span>" + campusTag(a.campus) +
+          (a.km != null ? '<span class="tag">' + a.km.toFixed(1) + " km from campus</span>" : "") + "</div>" +
+          "<h3>" + esc(a.property) + '</h3><div class="meta">📍 ' + esc(a.area || a.campus) + (a.travel ? " · " + esc(a.travel) : "") + "</div>" +
+          (a.roomTypes.length ? '<div class="meta"><b>Rooms:</b> ' + a.roomTypes.map(esc).join(", ") + "</div>" : "") +
+          (a.amenities.length ? '<div class="tags">' + a.amenities.slice(0, 8).map(function (m) { return '<span class="tag">' + esc(m) + "</span>"; }).join("") + "</div>" : "") +
+          (a.description ? '<div class="desc">' + esc(a.description) + "</div>" : "") +
+          (a.contact ? '<div class="meta">☎ ' + esc(a.contact) + "</div>" : "") +
+          '<div class="foot">' + link(a.website || a.source, "Website") + askBtn("Tell me about " + a.property) + "</div></div></article>";
+      }).join("") + "</div>" : '<div class="empty">No accommodation listed.</div>');
+  }
+
+  function clubsView() {
+    var list = D.clubs.filter(inCampus);
+    var cats = uniq(list.map(function (k) { return k.category; }));
+    var q = query.clubs.toLowerCase();
+    var shown = list.filter(function (k) { return (filter.clubs === "All" || k.category === filter.clubs) && (!q || (k.name + " " + (k.description || "")).toLowerCase().indexOf(q) >= 0); });
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    function ended(e) { return new Date((e.end || e.start) + "T00:00:00") < today; }
+    var upcoming = D.events.filter(function (e) { return !ended(e); }), past = D.events.filter(ended).reverse();
+    function eventRow(e) {
+        var d = new Date(e.start + "T00:00:00");
+        var when = e.end ? e.start + " to " + e.end : e.start;
+        return '<div class="event"><div class="date"><b>' + d.getDate() + "</b>" + d.toLocaleString("en", { month: "short" }) + "</div><div><b>" + esc(e.name) + '</b><div class="meta">' +
+          esc(when) + (e.location ? " · " + esc(e.location) : "") + "</div>" + (e.description ? '<div class="desc">' + esc(e.description) + "</div>" : "") +
+          (e.source ? '<div style="margin-top:6px">' + link(e.source, "Details") + "</div>" : "") + "</div></div>";
+    }
+    return '<h2 class="section-title" style="margin-top:0">Upcoming events</h2><div class="timeline">' +
+      (upcoming.length ? upcoming.map(eventRow).join("") : '<div class="note">No upcoming events are listed right now.</div>') + "</div>" +
+      (past.length ? '<details class="past"><summary>Earlier events (' + past.length + ')</summary><div class="timeline">' + past.map(eventRow).join("") + "</div></details>" : "") +
+      '<h2 class="section-title">Clubs &amp; societies</h2>' +
+      '<div class="bar"><input data-search="clubs" placeholder="Find a club, e.g. photography, robotics, dance" value="' + esc(query.clubs) + '">' + chips("clubs", cats) +
+      '<span class="count">' + shown.length + " of " + list.length + "</span></div>" +
+      (shown.length ? '<div class="grid dense">' + shown.map(function (k) {
+        return '<article class="card club"><div class="tags"><span class="tag">' + esc(k.category) + "</span>" + campusTag(k.campus) + "</div><h3 style=\"margin-top:6px\">" + esc(k.name) + "</h3>" +
+          (k.description ? '<div class="desc">' + esc(k.description) + "</div>" : "") +
+          '<div class="foot">' + link(k.contact || k.source, "Page") + "</div></article>";
+      }).join("") + "</div>" : '<div class="empty">No club matches.</div>');
+  }
+
+  function contactCard(c, sos) {
+    return '<div class="contact' + (sos ? " sos" : "") + '"><h3>' + esc(c.name) + "</h3>" +
+      (c.phone ? '<div>☎ <a href="tel:' + esc(String(c.phone).split(/[·\/]/)[0].replace(/[^\d+]/g, "")) + '">' + esc(c.phone) + "</a></div>" : "") +
+      (c.email ? '<div>✉ <a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></div>" : "") +
+      (c.location ? '<div class="meta">📍 ' + esc(c.location) + "</div>" : "") + (c.hours ? '<div class="meta">🕘 ' + esc(c.hours) + "</div>" : "") +
+      (c.website ? '<div style="margin-top:6px">' + link(c.website, "Website") + "</div>" : "") + "</div>";
+  }
+  function faqList(list) {
+    return list.map(function (f) {
+      return '<details class="faq"><summary>' + esc(f.question.replace(/^\[[^\]]+\]\s*/, "")) + '</summary><div class="ans">' + esc(f.answer) +
+        (f.source ? '\n<a href="' + esc(f.source) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' : "") + "</div></details>";
+    }).join("");
+  }
+  function faqInCampus(f) { var m = /^\[([^\]]+)\]/.exec(f.question); return campus === "both" || !m || m[1] === campus; }
+
+  function intlView() {
+    var contacts = D.contacts.filter(function (c) { return c.type === "International" && (campus === "both" || c.name.indexOf(campus) >= 0); });
+    var faqs = D.faqs.filter(function (f) { return f.category === "International Students" && faqInCampus(f); });
+    var clubs = D.clubs.filter(function (k) { return inCampus(k) && /international|exchange|culture|cultural|language|friendship/i.test(k.name); });
+    return '<div class="note">🌏 International students: the Division of International Student Services (DISS) helps with visas and student passes, arrival, insurance and settling in. Contact them directly for anything about your application.</div>' +
+      '<div class="two">' + (contacts.length ? contacts.map(function (c) { return contactCard(c); }).join("") : '<div class="empty">No contact listed.</div>') + "</div>" +
+      '<h2 class="section-title">Questions international students ask</h2>' + (faqs.length ? faqList(faqs) : '<div class="empty">No questions listed.</div>') +
+      (clubs.length ? '<h2 class="section-title">Clubs to meet people</h2><div class="grid dense">' + clubs.map(function (k) {
+        return '<article class="card club"><div class="tags"><span class="tag">' + esc(k.category) + "</span>" + campusTag(k.campus) + "</div><h3 style=\"margin-top:6px\">" + esc(k.name) + '</h3><div class="foot">' + link(k.contact || k.source, "Page") + "</div></article>";
+      }).join("") + "</div>" : "");
+  }
+
+  function faqView() {
+    var sos = D.contacts.filter(function (c) { return c.type === "Safety & Emergency" && (campus === "both" || c.name.indexOf(campus === "Kampar" ? "Sungai Long" : "Kampar") < 0); });
+    var faqs = D.faqs.filter(faqInCampus);
+    var cats = uniq(faqs.map(function (f) { return f.category; }));
+    return '<h2 class="section-title" style="margin-top:0">🚨 Emergency and safety contacts</h2><div class="two">' + sos.map(function (c) { return contactCard(c, true); }).join("") + "</div>" +
+      cats.map(function (c) { return '<h2 class="section-title">' + esc(c) + "</h2>" + faqList(faqs.filter(function (f) { return f.category === c; })); }).join("");
+  }
+
+  function draw() {
+    if (!D) { return; }
+    var html = tab === "housing" ? housingView() : tab === "clubs" ? clubsView() : tab === "intl" ? intlView() : tab === "faq" ? faqView() : facilitiesView();
+    view.innerHTML = html;
+  }
+  view.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-filter]");
+    if (c) { filter[c.getAttribute("data-filter")] = c.getAttribute("data-value"); draw(); return; }
+    var a = e.target.closest("[data-ask]");
+    if (a) {
+      if (window.MPWidget) { window.MPWidget.ask(a.getAttribute("data-ask")); return; }   // the team's MP Chatbot widget, if present
+      openAsk(); send(a.getAttribute("data-ask"));
+    }
+  });
+  view.addEventListener("input", function (e) {
+    var s = e.target.getAttribute("data-search"); if (!s) { return; }
+    query[s] = e.target.value; var pos = e.target.selectionStart; draw();
+    var again = view.querySelector('[data-search="' + s + '"]'); if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+  });
+
+  // ---------- load ----------
+  var start = (location.hash || "").replace("#", "");
+  if (["facilities", "housing", "clubs", "intl", "faq"].indexOf(start) >= 0) { tab = start; }
+  fetch("/api/student-life").then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j.error || r.status); } return j; }); })
+    .then(function (j) { D = j; drawCampuses(); draw(); })
+    .catch(function (e) { view.innerHTML = '<div class="err">Could not load the campus information. Is MySQL running and is the database imported? (' + esc(e.message) + ")</div>"; });
+
+  // ---------- Ask the Assistant (the module's own chatbot, POST /api/chat) ----------
+  var ask = document.getElementById("ask"), askLog = document.getElementById("askLog"), askInput = document.getElementById("askInput");
+  var sessionId = "browse-" + Math.random().toString(36).slice(2, 10), busy = false;
+  var SUGG = ["Is the library open now?", "How do I get from the Library to the Sports Complex?", "I like photography, any clubs?", "Hostels near Kampar campus", "Who do I call in an emergency?"];
+  document.getElementById("askSugg").innerHTML = SUGG.map(function (s) { return '<button class="chip" type="button" data-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
+  function openAsk() {
+    ask.classList.add("open"); document.getElementById("askOpen").style.display = "none";
+    if (!askLog.children.length) { say("bot", "Hi! Ask me about campus facilities, routes between buildings, clubs, events, hostels or safety."); }
+    askInput.focus();
+  }
+  document.getElementById("askOpen").addEventListener("click", openAsk);
+  document.getElementById("askClose").addEventListener("click", function () { ask.classList.remove("open"); document.getElementById("askOpen").style.display = ""; });
+  document.getElementById("askSugg").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) { send(b.getAttribute("data-q")); } });
+  document.getElementById("askForm").addEventListener("submit", function (e) { e.preventDefault(); var q = askInput.value.trim(); if (q) { askInput.value = ""; send(q); } });
+
+  function linkify(html) {
+    return html.replace(/https?:\/\/[^\s<"]+/g, function (u) {
+      var label = /google\.[a-z.]+\/maps|maps\.google/.test(u) ? "Open in Google Maps" : u.replace(/^https?:\/\//, "").split("/")[0];
+      return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    });
+  }
+  function say(who, text) {
+    var d = document.createElement("div"); d.className = "msg " + who;
+    d.innerHTML = who === "bot" ? linkify(esc(text).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")) : esc(text);
+    askLog.appendChild(d); askLog.scrollTop = askLog.scrollHeight; return d;
+  }
+  function cardLines(c) {
+    var out = [], max = 4;
+    function line() { return Array.prototype.filter.call(arguments, Boolean).join(" · "); }
+    switch (c.type) {
+      case "directions_card":
+        out.push("Route: " + c.from + " → " + c.to);
+        (c.steps || []).slice(0, 6).forEach(function (s, i) { out.push((i + 1) + ". " + s); });
+        if (c.map_url) { out.push(c.map_url); } break;
+      case "facility_cards": (c.cards || []).slice(0, max).forEach(function (f) { out.push("• " + line(f.name, f.location, f.hours && "Hours: " + f.hours, f.state && f.state !== "UNKNOWN" && f.state)); }); break;
+      case "faculty_cards": (c.items || []).slice(0, max).forEach(function (f) { out.push("• " + line(f.name, f.campus, f.building)); }); break;
+      case "club_cards": (c.clubs || []).slice(0, max).forEach(function (k) { out.push("• " + line(k.name, k.category)); }); break;
+      case "event_cards": (c.events || []).slice(0, max).forEach(function (e) { out.push("• " + line(e.title, e.start_time, e.venue)); }); break;
+      case "accommodation_cards": (c.items || []).slice(0, max).forEach(function (a) { out.push("• " + line(a.name, a.room_type, a.area, a.distance_km != null && a.distance_km + " km")); }); break;
+      case "faq_cards": (c.cards || []).slice(0, 2).forEach(function (f) { out.push("Q: " + f.question + "\nA: " + f.answer); }); break;
+      case "contact_card": out.push(line(c.department, c.phone && "☎ " + c.phone, c.email && "✉ " + c.email)); break;
+      case "module_link": out.push(line(c.label, c.url)); break;
+    }
+    return out;
+  }
+  function send(q) {
+    if (busy) { return; }
+    busy = true; document.getElementById("askSugg").hidden = true; say("me", q); var wait = say("bot", "…");
+    fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, sessionId: sessionId }) })
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        wait.remove();
+        (Array.isArray(list) ? list : []).forEach(function (item) {
+          var lines = [];
+          if (item.text) { lines.push(item.text); }
+          if (item.custom) { lines = lines.concat(cardLines(item.custom)); }
+          if (lines.length) { say("bot", lines.join("\n")); }
+        });
+      })
+      .catch(function () { wait.remove(); say("bot", "Sorry, the assistant is not reachable right now."); })
+      .then(function () { busy = false; });
+  }
+})();
+</script>
+<!-- MP Chatbot (Module 6): the team chatbot; this page's own assistant button steps aside when it is here -->
+<script src="http://localhost:8006/mp-widget.js" defer></script>
+</body>
+</html>

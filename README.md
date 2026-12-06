@@ -94,7 +94,7 @@ rasa run --enable-api --cors "*" --port 5006
 
 - Main chatbot (Module 6): open `module6_chatbot/web/chat.html` in the browser (double-click it)
 - Module 3 website: http://127.0.0.1:5000
-- Module 4 website: http://localhost:3000
+- Module 4 website: http://localhost:3000 (Student Life page: http://localhost:3000/student-life.html)
 
 Module 3 and Module 4 each work on their own. The Module 6 main chatbot answers fee questions from Module 3 and forwards campus facilities / student life questions to Module 4 (`http://127.0.0.1:3000/api/chat`), so Module 4 must be running for those answers.
 Each module's own website keeps its own chat; the main chatbot has its own page (`web/chat.html`). How a module connects: `module6_chatbot/MODULE_API.md` and `module6_chatbot/README_RASA.txt`.

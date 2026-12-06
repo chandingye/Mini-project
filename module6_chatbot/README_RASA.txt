@@ -18,7 +18,9 @@ Modules
             (connected deeply: it has its own actions and the estimate form, and calls Module 3's Flask API)
   Module 4  campus facilities, student life (Chan Ding Ye)       DONE   actions/modules.py + actions/modules.json
             (Module 4 already had its own chat API, so modules.json uses  "format": "chat_api"  and the chatbot
-             forwards the question to http://127.0.0.1:3000/api/chat; its cards become text with links)
+             forwards the question to http://127.0.0.1:3000/api/chat; its cards become text with links;
+             each answer also links to the matching tab of Module 4's Student Life page, and "show me all
+             the clubs" / "list all hostels" opens it at once: modules.json "site")
   Other teammates join the same way as Module 4. The contract and the steps are in MODULE_API.md.
 
 Folder
