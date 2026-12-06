@@ -47,6 +47,8 @@
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.primary:hover { filter: brightness(1.07); color: #fff; }
     .btn.sm { padding: 4px 11px; font-size: 13px; }
+    .btn.ask-top img { width: 20px; height: 20px; border-radius: 50%; background: #fff; object-fit: contain; margin: -2px 0; }
+    .btn.ask-top[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--accent-soft); }
 
     /* hero + campus picker */
     .hero { padding: 38px 0 18px; }
@@ -121,10 +123,8 @@
     .err { background: var(--bad-bg); color: var(--bad); border-radius: var(--r-md); padding: 14px 16px; }
 
     /* Ask the Assistant */
-    .ask-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px;
-      padding: 10px 18px 10px 10px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: var(--shadow); }
-    .ask-fab img { width: 30px; height: 30px; border-radius: 50%; background: #fff; object-fit: contain; }
-    .ask { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: min(400px, calc(100vw - 24px)); height: min(600px, calc(100vh - 100px));
+    /* Module 4's own assistant opens from the top bar (the team's MP Chatbot keeps the bottom-right corner) */
+    .ask { position: fixed; right: 22px; top: 76px; z-index: 50; width: min(400px, calc(100vw - 24px)); height: min(600px, calc(100vh - 100px));
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); display: none; flex-direction: column; overflow: hidden; }
     .ask.open { display: flex; }
     .ask header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
@@ -137,14 +137,14 @@
     .msg.bot { align-self: flex-start; background: var(--subtle); border-bottom-left-radius: 4px; }
     .msg.bot a { font-weight: 600; }
     .ask .sugg { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
+    .ask .sugg[hidden] { display: none; }
     .ask form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
     .ask input { flex: 1; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; outline: none; }
     .ask input:focus { border-color: var(--accent); }
     .past summary { cursor: pointer; color: var(--muted); font-weight: 600; margin: 14px 0 10px; }
     .past .event { opacity: .7; }
     /* when the team's MP Chatbot widget is on the page, it replaces this page's own assistant button */
-    body:has(#mp-widget) .ask-fab, body:has(#mp-widget) .ask { display: none !important; }
-    @media (max-width: 760px) { .campuses, .two { grid-template-columns: 1fr; } .top .hide-sm { display: none; }
+    @media (max-width: 760px) { .campuses, .two { grid-template-columns: 1fr; } .top .hide-sm { display: none; } .btn.ask-top span { display: none; }
       .campus .pick { position: static; display: block; margin-bottom: 4px; } }
   </style>
 </head>
@@ -153,7 +153,7 @@
     <div class="wrap">
       <a class="brand" href="/student-life.html"><img src="/mooncell-logo.png" alt="" /><span>UTAR Campus &amp; Student Life<small>Module 4 · Mooncell</small></span></a>
       <span class="grow"></span>
-      <a class="btn hide-sm" href="/">💬 Campus chatbot</a>
+      <button class="btn primary ask-top" id="askOpen" type="button" aria-expanded="false" aria-controls="ask"><img src="/mooncell-logo.png" alt="" /><span>Ask the campus assistant</span></button>
       <button class="btn" id="themeBtn" type="button">🌙</button>
     </div>
   </div>
@@ -183,9 +183,8 @@
 
   <main><div class="wrap" id="view"><div class="empty">Loading campus information…</div></div></main>
 
-  <button class="ask-fab" id="askOpen" type="button"><img src="/mooncell-logo.png" alt="" />Ask the Assistant</button>
   <section class="ask" id="ask" aria-label="Ask the Assistant">
-    <header><img src="/mooncell-logo.png" alt="" /><div class="grow"><b>Ask the Assistant</b><small>Campus facilities, routes, clubs, hostels, safety</small></div>
+    <header><img src="/mooncell-logo.png" alt="" /><div class="grow"><b>Campus assistant</b><small>Module 4 · facilities, routes, clubs, hostels, safety · <a href="/">full chat ↗</a></small></div>
       <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
     <div class="log" id="askLog"></div>
     <div class="sugg" id="askSugg"></div>
@@ -360,7 +359,6 @@
     if (c) { filter[c.getAttribute("data-filter")] = c.getAttribute("data-value"); draw(); return; }
     var a = e.target.closest("[data-ask]");
     if (a) {
-      if (window.MPWidget) { window.MPWidget.ask(a.getAttribute("data-ask")); return; }   // the team's MP Chatbot widget, if present
       openAsk(); send(a.getAttribute("data-ask"));
     }
   });
@@ -380,15 +378,17 @@
   // ---------- Ask the Assistant (the module's own chatbot, POST /api/chat) ----------
   var ask = document.getElementById("ask"), askLog = document.getElementById("askLog"), askInput = document.getElementById("askInput");
   var sessionId = "browse-" + Math.random().toString(36).slice(2, 10), busy = false;
-  var SUGG = ["Is the library open now?", "How do I get from the Library to the Sports Complex?", "I like photography, any clubs?", "Hostels near Kampar campus", "Who do I call in an emergency?"];
+  var SUGG = ["Is the library open now?", "How do I get from the Library to the Sports Complex?", "I am interested in computer science clubs", "Hostels near Kampar campus", "Who do I call in an emergency?"];
   document.getElementById("askSugg").innerHTML = SUGG.map(function (s) { return '<button class="chip" type="button" data-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
   function openAsk() {
-    ask.classList.add("open"); document.getElementById("askOpen").style.display = "none";
+    if (window.MPWidget) { window.MPWidget.close(); }   // one chat panel at a time on the right-hand side
+    ask.classList.add("open"); document.getElementById("askOpen").setAttribute("aria-expanded", "true");
     if (!askLog.children.length) { say("bot", "Hi! Ask me about campus facilities, routes between buildings, clubs, events, hostels or safety."); }
     askInput.focus();
   }
-  document.getElementById("askOpen").addEventListener("click", openAsk);
-  document.getElementById("askClose").addEventListener("click", function () { ask.classList.remove("open"); document.getElementById("askOpen").style.display = ""; });
+  function closeAsk() { ask.classList.remove("open"); document.getElementById("askOpen").setAttribute("aria-expanded", "false"); }
+  document.getElementById("askOpen").addEventListener("click", function () { if (ask.classList.contains("open")) { closeAsk(); } else { openAsk(); } });
+  document.getElementById("askClose").addEventListener("click", closeAsk);
   document.getElementById("askSugg").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (b) { send(b.getAttribute("data-q")); } });
   document.getElementById("askForm").addEventListener("submit", function (e) { e.preventDefault(); var q = askInput.value.trim(); if (q) { askInput.value = ""; send(q); } });
 
@@ -441,7 +441,7 @@
   }
 })();
 </script>
-<!-- MP Chatbot (Module 6): the team chatbot; this page's own assistant button steps aside when it is here -->
+<!-- MP Chatbot (Module 6): the team chatbot in the bottom-right corner; this page's own campus assistant is in the top bar -->
 <script src="http://localhost:8006/mp-widget.js" defer></script>
 </body>
 </html>
