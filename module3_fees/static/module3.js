@@ -341,6 +341,17 @@
     };
   };
 
+  // ---- Cost per year and per trimester (estimate) ----
+  // UTAR has 3 trimesters a year: two long ones (up to 20 credit hours) and one short one (up to 10).
+  // So a long trimester is about 2/5 of a year's fees and a short trimester about 1/5.
+  // UTAR charges by credit hour, so the real bill for each trimester can differ.
+  var TRIMESTER_NOTE = "Per year and per trimester amounts are averages (total / years). UTAR has two long trimesters and one short trimester a year and charges by credit hour, so each bill can differ.";
+  function perPeriod(amount, years) {
+    if (amount === null || amount === undefined || !years) { return null; }
+    var perYear = amount / years;
+    return { perYear: round2(perYear), longTrimester: round2(perYear * 2 / 5), shortTrimester: round2(perYear / 5) };
+  }
+
   // ---- The module: puts the classes together ----
   function create(shared, options) {
     options = options || {};
@@ -354,6 +365,8 @@
       var cost = estimator.estimate(programme, profile, ranked);
       cost.matches = ranked;
       cost.others = matcher.otherOptions(programme, profile);
+      cost.feePeriod = perPeriod(cost.fee, programme.durationYears);
+      cost.totalPeriod = perPeriod(cost.total, programme.durationYears);
       return cost;
     }
 
@@ -364,7 +377,7 @@
       if (!check.ok) { return { ok: false, errors: check.errors }; }
       var p = profile.programme;
       var e = estimateRaw(p, profile);
-      var notes = [FEE_NOTE];
+      var notes = [FEE_NOTE, TRIMESTER_NOTE];
       if (profile.studentType === "International" && p.feeNote) { notes.push(p.feeNote.split("; Fixed fees")[0] + "."); }
       if (e.fee === null) { notes.unshift("The " + profile.studentType.toLowerCase() + " fee of this programme is not in the data, so the cost cannot be worked out."); }
       if (p.level === "Postgraduate") { notes.push(POSTGRAD_NOTE); }
@@ -386,6 +399,10 @@
         familyGrant: e.grant > 0 ? { ruleId: e.grantRule.ruleId, name: e.grantRule.name, value: e.grant } : null,
         alumniRebate: e.alumniRebate > 0 ? { ruleId: e.alumniRule.ruleId, name: e.alumniRule.name, value: e.alumniRebate } : null,
         totalCost: e.total,
+        durationYears: p.durationYears,
+        feePerYear: e.feePeriod ? e.feePeriod.perYear : null,
+        totalCostPerYear: e.totalPeriod ? e.totalPeriod.perYear : null,
+        totalCostPerTrimester: e.totalPeriod ? { long: e.totalPeriod.longTrimester, short: e.totalPeriod.shortTrimester } : null,
         otherOptions: e.others.map(function (r) {
           return { ruleId: r.ruleId, name: r.name.replace(/ \d+%$/, ""), howToGet: howToGet(r) };
         }),
@@ -404,6 +421,7 @@
   root.Module3 = {
     create: create,
     QUALIFICATIONS: QUALIFICATIONS, ENTRY_LEVEL: ENTRY_LEVEL, BEST: BEST, WEIGHTS: WEIGHTS, INCOME_BANDS: INCOME_BANDS,
+    perPeriod: perPeriod, TRIMESTER_NOTE: TRIMESTER_NOTE,
     gradeSummary: gradeSummary, topGradeHow: topGradeHow, howToGet: howToGet, POSTGRAD_NOTE: POSTGRAD_NOTE,
     DataRepository: DataRepository, StudentProfile: StudentProfile, ScholarshipMatcher: ScholarshipMatcher, CostEstimator: CostEstimator
   };

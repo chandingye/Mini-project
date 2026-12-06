@@ -440,6 +440,20 @@ class CostEstimator:
         }
 
 
+# ---- Cost per year and per trimester (estimate; same as perPeriod in module3.js) ----
+# UTAR has 3 trimesters a year: two long ones (up to 20 credit hours) and one short one (up to 10),
+# so a long trimester is about 2/5 of a year's fees and a short trimester about 1/5.
+TRIMESTER_NOTE = ("Per year and per trimester amounts are averages (total / years). UTAR has two long trimesters "
+                  "and one short trimester a year and charges by credit hour, so each bill can differ.")
+
+
+def per_period(amount, years):
+    if amount is None or not years:
+        return None
+    per_year = amount / years
+    return {"perYear": round2(per_year), "longTrimester": round2(per_year * 2 / 5), "shortTrimester": round2(per_year / 5)}
+
+
 # ---- The module: plain input in, plain JSON out (same shape as Module3.estimate in module3.js) ----
 def estimate(shared, data, weights=None):
     repo = DataRepository(shared)
@@ -453,7 +467,9 @@ def estimate(shared, data, weights=None):
     ranked = matcher.match(p, profile)
     e = estimator.estimate(p, profile, ranked)
     others = matcher.other_options(p, profile)
-    notes = [FEE_NOTE]
+    notes = [FEE_NOTE, TRIMESTER_NOTE]
+    fee_period = per_period(e["fee"], p.get("durationYears"))
+    total_period = per_period(e["total"], p.get("durationYears"))
     if profile.student_type == "International" and p.get("feeNote"):
         notes.append(p["feeNote"].split("; Fixed fees")[0] + ".")
     if e["fee"] is None:
@@ -483,6 +499,11 @@ def estimate(shared, data, weights=None):
         "alumniRebate": ({"ruleId": e["alumni_rule"]["ruleId"], "name": e["alumni_rule"]["name"],
                           "value": clean_number(e["alumni_rebate"])} if e["alumni_rebate"] > 0 else None),
         "totalCost": clean_number(e["total"]) if e["total"] is not None else None,
+        "durationYears": clean_number(p.get("durationYears")),
+        "feePerYear": clean_number(fee_period["perYear"]) if fee_period else None,
+        "totalCostPerYear": clean_number(total_period["perYear"]) if total_period else None,
+        "totalCostPerTrimester": ({"long": clean_number(total_period["longTrimester"]),
+                                   "short": clean_number(total_period["shortTrimester"])} if total_period else None),
         "otherOptions": [{"ruleId": r["ruleId"], "name": re.sub(r" \d+%$", "", r["name"]), "howToGet": how_to_get(r)}
                          for r in others],
         "weights": {"w1": matcher.w1, "w2": matcher.w2},

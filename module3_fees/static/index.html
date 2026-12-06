@@ -380,11 +380,11 @@
           </div>
           <div class="table-scroll">
             <table class="table align-middle">
-              <thead><tr><th>Programme</th><th>Level</th><th>Campus</th><th>Years</th><th>Intakes</th><th class="text-end" id="feeHead">Fee (RM)</th><th></th></tr></thead>
+              <thead><tr><th>Programme</th><th>Level</th><th>Campus</th><th>Years</th><th>Intakes</th><th class="text-end" id="feeHead">Fee (RM)</th><th class="text-end">Per year</th><th class="text-end" title="Long trimester (about 2/5 of a year)">Per trimester</th><th></th></tr></thead>
               <tbody id="feeBody"></tbody>
             </table>
           </div>
-          <p class="note"><i class="ph ph-info" aria-hidden="true"></i>Fees come from the official UTAR programme pages and may vary by about 10%.</p>
+          <p class="note"><i class="ph ph-info" aria-hidden="true"></i>Fees come from the official UTAR programme pages and may vary by about 10%. Per year = total fee / years of study. Per trimester is a long trimester (about 2/5 of a year); UTAR has two long trimesters and one short one (about half a long one) each year and charges by credit hour, so each bill can differ.</p>
         </div>
       </div>
     </div>
@@ -573,6 +573,14 @@
     function money2(n) { return n.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function money(n) { return n === null ? "Not available" : n.toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
 
+    // "About ... per year / per trimester" rows for a definition list (estimate: total / years)
+    function periodRows(pp, currency, label) {
+      if (!pp) { return ""; }
+      return '<dt class="col-sm-5">Per year ' + label + '</dt><dd class="col-sm-7">about ' + currency + ' ' + money(Math.round(pp.perYear)) + '</dd>' +
+        '<dt class="col-sm-5">Per trimester ' + label + '</dt><dd class="col-sm-7">about ' + currency + ' ' + money(Math.round(pp.longTrimester)) +
+        ' <span class="small text-muted">(long; short trimester about ' + currency + ' ' + money(Math.round(pp.shortTrimester)) + ')</span></dd>';
+    }
+
     // Show programme details when a programme is chosen
     programmeEl.addEventListener("change", function () {
       var card = document.getElementById("programmeCard");
@@ -589,6 +597,7 @@
         '<dt class="col-sm-5">Intakes</dt><dd class="col-sm-7">' + escapeHtml(p.intakes ? p.intakes.join(", ") : "Not listed") + '</dd>' +
         '<dt class="col-sm-5">Total fee (local)</dt><dd class="col-sm-7">RM ' + money(p.totalFeeLocalRm) + '</dd>' +
         '<dt class="col-sm-5">Total fee (international)</dt><dd class="col-sm-7">' + escapeHtml(intl) + '</dd>' +
+        periodRows(Module3.perPeriod(p.totalFeeLocalRm, p.durationYears), "RM", "(local)") +
         '</dl>' +
         '<p class="form-text mb-0">Estimated total fees. ' + escapeHtml(p.feeNote) + '. Source: ' + escapeHtml(p.source.type) + ', checked ' + escapeHtml(p.source.dateAccessed) + '.</p>';
       card.hidden = false;
@@ -850,7 +859,9 @@
       if (est.alumniRebate > 0) {
         html += '<dt class="col-sm-5">' + escapeHtml(est.alumniRule.name) + '</dt><dd class="col-sm-7">- ' + currency + ' ' + money2(est.alumniRebate) + '</dd>';
       }
-      html += '<dt class="col-sm-5">Total cost</dt><dd class="col-sm-7 fw-bold">' + currency + ' ' + money2(total) + '</dd></dl>';
+      html += '<dt class="col-sm-5">Total cost</dt><dd class="col-sm-7 fw-bold">' + currency + ' ' + money2(total) + '</dd>' +
+        periodRows(Module3.perPeriod(total, programme.durationYears), currency, "") + '</dl>' +
+        '<p class="form-text">' + escapeHtml(Module3.TRIMESTER_NOTE) + '</p>';
 
       if (pg) {
         // No results-based scholarship exists for postgraduate study, so there is nothing to rank
@@ -942,15 +953,22 @@
           fee = "RM " + money(p.totalFeeLocalRm);
         }
         if (p.level === "Postgraduate") { fee += '<br><span class="small text-muted">full-time</span>'; }
+        // Average per year and per long trimester of the fee shown
+        var shownFee = intl ? p.totalFeeIntl : p.totalFeeLocalRm;
+        var pp = Module3.perPeriod(shownFee, p.durationYears);
+        var unit = intl ? escapeHtml(p.intlCurrency || "RM") + " " : "RM ";
+        var perYearCell = pp ? unit + money(Math.round(pp.perYear)) : "—";
+        var perTriCell = pp ? unit + money(Math.round(pp.longTrimester)) : "—";
         // A heading row each time the faculty / category changes
         var group = levelLabel(p.level) + " - " + (p.category || "Other");
-        var head = group === lastGroup ? "" : '<tr class="table-light"><th colspan="7">' + escapeHtml(group) + "</th></tr>";
+        var head = group === lastGroup ? "" : '<tr class="table-light"><th colspan="9">' + escapeHtml(group) + "</th></tr>";
         lastGroup = group;
         var action = '<button type="button" class="btn btn-sm btn-outline-primary" data-estimate="' + escapeHtml(p.programmeId) + '">Estimate</button>';
         return head + "<tr><td>" + escapeHtml(p.name) + "</td><td>" + escapeHtml(levelLabel(p.level)) + "</td><td>" + escapeHtml(joinList(p.campus, " / ")) +
           "</td><td>" + escapeHtml(p.durationYears) + "</td><td>" + escapeHtml(joinList(p.intakes, ", ")) + '</td><td class="text-end">' + fee +
+          '</td><td class="text-end">' + perYearCell + '</td><td class="text-end">' + perTriCell +
           "</td><td>" + action + "</td></tr>";
-      }).join("") : '<tr><td colspan="7" class="text-muted">No programme matches these filters.</td></tr>';
+      }).join("") : '<tr><td colspan="9" class="text-muted">No programme matches these filters.</td></tr>';
     }
     document.getElementById("feeLevel").addEventListener("change", fillCategories);
     ["feeLevel", "feeCategory", "feeCampus", "feeLocal", "feeIntl"].forEach(function (id) {
@@ -1335,6 +1353,8 @@
         }
         return found.map(function (p) {
           var line = "<strong>" + escapeHtml(p.name) + "</strong><br>Local: RM " + money(p.totalFeeLocalRm);
+          var lp = Module3.perPeriod(p.totalFeeLocalRm, p.durationYears);
+          if (lp) { line += " (about RM " + money(Math.round(lp.perYear)) + " a year, RM " + money(Math.round(lp.longTrimester)) + " per long trimester)"; }
           line += "<br>International: " + (p.totalFeeIntl === null ? "not available" : escapeHtml(p.intlCurrency || "RM") + " " + money(p.totalFeeIntl) + " (" + sstTag(p) + ")");
           return line;
         }).join("<br><br>") + '<br><span class="small text-muted">Estimated total fee, may vary by about 10%.</span>';
@@ -1624,6 +1644,11 @@
       if (e.grant > 0) { html += escapeHtml(e.grantRule.name) + ": " + e.currency + " " + money2(e.grant) + "<br>"; }
       if (e.alumniRebate > 0) { html += escapeHtml(e.alumniRule.name) + ": - " + e.currency + " " + money2(e.alumniRebate) + "<br>"; }
       html += "<strong>Estimated total cost: " + e.currency + " " + money2(e.total) + "</strong>";
+      var ePeriod = Module3.perPeriod(e.total, s.programme.durationYears);
+      if (ePeriod) {
+        html += "<br>That is about " + e.currency + " " + money(Math.round(ePeriod.perYear)) + " a year (" + s.programme.durationYears +
+          " year(s)), or about " + e.currency + " " + money(Math.round(ePeriod.longTrimester)) + " per long trimester.";
+      }
       if (e.matches.length > 1) {
         html += "<br><span class=\"small\">Other scholarships you qualify for: " + e.matches.slice(1).map(function (m) {
           return escapeHtml(m.rule.name) + " (" + m.rule.awardValue + "%, score " + m.score.toFixed(2) + ")";
