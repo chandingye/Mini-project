@@ -266,7 +266,7 @@
           "<h3>" + esc(f.name) + '</h3><div class="meta">📍 ' + esc(f.location || f.campus) + "</div>" +
           (f.hours ? '<div class="meta">🕘 ' + esc(f.hours) + "</div>" : "") +
           '<div class="desc">' + esc(f.description) + "</div>" +
-          '<div class="foot">' + link(f.map, "Directions") + link(f.tour, "Virtual tour") + askBtn("Is the " + f.name + " open now?") + "</div></div></article>";
+          '<div class="foot">' + link(f.map, "Directions") + link(f.tour, "Virtual tour") + askBtn("Is the " + f.name + " at " + f.campus + " campus open now?") + "</div></div></article>";
       }).join("") + "</div>" : '<div class="empty">No facility matches.</div>');
   }
 
@@ -282,7 +282,7 @@
           (a.amenities.length ? '<div class="tags">' + a.amenities.slice(0, 8).map(function (m) { return '<span class="tag">' + esc(m) + "</span>"; }).join("") + "</div>" : "") +
           (a.description ? '<div class="desc">' + esc(a.description) + "</div>" : "") +
           (a.contact ? '<div class="meta">☎ ' + esc(a.contact) + "</div>" : "") +
-          '<div class="foot">' + link(a.website || a.source, "Website") + askBtn("Tell me about " + a.property) + "</div></div></article>";
+          '<div class="foot">' + link(a.website || a.source, "Website") + askBtn("Tell me about " + a.property + " near " + a.campus + " campus") + "</div></div></article>";
       }).join("") + "</div>" : '<div class="empty">No accommodation listed.</div>');
   }
 

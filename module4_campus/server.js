@@ -7,6 +7,7 @@ const fs = require('fs');
 const nodemailer = require('nodemailer');
 const { cleanPlacePhrase, parseDirectionEntities, isDirectionsRequest, campusAddress, googleDirectionsBetween } = require('./lib/directions');
 const { normalizeRasaPrediction } = require('./lib/rasa');
+const { createNameIndex, normName } = require('./lib/name-match');
 
 const app = express();
 app.use(express.json({limit:'32kb'}));
@@ -25,6 +26,8 @@ const pool = mysql.createPool({
   database:process.env.DB_NAME || 'campus_life_module', waitForConnections:true,
   connectionLimit:10, charset:'utf8mb4'
 });
+// Index of every facility and accommodation name, so questions that name a place get that place's record.
+const nameIndex = createNameIndex(pool);
 const sessions = new Map();
 const activeSessions = new Map();
 const DATA_FILE = path.join(__dirname,'campus_auth_data.json');
@@ -246,7 +249,7 @@ function inferEntities(message, supplied={}){
   if(!e.category){
     if(has(s,['library','study','reading corner'])) e.category='Academic & Learning';
     else if(has(s,['gym','badminton','sports complex','basketball','volleyball'])) e.category='Sports & Recreation';
-    else if(has(s,['cafeteria','canteen','food outlet'])) e.category='Food & Dining';
+    else if(has(s,['cafeteria','canteen','food outlet','food','eat','dining','lunch','dinner','breakfast','makan'])) e.category='Food & Dining';
     else if(has(s,['student affairs','counselling','student service'])) e.category='Student Services';
     else if(has(s,['laboratory','laboratories','lab','lecture room','classroom'])) e.category='Academic & Learning';
   }
@@ -403,6 +406,17 @@ async function resolveCampusPlace(input,defaultCampus='Kampar'){
   const canonical=normalisePlaceAlias(original);
   const campus=campusContext(inputText,defaultCampus);
   if(!original) return null;
+  // 0. A known facility name or short name (e.g. "Mawang Cafe", "KA Block", "FBF") resolves directly,
+  //    at whichever campus the facility is on.
+  try{
+    const named=await nameIndex.find(inputText,{kinds:['facility']});
+    const originalNorm=normName(original);
+    if(named&&named.items.length&&originalNorm&&named.phrase.length/originalNorm.length>=0.6){
+      const pick=named.items.find(i=>i.campus===(explicitCampus||defaultCampus))||named.items[0];
+      const f=pick.record;
+      return {displayName:f.facilityName,mapName:f.facilityName,location:f.location||'',campus:f.campus,facilityID:f.facilityID,mapped:true,source:'campus_facility',photoURL:f.photoURL||null,sourceURL:f.sourceURL||null,nameCampuses:[...new Set(named.items.map(i=>i.campus))]};
+    }
+  }catch(err){console.warn('[place name match]',err.message);}
   // 1. Resolve explicit room codes to their parent facility/building.
   const roomCode=(original.match(/\b[A-Z]{1,3}\s?\d{2,4}\b/i)||[])[0]?.replace(/\s/g,'').toUpperCase();
   if(roomCode){
@@ -453,13 +467,21 @@ async function verifiedInternalRoute(origin,destination){
   }catch(err){console.warn('[verified route lookup]',err.message);return null;}
 }
 async function directions(message,entities={}){
+  // entities.from/to were already reconciled with the typed sentence in lib/rasa.js.
   const parsedSlots=parseDirectionEntities(message,entities);
   const toRaw=parsedSlots.to||entities.to||entities.facility||null;
   const fromRaw=parsedSlots.from||entities.from||null;
   if(!toRaw) return reply('Where would you like to go? Please name a destination. You can also name both places, for example: “How do I get from the Library to the Faculty of Science?”');
+  const explicitCampus=/sungai\s+long|sg\.?\s*long|kampar/i.test(message);
   const defaultCampus=campusContext(message,entities.campus||'Kampar');
-  const origin=fromRaw?await resolveCampusPlace(fromRaw,defaultCampus):null;
-  const destination=await resolveCampusPlace(toRaw,defaultCampus);
+  let origin=fromRaw?await resolveCampusPlace(fromRaw,defaultCampus):null;
+  let destination=await resolveCampusPlace(toRaw,defaultCampus);
+  if(!destination) return reply('Where would you like to go? Please name a destination. You can also name both places, for example: “How do I get from the Library to the Faculty of Science?”');
+  // A name used at both campuses (e.g. "library", "gym") follows the campus of the other place.
+  if(origin&&origin.campus!==destination.campus&&!explicitCampus){
+    if(destination.nameCampuses?.includes(origin.campus)) destination=await resolveCampusPlace(toRaw,origin.campus);
+    else if(origin.nameCampuses?.includes(destination.campus)) origin=await resolveCampusPlace(fromRaw,destination.campus);
+  }
   const originAddress=origin?campusAddress(origin.mapName,origin.campus,origin.location):null;
   const destinationAddress=campusAddress(destination.mapName,destination.campus,destination.location);
   const differentCampus=!!origin&&origin.campus!==destination.campus;
@@ -519,12 +541,61 @@ async function eventInfo(){
   exportSharedFile('event_info',rows);
   return reply('Here are the upcoming events recorded in the campus directory:',{type:'event_cards',events:rows.map(e=>({title:e.eventName,organiser:e.organiser||e.club_name||'Not listed',club_name:e.club_name||e.organiser||'Campus event',start_time:e.eventDate,venue:e.location,description:e.description,reg_link:e.registrationURL||null,source_url:e.sourceURL,verified_at:e.verifiedAt,photo_url:e.photoURL}))});
 }
+const ACCOMMODATION_SELECT=`SELECT a.accommodationID,a.accommodationName,a.propertyName,a.propertyType,a.campus,a.area,a.roomType,a.distanceFromCampus,a.travelInfo,a.description,a.contactInfo,a.website,a.sourceURL,a.verifiedAt,GROUP_CONCAT(am.amenityName ORDER BY am.amenityName SEPARATOR ', ') amenities FROM accommodation a LEFT JOIN accommodation_amenity aa ON aa.accommodationID=a.accommodationID LEFT JOIN amenity am ON am.amenityID=aa.amenityID`;
+function accommodationItem(r){return {id:r.accommodationID,name:r.accommodationName,property:r.propertyName,room_type:r.roomType,area:r.area,campus:r.campus,distance_km:r.distanceFromCampus,amenities:r.amenities,description:safeNoPrice(r.description||''),contact:r.contactInfo,website:r.website,source_url:r.sourceURL,verified_at:r.verifiedAt};}
+const ACCOMMODATION_NOTE='Please confirm current vacancy and rent with the provider; this module does not return prices';
+// Words in a question that name the place being asked about are removed before these checks,
+// so a name such as "Locker Rental" is not read as a question about rent.
+const NAME_PROTECTED_INTENTS=new Set(['directions','price_redirect','emergency','club_search','event_info','faculty_directory','contact_staff','security_info','thanks','goodbye','bot_identity']);
+const STATUS_WORDS=/\b(open|opens|opened|opening|closed|close|closes|closing|status|operating|operate|hours?)\b/;
+async function namedFacilityReply(found){
+  const ids=found.items.map(i=>String(i.id));
+  if(!ids.length) return null;
+  const [rows]=await pool.execute(`SELECT * FROM campus_facility WHERE facilityID IN (${ids.map(()=>'?').join(',')})`,ids);
+  if(!rows.length) return null;
+  rows.sort((a,b)=>ids.indexOf(String(a.facilityID))-ids.indexOf(String(b.facilityID)));
+  const cards=[];
+  for(const r of rows) cards.push(facilityCard(r,await getStatus(r.facilityID)));
+  const isStatus=STATUS_WORDS.test(found.maskedMessage||'');
+  let text=isStatus
+    ? 'Here is the latest recorded facility status. UNKNOWN or outdated means it has not been recently verified.'
+    : cards.length===1 ? `Here is the campus record for ${cards[0].name} (${rows[0].campus} campus):` : `I found ${cards.length} campus locations with that name:`;
+  if(found.ambiguousCampus) text+=' This name is used at both the Kampar and Sungai Long campuses; mention the campus to see only one.';
+  const intent=isStatus?'facility_status':'facility_search';
+  exportSharedFile(intent,cards);
+  return {intent,out:reply(text,{type:'facility_cards',cards})};
+}
+async function namedAccommodationReply(found){
+  const items=[];
+  const perProperty=Math.max(1,Math.floor(6/found.items.length));
+  for(const p of found.items){
+    const [rows]=await pool.execute(`${ACCOMMODATION_SELECT} WHERE a.propertyName=? AND a.campus=? GROUP BY a.accommodationID ORDER BY a.accommodationID`,[p.record.propertyName,p.record.campus]);
+    for(const r of rows.slice(0,perProperty)) items.push(accommodationItem(r));
+  }
+  if(!items.length) return null;
+  const names=[...new Set(items.map(i=>i.property))];
+  const list=names.length>1?`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}`:names[0];
+  const text=names.length>1
+    ? `I found ${names.length} places matching that name: ${list}. ${ACCOMMODATION_NOTE}:`
+    : `Here are the room types listed for ${list}. ${ACCOMMODATION_NOTE}:`;
+  exportSharedFile('accommodation_info',items.slice(0,6));
+  return {intent:'accommodation_info',out:reply(text,{type:'accommodation_cards',items:items.slice(0,6)})};
+}
+async function namedPlaceReply(message){
+  let found=null;
+  try{found=await nameIndex.find(message);}catch(err){console.warn('[name match]',err.message);return null;}
+  if(!found) return null;
+  const guard=ruleIntent(found.maskedMessage||'').intent;
+  if(NAME_PROTECTED_INTENTS.has(guard)) return null;
+  return found.kind==='facility'?namedFacilityReply(found):namedAccommodationReply(found);
+}
 async function accommodationInfo(message){
-  const s=norm(message); const [rows]=await pool.execute(`SELECT a.accommodationID,a.accommodationName,a.propertyName,a.propertyType,a.campus,a.area,a.roomType,a.distanceFromCampus,a.travelInfo,a.description,a.contactInfo,a.website,a.sourceURL,a.verifiedAt,GROUP_CONCAT(am.amenityName SEPARATOR ', ') amenities FROM accommodation a LEFT JOIN accommodation_amenity aa ON aa.accommodationID=a.accommodationID LEFT JOIN amenity am ON am.amenityID=aa.amenityID WHERE LOWER(a.campus)=LOWER(?) GROUP BY a.accommodationID ORDER BY a.accommodationName LIMIT 30`,[s.includes('sungai long')?'Sungai Long':'Kampar']);
-  const words=s.split(/[^a-z0-9]+/).filter(x=>x.length>3);
-  const filtered=rows.map(r=>({r,score:words.filter(w=>norm(`${r.accommodationName} ${r.roomType} ${r.amenities} ${r.area}`).includes(w)).length})).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.r);
+  const s=norm(message); const [rows]=await pool.execute(`${ACCOMMODATION_SELECT} WHERE LOWER(a.campus)=LOWER(?) GROUP BY a.accommodationID ORDER BY a.accommodationName`,[/sungai long|sg\.? ?long/.test(s)?'Sungai Long':'Kampar']);
+  const stop=new Set(['tell','about','what','which','where','there','show','list','know','want','need','looking','options','accommodation','accommodations','hostel','hostels','near','campus','kampar','sungai','long','please','some','with','have','room','rooms']);
+  const words=s.split(/[^a-z0-9]+/).filter(x=>x.length>3&&!stop.has(x));
+  const filtered=rows.map(r=>({r,score:words.filter(w=>norm(`${r.propertyName} ${r.accommodationName} ${r.roomType} ${r.amenities} ${r.area}`).includes(w)).length})).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.r);
   if(!filtered.length) return reply('I could not find a matching accommodation record. You can ask about single rooms, twin sharing, studio rooms or available amenities.');
-  return reply('Here are accommodation options and room details. Please confirm current vacancy and rent with the provider; this module does not return prices:',{type:'accommodation_cards',items:filtered.map(r=>({id:r.accommodationID,name:r.accommodationName,property:r.propertyName,room_type:r.roomType,area:r.area,campus:r.campus,distance_km:r.distanceFromCampus,amenities:r.amenities,description:safeNoPrice(r.description||''),contact:r.contactInfo,website:r.website,source_url:r.sourceURL,verified_at:r.verifiedAt}))});
+  return reply('Here are accommodation options and room details. Please confirm current vacancy and rent with the provider; this module does not return prices:',{type:'accommodation_cards',items:filtered.map(accommodationItem)});
 }
 async function faqSearch(message,category){
   const s=norm(message); const [rows]=await pool.execute('SELECT * FROM faq WHERE LOWER(category) LIKE ? LIMIT 50',[`%${norm(category)}%`]);
@@ -567,9 +638,13 @@ app.post('/api/chat',async(req,res)=>{
   const message=clean(req.body.message||''); if(!message) return res.json(reply('Please type a question first.'));
   const sid=String(req.body.sessionId||'anonymous').slice(0,100); const history=sessions.get(sid)||[];
   try{
-    const parsed=await aiUnderstand(message,history); const intent=parsed.intent; const ent=parsed.entities||{}; const confidence=Number.isFinite(Number(parsed.confidence))?Number(parsed.confidence):(intent==='nlu_fallback'?0.35:0.8);
+    const parsed=await aiUnderstand(message,history); let intent=parsed.intent; const ent=parsed.entities||{}; let confidence=Number.isFinite(Number(parsed.confidence))?Number(parsed.confidence):(intent==='nlu_fallback'?0.35:0.8);
     let out;
-    if(['smalltalk','thanks','goodbye','bot_identity'].includes(intent)) out=conversational(intent,message);
+    // A question that names a specific facility or accommodation is answered with that record,
+    // whatever intent was predicted, unless it is really a route, price, emergency, club/event or contact question.
+    const named=await namedPlaceReply(message);
+    if(named){intent=named.intent;confidence=Math.max(confidence,0.9);out=named.out;}
+    else if(['smalltalk','thanks','goodbye','bot_identity'].includes(intent)) out=conversational(intent,message);
     else if(intent==='faculty_directory') out=await facultyDirectory(message);
     else if(intent==='price_redirect') out=priceRedirect();
     else if(intent==='facility_search') out=await facilitySearch(message,ent);
