@@ -348,6 +348,7 @@
       "</div>" +
       '<div id="receiptBody" role="tabpanel" aria-live="polite"></div>' +
       '<div class="receipt-total"><span>Estimated total</span><strong>RM <span id="receiptTotal">0</span></strong></div>' +
+      '<p class="receipt-period" id="receiptPeriod"></p>' +
       '<p class="receipt-note"><i class="ph ph-seal-check" aria-hidden="true"></i>Worked out live from UTAR\'s published rules.</p>';
     box.classList.remove("is-loading");
 
@@ -375,6 +376,10 @@
       body.classList.remove("swap-in"); void body.offsetWidth; body.classList.add("swap-in");
       tween($("receiptTotal"), lastTotal, r.totalCost, { duration: 800, format: function (v) { return money(Math.round(v * 100) / 100, true); } });
       lastTotal = r.totalCost;
+      // Average per year and per long trimester (UTAR: 2 long + 1 short trimester a year)
+      $("receiptPeriod").textContent = r.totalCostPerYear !== null && r.totalCostPerYear !== undefined
+        ? "\u2248 RM " + money(Math.round(r.totalCostPerYear)) + " / year \u00b7 RM " + money(Math.round(r.totalCostPerTrimester.long)) + " / trimester"
+        : "";
     }
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".receipt-tabs button");

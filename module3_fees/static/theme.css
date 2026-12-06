@@ -1125,3 +1125,6 @@ html.intro-open .hero-copy > *, html.intro-open .receipt { animation-play-state:
 .brand-mark.brand-logo, .site-header .brand-mark.brand-logo { background: none; border: 0; padding: 0; overflow: hidden; border-radius: 50%; }
 .brand-logo img, .chat-logo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: contain; }
 .chat-avatar.chat-logo { background: #fff; padding: 0; overflow: hidden; }
+
+/* Hero receipt: average cost per year and per trimester under the total */
+.receipt-period { margin: .2rem 0 0; text-align: right; font-size: .8rem; color: var(--stage-muted); font-variant-numeric: tabular-nums; }
