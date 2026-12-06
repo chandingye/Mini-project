@@ -4,10 +4,7 @@
 // Registered in server.js with:  require('./lib/student-life')(app, pool);
 
 const CAMPUSES = ['Kampar', 'Sungai Long'];
-const TOURS = {
-  Kampar: 'https://about.utar.edu.my/virtual-tour/utar-kampar-campus/',
-  'Sungai Long': 'https://about.utar.edu.my/virtual-tour/utar-sungai-long-campus/'
-};
+const { TOURS, tourSpotUrl } = require('./tour-spots');
 
 module.exports = function registerStudentLife(app, pool) {
   app.get('/api/student-life', async (req, res) => {
@@ -72,7 +69,8 @@ module.exports = function registerStudentLife(app, pool) {
 
       res.json({
         campuses,
-        facilities: facilities.map(f => ({ ...f, description: noPrice(f.description) })),
+        // "tour" opens the 360° tour at this facility's own spot; null when the tour has no spot for it
+        facilities: facilities.map(f => ({ ...f, tour: tourSpotUrl(f.id, f.campus), description: noPrice(f.description) })),
         accommodation,
         clubs: clubs.map(k => ({ ...k, description: noPrice(k.description) })),
         events,

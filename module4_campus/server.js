@@ -8,6 +8,7 @@ const nodemailer = require('nodemailer');
 const { cleanPlacePhrase, parseDirectionEntities, isDirectionsRequest, campusAddress, googleDirectionsBetween } = require('./lib/directions');
 const { normalizeRasaPrediction } = require('./lib/rasa');
 const { createNameIndex, normName } = require('./lib/name-match');
+const { tourSpotUrl } = require('./lib/tour-spots');
 
 const app = express();
 app.use(express.json({limit:'32kb'}));
@@ -234,7 +235,7 @@ async function getStatus(facilityID){
 function facilityCard(r,status){
   return {facility_id:r.facilityID,name:r.facilityName,category:r.category,building:r.location||r.facilityName,
     location:r.location||'',description:safeNoPrice(r.description||''),hours:r.openingHours||'Not published',
-    photo_url:r.photoURL||'',map_url:r.mapURL||'',virtual_tour_url:r.virtualTourURL||'',source_url:r.sourceURL||'',
+    photo_url:r.photoURL||'',map_url:r.mapURL||'',virtual_tour_url:tourSpotUrl(r.facilityID,r.campus)||'',source_url:r.sourceURL||'',
     state:status.state,note:status.note,updated_at:status.updated_at,status_source_url:status.source_url,status_verified_at:status.verified_at,is_stale:status.is_stale,verified_at:r.verifiedAt||null,
     directions_url:googleWalkUrl(r.facilityName,null,r.campus||'Kampar',r.location||'')};
 }
