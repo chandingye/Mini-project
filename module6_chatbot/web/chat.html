@@ -142,6 +142,45 @@
       border-radius: 999px; padding: 8px 14px; font-size: .84rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
     .pill:hover { border-color: var(--blue); }
 
+    /* ===== Site menu bar (Home, Tuition Fees, Scholarships, Cost Estimate, Facilities, Student Life, Contact) ===== */
+    .topbar { border-bottom: 1px solid var(--border); }
+    .topbar .site-brand { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--text); cursor: pointer; padding: 0; font: inherit; }
+    .topbar .site-brand img { width: 30px; height: 30px; border-radius: 50%; }
+    .topbar .site-brand b { font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+    .topbar .site-brand small { display: block; font-size: .68rem; color: var(--faint); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .site-nav { display: flex; align-items: center; gap: 2px; margin: 0 auto; }
+    .site-nav a, .site-nav button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 0; background: none;
+      color: var(--muted); font: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .site-nav a:hover, .site-nav button:hover, .site-nav [aria-expanded="true"] { background: var(--hover); color: var(--text); }
+    .site-nav .on { background: var(--hover); color: var(--text); }
+    .site-nav .ext { font-size: .7rem; opacity: .55; }
+    .site-nav .contact-wrap { position: relative; }
+    .contact-pop { position: absolute; right: 0; top: calc(100% + 8px); width: min(360px, 90vw); z-index: 30; padding: 14px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .contact-pop[hidden] { display: none; }
+    .contact-pop h3 { margin: 0 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
+    .contact-pop ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+    .contact-pop li { display: grid; gap: 1px; font-size: .86rem; }
+    .contact-pop li b { color: var(--text); font-weight: 700; }
+    .contact-pop li span { color: var(--muted); }
+    .site-nav .contact-pop li a, .site-nav .contact-pop a.all { padding: 0; border-radius: 0; background: none; color: var(--link); font-size: .86rem; font-weight: 600; }
+    .site-nav .contact-pop li a:hover, .site-nav .contact-pop a.all:hover { background: none; text-decoration: underline; }
+    .site-nav .contact-pop a.all { margin-top: 2px; font-weight: 700; }
+    .contact-pop .all { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: var(--link); text-decoration: none; font-size: .86rem; }
+    .contact-pop .src { margin: 8px 0 0; font-size: .72rem; color: var(--faint); }
+    .topbar .site-brand small { white-space: nowrap; }
+    .topbar .site-brand span { text-align: left; }
+    .pill .pill-txt { white-space: nowrap; }
+    @media (max-width: 1800px) { .topbar .site-brand small { display: none; } .pill .pill-txt { display: none; } .topbar .pill { padding: 8px 10px; } }
+    @media (max-width: 1680px) { .site-nav .ext { display: none; } .site-nav a, .site-nav button { padding: 8px 10px; } }
+    @media (max-width: 1340px) and (min-width: 861px) { .site-nav a > i, .site-nav > button > i, .site-nav .contact-wrap > button > i:first-child { display: none; } .site-nav a, .site-nav button { padding: 8px 9px; } }
+    @media (max-width: 860px) {
+      .topbar { flex-wrap: wrap; }
+      .site-nav { order: 3; width: 100%; overflow-x: auto; margin: 4px 0 0; scrollbar-width: none; }
+      .site-nav .contact-wrap { position: static; }
+      .contact-pop { left: 12px; right: 12px; top: auto; width: auto; }
+    }
+
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     /* Welcome: logo, greeting, the input in the middle */
     .welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px 8vh; text-align: center; }
@@ -257,9 +296,9 @@
       <div class="side-label">Modules</div>
       <!-- One entry per team module: opens that module's own website in a new tab (addresses: window.MODULE_SITES above) -->
       <a class="nav-item" data-site="module3" data-path="/" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
-        <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Fees, scholarships and aid</small></span></a>
+        <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Tuition Fees &amp; Scholarship Information</small></span></a>
       <a class="nav-item" data-site="module4" data-path="/student-life.html" target="_blank" rel="noopener" title="Open the Module 4 Student Life page"><i class="ph ph-buildings"></i>
-        <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus facilities and student life</small></span></a>
+        <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus Facilities &amp; Student Life</small></span></a>
 
       <div class="side-label-row">
         <div class="side-label">Recent</div>
@@ -278,8 +317,44 @@
     <main class="main" id="main">
       <div class="topbar">
         <button type="button" class="icon-btn menu" id="menuBtn" aria-label="Open the sidebar"><i class="ph ph-list"></i></button>
-        <span class="title" id="chatTitle">MP Chatbot</span>
-        <button type="button" class="pill" id="newChatTop"><i class="ph ph-plus"></i>New chat</button>
+        <button type="button" class="site-brand" id="siteHome" title="Home">
+          <img src="logo.png" alt="">
+          <span><b>UTAR Admission</b><small>MP Chatbot · Mooncell Processor</small></span>
+        </button>
+        <span class="title" id="chatTitle" hidden>MP Chatbot</span>
+        <!-- Site menu: one place to reach every part of the project (pages open in a new tab) -->
+        <nav class="site-nav" aria-label="Site menu">
+          <button type="button" class="on" id="navHome"><i class="ph ph-house"></i>Home</button>
+          <a data-site="module3" data-path="/fees" target="_blank" rel="noopener" title="Tuition fees of every programme (Module 3)"><i class="ph ph-receipt"></i>Tuition Fees<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module3" data-path="/scholarships" target="_blank" rel="noopener" title="Scholarships and who can get them (Module 3)"><i class="ph ph-medal"></i>Scholarships<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module3" data-path="/estimate" target="_blank" rel="noopener" title="Your scholarship and total cost (Module 3)"><i class="ph ph-calculator"></i>Cost Estimate<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module4" data-path="/student-life.html#facilities" target="_blank" rel="noopener" title="Campus facilities and hostels (Module 4)"><i class="ph ph-buildings"></i>Facilities<i class="ph ph-arrow-up-right ext"></i></a>
+          <a data-site="module4" data-path="/student-life.html#clubs" target="_blank" rel="noopener" title="Clubs, events and international support (Module 4)"><i class="ph ph-users-three"></i>Student Life<i class="ph ph-arrow-up-right ext"></i></a>
+          <span class="contact-wrap">
+            <button type="button" id="contactBtn" aria-expanded="false" aria-controls="contactPop"><i class="ph ph-phone"></i>Contact<i class="ph ph-caret-down ext"></i></button>
+            <div class="contact-pop" id="contactPop" hidden>
+              <h3>Student affairs</h3>
+              <ul>
+                <li><b>Kampar campus</b><span>05-468 8888 · Hotline 016-210 0864</span><a href="mailto:dsa@utar.edu.my">dsa@utar.edu.my</a></li>
+                <li><b>Sungai Long campus</b><span>03-9086 0288 · Hotline 016-210 0862</span><a href="mailto:dsa@utar.edu.my">dsa@utar.edu.my</a></li>
+              </ul>
+              <h3>International students (DISS)</h3>
+              <ul>
+                <li><b>Kampar</b><a href="mailto:diss@utar.edu.my">diss@utar.edu.my</a></li>
+                <li><b>Sungai Long</b><a href="mailto:diss-sl@utar.edu.my">diss-sl@utar.edu.my</a></li>
+              </ul>
+              <h3>Safety, 24 hours</h3>
+              <ul>
+                <li><b>Kampar security</b><span>016-210 0863</span></li>
+                <li><b>Sungai Long security</b><span>016-210 0861</span></li>
+                <li><b>Police / ambulance / fire</b><span>999</span></li>
+              </ul>
+              <a class="all" data-site="module4" data-path="/student-life.html#faq" target="_blank" rel="noopener">All support contacts <i class="ph ph-arrow-up-right"></i></a>
+              <p class="src">From the Module 4 contact list (UTAR DSA, DISS and safety pages).</p>
+            </div>
+          </span>
+        </nav>
+        <button type="button" class="pill" id="newChatTop" title="New chat" aria-label="New chat"><i class="ph ph-plus"></i><span class="pill-txt">New chat</span></button>
       </div>
 
       <div class="stage">
@@ -717,6 +792,16 @@
     document.getElementById("newChat").addEventListener("click", newChat);
     document.getElementById("homeBtn").addEventListener("click", newChat);   // the logo goes back to the home screen
     document.getElementById("newChatTop").addEventListener("click", newChat);
+    // Site menu: Home and the logo go back to the home screen; Contact opens a small card
+    document.getElementById("siteHome").addEventListener("click", newChat);
+    document.getElementById("navHome").addEventListener("click", newChat);
+    (function () {
+      var btn = document.getElementById("contactBtn"), pop = document.getElementById("contactPop");
+      function setOpen(open) { pop.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(pop.hidden); });
+      document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target)) { setOpen(false); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { setOpen(false); btn.focus(); } });
+    })();
     document.getElementById("collapseBtn").addEventListener("click", function () { app.classList.toggle("collapsed"); });
     document.getElementById("menuBtn").addEventListener("click", function () { app.classList.add("side-open"); });
     document.getElementById("backdrop").addEventListener("click", function () { app.classList.remove("side-open"); });
