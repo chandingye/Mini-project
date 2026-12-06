@@ -141,7 +141,7 @@
   // (html[data-page]); CSS shows only that page. Links between the pages switch without reloading,
   // so the chat keeps its messages, and the back / forward buttons still work.
   var PAGES = {
-    home:         { path: "/",             title: "UTAR Fees & Scholarships Assistant" },
+    home:         { path: "/",             title: "Tuition Fees & Scholarship Information · UTAR" },
     chat:         { path: "/chat",         title: "Chat" },
     estimate:     { path: "/estimate",     title: "Estimate cost" },
     fees:         { path: "/fees",         title: "Tuition fees" },
@@ -169,7 +169,7 @@
   }
   function markPage(page) {
     root.setAttribute("data-page", page);
-    document.title = page === "home" ? PAGES.home.title : PAGES[page].title + " · UTAR Fees & Scholarships";
+    document.title = page === "home" ? PAGES.home.title : PAGES[page].title + " · Tuition Fees & Scholarship Information";
     Array.prototype.forEach.call(document.querySelectorAll(".site-nav [data-page]"), function (a) {
       var on = a.getAttribute("data-page") === page;
       a.classList.toggle("active", on);

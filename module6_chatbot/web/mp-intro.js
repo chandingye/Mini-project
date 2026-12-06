@@ -58,7 +58,7 @@
   var ringSpin = document.getElementById("introRingSpin"), ringBox = document.getElementById("introRing");
   var RING_LABELS = ["Tuition Fees", "Scholarships", "Financial Aid", "Estimate Cost", "Facilities", "Hostels",
                      "Clubs & Events", "Directions", "Kampar", "Sungai Long",
-                     "Tuition Fees & Scholarships", "Campus Facilities & Student Life"];
+                     "Tuition Fees & Scholarship Information", "Campus Facilities & Student Life"];
   var RING_COLORS = LOGO_COLORS;
   if (ringSpin) {
     var W = window.innerWidth, small = W < 700;

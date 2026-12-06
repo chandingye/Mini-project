@@ -1120,3 +1120,8 @@ html.intro-open .hero-copy > *, html.intro-open .receipt { animation-play-state:
 @media (prefers-reduced-motion: reduce) { .ring-card.sv-8 .rc-hero::after { animation: none; } }
 @media (max-width: 576px) { .ring { width: 210px; height: 220px; } .ring-stage { height: 320px; } }
 .ring-card[class*="sv-"] > div { z-index: 1; }
+
+/* Module logo (same style as the MP Chatbot and Module 4 logos) in the header and the chat */
+.brand-mark.brand-logo, .site-header .brand-mark.brand-logo { background: none; border: 0; padding: 0; overflow: hidden; border-radius: 50%; }
+.brand-logo img, .chat-logo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: contain; }
+.chat-avatar.chat-logo { background: #fff; padding: 0; overflow: hidden; }

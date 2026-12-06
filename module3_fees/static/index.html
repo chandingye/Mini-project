@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UTAR Fees &amp; Scholarships Assistant</title>
+  <title>Tuition Fees &amp; Scholarship Information · UTAR</title>
   <script>
     // Pick the colour mode before the page paints: saved choice first, then the system setting
     (function () {
@@ -31,7 +31,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
   <link href="theme.css" rel="stylesheet">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
 </head>
 <body class="landing">
 
@@ -44,9 +44,9 @@
        so the chat keeps its history. -->
   <header class="site-header" id="siteHeader">
     <div class="container site-header-inner">
-      <a class="brand" href="/" data-page="home" aria-label="UTAR Fees &amp; Scholarships, home">
-        <span class="brand-mark"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
-        <span class="brand-title">UTAR Fees &amp; Scholarships</span>
+      <a class="brand" href="/" data-page="home" aria-label="Tuition Fees &amp; Scholarship Information, home">
+        <span class="brand-mark brand-logo"><img src="/m3-logo.png" alt=""></span>
+        <span class="brand-title">Tuition Fees &amp; Scholarship Information</span>
       </a>
       <nav class="site-nav" aria-label="Pages">
         <a class="nav-link" href="/chat" data-page="chat"><i class="ph ph-chats-circle" aria-hidden="true"></i>Chat</a>
@@ -151,7 +151,7 @@
         <div class="col-lg-8">
           <div class="panel chat-panel is-empty">
             <div class="chat-head">
-              <span class="chat-avatar"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
+              <span class="chat-avatar chat-logo"><img src="/m3-logo.png" alt=""></span>
               <div>
                 <div class="name">Admission assistant</div>
                 <div class="status">Fees, scholarships, financial aid and cost estimates</div>
@@ -1287,7 +1287,7 @@
     function addMsg(who, html) {
       var div = document.createElement("div");
       div.className = "msg " + (who === "user" ? "msg-user" : "msg-bot");
-      div.innerHTML = (who === "user" ? "" : '<span class="chat-avatar" aria-hidden="true"><i class="ph ph-graduation-cap"></i></span>') +
+      div.innerHTML = (who === "user" ? "" : '<span class="chat-avatar chat-logo" aria-hidden="true"><img src="/m3-logo.png" alt=""></span>') +
         '<div class="msg-bubble">' + html + "</div>";
       chatLog.appendChild(div);
       chatLog.scrollTop = chatLog.scrollHeight;
