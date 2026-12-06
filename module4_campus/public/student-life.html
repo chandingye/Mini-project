@@ -288,7 +288,7 @@
     var cats = uniq(list.map(function (f) { return f.category; }));
     var q = query.facilities.toLowerCase();
     var shown = list.filter(function (f) { return (filter.facilities === "All" || f.category === filter.facilities) &&
-      (!q || (f.name + " " + f.location + " " + f.description).toLowerCase().indexOf(q) >= 0); });
+      (!q || f.name.toLowerCase().indexOf(q) >= 0); });   // search the card titles only
     return '<div class="bar"><input data-search="facilities" placeholder="Search facilities, e.g. library, gym, lab" value="' + esc(query.facilities) + '">' +
       chips("facilities", cats) + '<span class="count">' + shown.length + " of " + list.length + "</span></div>" +
       (shown.length ? '<div class="grid">' + shown.map(function (f) {
