@@ -17,7 +17,14 @@
       try { t = localStorage.getItem("mpTheme"); } catch (e) {}
       if (t) { document.documentElement.setAttribute("data-theme", t); }
     })();
+    // Opening title screen (mp-intro.js): shown once per browser tab, skipped with ?skipintro
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("mpIntroSeen") === "1"; } catch (e) {}
+      if (!seen && !/[?&]skipintro\b/.test(location.search)) { document.documentElement.classList.add("intro-open"); }
+    })();
   </script>
+  <link href="mp-intro.css" rel="stylesheet">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,6 +228,19 @@
   </style>
 </head>
 <body>
+  <!-- Opening title screen: click the title (or press Enter) to open the chat (mp-intro.js). Hidden when already seen in this tab. -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to MP Chatbot">
+    <!-- Lightning background (lightning.js): three bolts in the logo's colours; they lean toward the mouse, and a click away from the title sends a strike -->
+    <canvas id="introLightning" aria-hidden="true"></canvas>
+    <canvas id="introSparks" aria-hidden="true"></canvas>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="intro-ring" id="introRing" aria-hidden="true"><div class="ir-tilt"><div class="ir-spin" id="introRingSpin"></div></div></div>
+    <button type="button" id="introTitle" class="intro-title" aria-label="Enter MP Chatbot"><span class="txt" data-text="MP Chatbot">MP Chatbot</span></button>
+    <div class="intro-sub">Tuition Fees, Scholarships &amp; Campus Life</div>
+    <div class="intro-hint">&#9654; Click the title to enter</div>
+    <div class="intro-foot">University Admission Assistant &middot; Mooncell Processor</div>
+  </div>
   <div class="app" id="app">
     <!-- ===== Sidebar: new chat, the team's modules, recent chats ===== -->
     <aside class="side" aria-label="Chats and modules">
@@ -236,7 +256,7 @@
 
       <div class="side-label">Modules</div>
       <!-- One entry per team module: opens that module's own website in a new tab (addresses: window.MODULE_SITES above) -->
-      <a class="nav-item" data-site="module3" data-path="/?skipintro" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
+      <a class="nav-item" data-site="module3" data-path="/" target="_blank" rel="noopener" title="Open the Module 3 website"><i class="ph ph-receipt"></i>
         <span class="txt"><span class="tag">MODULE 3 <i class="ph ph-arrow-up-right ext"></i></span><small>Fees, scholarships and aid</small></span></a>
       <a class="nav-item" data-site="module4" data-path="/student-life.html" target="_blank" rel="noopener" title="Open the Module 4 Student Life page"><i class="ph ph-buildings"></i>
         <span class="txt"><span class="tag">MODULE 4 <i class="ph ph-arrow-up-right ext"></i></span><small>Campus facilities and student life</small></span></a>
@@ -304,6 +324,9 @@
     </main>
   </div>
 
+  <script src="lightning.js"></script>
+  <script src="decrypted-text.js"></script>
+  <script src="mp-intro.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
   <script>
   (function () {

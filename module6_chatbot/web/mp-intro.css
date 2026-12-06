@@ -1,0 +1,72 @@
+/* MP Chatbot opening screen (mp-intro.js), moved here from Module 3 and recoloured to the logo's three colours:
+   blue #0071ff, lime #c8ff00 and sky blue #00a6ff. Shown while <html> has "intro-open". */
+html.intro-open { overflow: hidden; }
+html:not(.intro-open) #intro:not(.hide) { display: none; }
+#intro { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 38%, #08245c 0%, #030b1f 58%, #000 100%); overflow: hidden; transition: opacity .7s ease, visibility .7s; }
+#intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+#introSparks, #introLightning { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#introLightning { mix-blend-mode: screen; }
+#intro .scan { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0, rgba(255,255,255,.04) 1px, transparent 1px, transparent 4px); }
+#intro .scan::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; top: -120px;
+  background: linear-gradient(180deg, transparent, rgba(0,166,255,.14), transparent); animation: introSweep 5s linear infinite; }
+#intro .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: introFlash 1.1s .55s ease-out both; }
+.intro-kicker { position: relative; z-index: 2; color: #00a6ff; letter-spacing: .6em; font-size: .95rem; text-transform: uppercase; margin-bottom: 1rem;
+  opacity: 0; animation: introFadeUp .8s 1.2s ease both; text-shadow: 0 0 12px rgba(56,189,248,.8); }
+.intro-title { position: relative; z-index: 2; border: 0; background: none; padding: .2em .35em; cursor: pointer; text-align: center;
+  font: 900 italic clamp(2rem, 6.2vw, 4.4rem)/1.1 "Arial Black", Impact, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .04em;
+  opacity: 0; animation: introReveal 1.1s .8s cubic-bezier(.2,.8,.2,1) both; transition: transform .5s ease, filter .5s ease, opacity .5s ease; }
+.intro-title .txt { position: relative; display: inline-block; padding: 0 .16em 0 .04em; color: transparent; -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(100deg, #0071ff, #00a6ff, #c8ff00, #0071ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text;
+  animation: introHue 4s linear infinite, introFlick 6s 2s infinite; filter: drop-shadow(0 0 10px rgba(0,113,255,.6)) drop-shadow(0 0 22px rgba(200,255,0,.35)); }
+.intro-title .txt::before, .intro-title .txt::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; padding: inherit; box-sizing: border-box; -webkit-background-clip: border-box; background: none;
+  mix-blend-mode: screen; opacity: 0; }
+.intro-title .txt::before { color: #00a6ff; -webkit-text-fill-color: #00a6ff; animation: introGlitchA 3.4s 2s infinite steps(1); }
+.intro-title .txt::after { color: #c8ff00; -webkit-text-fill-color: #c8ff00; animation: introGlitchB 3.4s 2.05s infinite steps(1); }
+/* Decoding title (decrypted-text.js): a scrambled letter keeps the real letter's width and shows in cyan */
+.dt-word { white-space: nowrap; }
+.dt-enc { position: relative; display: inline-block; }
+.dt-ghost { visibility: hidden; }
+.dt-glyph { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+.intro-title .dt-glyph { color: #c8ff00; -webkit-text-fill-color: #c8ff00; text-shadow: 0 0 12px rgba(200,255,0,.7); }
+.intro-title:hover { transform: scale(1.04); filter: brightness(1.25); }
+.intro-title:focus { outline: none; }
+.intro-title:focus-visible { outline: 2px dashed #00a6ff; outline-offset: 8px; }
+.intro-title.enter { transform: scale(1.5); filter: blur(10px) brightness(2); opacity: 0; }
+.intro-sub { position: relative; z-index: 2; margin-top: .8rem; color: #dbeafe; font-size: clamp(.95rem, 2.2vw, 1.3rem); letter-spacing: .08em; text-align: center; padding: 0 16px;
+  opacity: 0; animation: introFadeUp .8s 1.5s ease both; text-shadow: 0 0 14px rgba(0,113,255,.85); }
+.intro-hint { position: relative; z-index: 2; margin-top: 2.2rem; color: #fff; font-size: 1rem; letter-spacing: .18em; text-transform: uppercase;
+  opacity: 0; animation: introFadeUp .8s 2s ease both, introPulse 1.8s 2.8s ease-in-out infinite; }
+.intro-foot { position: absolute; z-index: 2; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.35); font-size: .8rem; letter-spacing: .1em; }
+@keyframes introReveal { 0% { opacity: 0; transform: scale(1.35); filter: blur(16px); } 55% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes introFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes introHue { to { background-position: 300% 0; } }
+@keyframes introFlick { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
+@keyframes introFlash { 0% { opacity: 0; } 8% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes introSweep { to { transform: translateY(130vh); } }
+@keyframes introPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes introGlitchA { 0%, 100% { opacity: 0; } 2% { opacity: .9; transform: translate(-5px, 1px); clip-path: inset(10% 0 55% 0); } 4% { opacity: .9; transform: translate(4px, -1px); clip-path: inset(60% 0 8% 0); } 6% { opacity: 0; } }
+@keyframes introGlitchB { 0%, 100% { opacity: 0; } 2% { opacity: .9; transform: translate(5px, -1px); clip-path: inset(48% 0 20% 0); } 4% { opacity: .9; transform: translate(-4px, 1px); clip-path: inset(5% 0 70% 0); } 6% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #intro *, #intro .flash { animation: none !important; }
+  .intro-title, .intro-kicker, .intro-sub, .intro-hint { opacity: 1; }
+  #intro .flash, #introSparks { display: none; }
+}
+
+/* Fly-in ring around the opening title (mp-intro.js): cards arrive from far away and settle into a turning ring */
+.intro-ring { position: absolute; inset: 0; z-index: 1; perspective: 1000px; pointer-events: none; display: flex; align-items: center; justify-content: center;
+  transition: transform 1s cubic-bezier(.5,0,.9,.4), opacity .8s ease; }
+.intro-ring.out { transform: scale(3.2); opacity: 0; }
+.ir-tilt { transform-style: preserve-3d; transform: translateY(-4.5vh) rotateX(-22deg); }
+.ir-spin { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.ir-spin.turning { animation: irTurn 48s linear infinite; }
+.ir-card { position: absolute; left: -62px; top: -34px; width: 124px; height: 68px; display: flex; align-items: center; justify-content: center; text-align: center;
+  border-radius: 12px; font: 700 .78rem/1.2 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(160deg, rgba(8,36,92,.78), rgba(3,11,31,.78)); border: 1px solid var(--c); transform-style: preserve-3d;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 25%, transparent); text-shadow: 0 0 8px var(--c); }
+/* the two faces of a card: the back one is turned round, so the text reads correctly from either side of the ring */
+.ir-card .irf, .ir-card .irb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: .4rem; backface-visibility: hidden; }
+.ir-card .irb { transform: rotateY(180deg); }
+@keyframes irTurn { to { transform: rotateY(-360deg); } }
+@media (max-width: 700px) { .ir-card { left: -46px; top: -26px; width: 92px; height: 52px; font-size: .62rem; } }
