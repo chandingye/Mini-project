@@ -65,7 +65,15 @@
     .stats b { display: block; font: 800 24px/1.1 "Plus Jakarta Sans", sans-serif; }
     .stats span { font-size: 12px; color: var(--ink-2); }
     .campus .acts { display: flex; gap: 8px; flex-wrap: wrap; }
-    .campus .pick { position: absolute; top: 16px; right: 16px; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+    .campus .pick { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 600; color: var(--accent-ink);
+      background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px); }
+    /* campus photo behind the card, faded on the left so the text stays readable */
+    .campus { overflow: hidden; isolation: isolate; --fade: rgba(255,255,255,.95); --fade-end: rgba(255,255,255,.30); }
+    [data-theme="dark"] .campus { --fade: rgba(14,14,20,.93); --fade-end: rgba(14,14,20,.30); }
+    .campus .bg { position: absolute; inset: 0; z-index: -1; background: var(--img) center / cover no-repeat; transition: transform .4s; }
+    .campus .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--fade) 0%, var(--fade) 34%, var(--fade-end) 100%); }
+    .campus:hover .bg { transform: scale(1.03); }
+    @media (max-width: 760px) { .campus .bg::after { background: linear-gradient(90deg, var(--fade) 0%, var(--fade) 55%, var(--fade-end) 100%); } }
 
     /* tabs */
     .tabs { position: sticky; top: 64px; z-index: 15; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px);
@@ -215,10 +223,13 @@
   paintTheme();
 
   // ---------- campus cards + switch ----------
+  // Aerial views captured from UTAR's official 360° virtual campus tours.
+  var CAMPUS_PHOTO = { "Kampar": "/images/campus/kampar.jpg", "Sungai Long": "/images/campus/sungai-long.jpg" };
   function drawCampuses() {
     document.getElementById("campuses").innerHTML = D.campuses.map(function (c) {
       var on = campus === c.name || campus === "both";
-      return '<div class="campus' + (on ? " on" : "") + '" role="button" tabindex="0" data-pick="' + esc(c.name) + '">' +
+      var bg = CAMPUS_PHOTO[c.name] ? '<div class="bg" aria-hidden="true" style="--img:url(\'' + CAMPUS_PHOTO[c.name] + '\')"></div>' : "";
+      return '<div class="campus' + (on ? " on" : "") + '" role="button" tabindex="0" data-pick="' + esc(c.name) + '">' + bg +
         '<span class="pick">' + (campus === c.name ? "Showing" : "Show this campus →") + "</span>" +
         "<h2>" + esc(c.name) + " Campus</h2><div class=\"where\">" + (c.name === "Kampar" ? "Kampar, Perak" : "Bandar Sungai Long, Selangor") + "</div>" +
         '<div class="stats"><div><b>' + c.facilities + "</b><span>facilities</span></div><div><b>" + c.hostels + "</b><span>hostels &amp; condos</span></div><div><b>" + c.clubs + "</b><span>clubs</span></div></div>" +
