@@ -132,6 +132,8 @@ function imageTargetsFor(custom){
     if(item.photo_url && !hasUsableImage(item)) delete item.photo_url;
     if(!hasUsableImage(item)) targets.push({item,label,query:imageSearchTerm(query||label)});
   };
+  // Only places get an automatic photo. Clubs, events, hostels, FAQ answers and contacts keep the photo stored in
+  // the database (if any): a web search for their names finds unrelated pictures.
   switch(custom?.type){
     case 'facility_cards': (custom.cards||[]).forEach(c=>add(c,c.name,`${c.name} ${c.building||''} UTAR ${c.campus||'Kampar'} Malaysia`)); break;
     case 'directions_card':
@@ -139,13 +141,11 @@ function imageTargetsFor(custom){
       if(custom.destination_image && custom.to) add(custom.destination_image,custom.to,`${custom.to} UTAR ${custom.to_campus||'Kampar'} campus Malaysia building`);
       if(!custom.destination_image) add(custom,custom.to,`${custom.to} UTAR ${custom.to_campus||'Kampar'} campus Malaysia`);
       break;
-    case 'club_cards': (custom.clubs||[]).forEach(c=>add(c,c.name,`${c.name} student club UTAR Kampar Malaysia`)); break;
-    case 'event_cards': (custom.events||[]).forEach(e=>add(e,e.title,`${e.title} ${e.venue||''} ${e.organiser||''} Malaysia`)); break;
-    case 'faq_cards': (custom.cards||[]).forEach(f=>add(f,f.question,`${f.question} UTAR Kampar Malaysia`)); break;
     case 'faculty_cards': (custom.items||[]).forEach(f=>add(f,f.name,`${f.name} UTAR ${f.campus||'Kampar'} Malaysia`)); break;
-    case 'accommodation_cards': (custom.items||[]).forEach(a=>add(a,a.name,`${a.name} accommodation ${a.area||'Kampar'} Malaysia`)); break;
-    case 'contact_card': add(custom,custom.department,`${custom.department} UTAR Kampar Malaysia`); break;
   }
+  // a stored photo that no longer exists is dropped, so the card shows no broken picture
+  const drop=x=>{if(x&&x.photo_url&&!hasUsableImage(x))delete x.photo_url;};
+  [custom?.clubs,custom?.events,custom?.type==='accommodation_cards'?custom.items:null,custom?.type==='faq_cards'?custom.cards:null].forEach(list=>(list||[]).forEach(drop));
   return targets;
 }
 async function attachAutomaticImages(replies){
