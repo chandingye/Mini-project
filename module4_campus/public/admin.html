@@ -10,9 +10,10 @@
 <div class="container" style="max-width: 850px;">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div class="d-flex align-items-center gap-2"><img src="/mooncell-logo.png" alt="Mooncell AI logo" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;"><h3 class="mb-0">UTAR Staff Facility Status Manager</h3></div>
-    <a href="/" class="btn btn-outline-primary btn-sm">Back to Chatbot</a>
+    <a href="/student-life.html" class="btn btn-outline-primary btn-sm">Back to Student Life</a>
   </div>
 
+  <div id="whoBox" class="alert alert-secondary py-2 small"></div>
   <div id="alertBox"></div>
 
   <div class="card mb-4 shadow-sm">
@@ -35,7 +36,7 @@
           <label class="form-label">Staff Name</label>
           <input type="text" id="updated_by" class="form-control" value="Facility Officer">
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6" id="keyField">
           <label class="form-label">Authorised staff key</label>
           <input type="password" id="admin_key" class="form-control" autocomplete="off" required>
         </div>
@@ -63,6 +64,37 @@
 </div>
 
 <script>
+// A signed-in Lecturer, Staff or Campus Admin (Sign In on the Student Life page) needs no key: the server checks the
+// account. Anyone else enters the authorised staff key.
+const STAFF_POSITIONS = ["Lecturer", "Staff", "Campus Admin"];
+let staffUser = null;
+function token() { try { return localStorage.getItem("mooncell_token"); } catch (e) { return null; } }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+async function checkAccount() {
+  const who = document.getElementById("whoBox");
+  let user = null;
+  if (token()) {
+    try {
+      const r = await fetch("/api/auth/me", { headers: { Authorization: "Bearer " + token() } });
+      if (r.ok) { user = (await r.json()).user; }
+    } catch (e) {}
+  }
+  staffUser = user && STAFF_POSITIONS.includes(user.position) ? user : null;
+  const keyField = document.getElementById("keyField"), key = document.getElementById("admin_key"), name = document.getElementById("updated_by");
+  if (staffUser) {
+    keyField.style.display = "none"; key.required = false;
+    name.value = staffUser.name + " (" + staffUser.position + ")"; name.readOnly = true;
+    who.className = "alert alert-success py-2 small";
+    who.innerHTML = "Signed in as <b>" + esc(staffUser.name) + "</b> (" + esc(staffUser.position) + ", " + esc(staffUser.email) + "). Your account is authorised, so no staff key is needed.";
+  } else {
+    keyField.style.display = ""; key.required = true; name.readOnly = false;
+    who.className = "alert alert-secondary py-2 small";
+    who.innerHTML = user
+      ? "Signed in as " + esc(user.name) + " (" + esc(user.position) + "). Only Lecturer, Staff and Campus Admin accounts can update status without the authorised staff key."
+      : 'Not signed in. <a href="/student-life.html#account">Sign in</a> as a Lecturer, Staff or Campus Admin to update status without the key, or enter the authorised staff key below.';
+  }
+}
+
 async function loadStatuses() {
   const res = await fetch("/api/status");
   const data = await res.json();
@@ -94,16 +126,16 @@ document.getElementById("statusForm").addEventListener("submit", async e => {
     updated_by: document.getElementById("updated_by").value,
     note: document.getElementById("note").value
   };
-  const res = await fetch("/api/admin/status", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Admin-Key": document.getElementById("admin_key").value },
-    body: JSON.stringify(body)
-  });
+  const headers = { "Content-Type": "application/json" };
+  if (staffUser) { headers.Authorization = "Bearer " + token(); }
+  else { headers["X-Admin-Key"] = document.getElementById("admin_key").value; }
+  const res = await fetch("/api/admin/status", { method: "POST", headers, body: JSON.stringify(body) });
   const result = await res.json();
-  document.getElementById("alertBox").innerHTML = `<div class="alert ${result.success ? "alert-success" : "alert-danger"}">${result.message || result.error || "Request failed"}</div>`;
+  document.getElementById("alertBox").innerHTML = `<div class="alert ${result.success ? "alert-success" : "alert-danger"}">${esc(result.message || result.error || "Request failed")}</div>`;
   if (result.success) loadStatuses();
 });
 
+checkAccount();
 loadStatuses();
 </script>
 </body>

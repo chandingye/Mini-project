@@ -126,6 +126,8 @@
       label.textContent = currentUser ? currentUser.position + " · Account" : "Sign In";
       btn.title = currentUser ? currentUser.email : "Sign in or create an account";
     }
+    // the staff status page link shows for Lecturer, Staff and Campus Admin accounts (they need no staff key there)
+    if ($("staffLink")) { $("staffLink").hidden = !(currentUser && ["Lecturer", "Staff", "Campus Admin"].indexOf(currentUser.position) !== -1); }
     var canPublish = !!currentUser && PUBLISHERS.indexOf(currentUser.position) !== -1;
     $("publishBox").hidden = !canPublish;
     $("annHint").textContent = !currentUser ? "Sign in to see the announcements for your position and get them by email. Staff, lecturers, club committees and admins can post." :
