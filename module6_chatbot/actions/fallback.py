@@ -18,7 +18,7 @@ from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.types import DomainDict
 
 from actions import estimate_chat, route
-from actions.modules import ask_module, load_modules
+from actions.modules import ask_module, load_modules, send_answer
 
 SMALL_TALK = {"greet": "utter_greet", "goodbye": "utter_goodbye", "thanks": "utter_thanks",
               "bot_challenge": "utter_iamabot", "ask_help": "utter_help", "stop": "utter_cancelled"}
@@ -52,9 +52,7 @@ def answer_anything(dispatcher: CollectingDispatcher, tracker: Tracker, domain: 
     if usable:   # (Module 4's "prices are in Module 3" comes with a link to Module 3, which is still an answer)
         if not allow_search and answer["reply"].startswith("I could not match that exactly"):
             return None   # a loose word search is not good enough for a message Rasa judged off-topic
-        dispatcher.utter_message(text=answer["reply"], buttons=answer["buttons"] or None)
-        if answer.get("link"):
-            dispatcher.utter_message(json_message={"data": answer["link"]})
+        send_answer(dispatcher, answer)
         return []
     return None
 

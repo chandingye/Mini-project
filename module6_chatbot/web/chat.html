@@ -282,6 +282,28 @@
     .page-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
     @media (max-width: 900px) { .page-panel { width: 100%; } }
     @media (prefers-reduced-motion: reduce) { .page-panel { transition: none; } }
+    /* ===== Module 4 cards (photos, live facility status, link buttons) ===== */
+    .row.bot .bubble:has(> .m4-cards) { width: 100%; }
+    .m4-cards { width: min(760px, 100%); align-items: start; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 4px; }
+    .m4-card { border: 1px solid var(--border); background: var(--surface); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .m4-card.wide { grid-column: 1 / -1; }
+    .m4-img { position: relative; background: var(--surface-2); }
+    .m4-img img { display: block; width: 100%; height: 140px; object-fit: cover; }
+    .m4-img .src { position: absolute; right: 6px; bottom: 6px; font-size: .68rem; background: rgba(0,0,0,.55); color: #fff !important; padding: 2px 7px; border-radius: 999px; text-decoration: none !important; }
+    .m4-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; font-size: .86rem; }
+    .m4-body b { font-size: .95rem; }
+    .m4-meta { color: var(--muted); font-size: .8rem; }
+    .m4-steps { margin: 4px 0 0 18px; padding: 0; color: var(--text); }
+    .m4-state { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .m4-state.OPEN { background: rgba(22,163,74,.14); color: var(--ok); }
+    .m4-state.CLOSED { background: rgba(220,38,38,.14); color: #dc2626; }
+    .m4-state.MAINTENANCE, .m4-state.BUSY, .m4-state.LIMITED, .m4-state.CROWDED { background: rgba(217,119,6,.15); color: var(--off); }
+    .m4-state .when { font-weight: 500; opacity: .8; margin-left: 4px; }
+    .m4-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .m4-match { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(0,98,230,.1); color: var(--link); }
+    .m4-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .bubble .m4-btns a, .bubble .m4-btns a:visited { font-size: .76rem; font-weight: 600; text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; color: var(--link); }
+    .bubble .m4-btns a:hover { border-color: var(--blue); }
   </style>
 </head>
 <body>
@@ -580,6 +602,93 @@
       }
     }
 
+    // ---------- Questions sent from a module page ----------
+    // The Student Life page in the side panel posts {mpAsk: "..."}; a module page can also open chat.html?ask=...
+    window.addEventListener("message", function (e) {
+      var q = e.data && e.data.mpAsk;
+      if (typeof q === "string" && q.trim() && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(e.origin)) { send(q.trim().slice(0, 300), q.trim().slice(0, 300)); }
+    });
+    setTimeout(function () {
+      var q = new URLSearchParams(location.search).get("ask");
+      if (q && q.trim()) {
+        send(q.trim().slice(0, 300), q.trim().slice(0, 300));
+        history.replaceState(null, "", location.pathname + location.search.replace(/([?&])ask=[^&]*&?/, "$1").replace(/[?&]$/, ""));
+      }
+    }, 900);
+
+    // ---------- Module 4 cards: photo, live status, link buttons ----------
+    var M4_STATUS_URL = "http://127.0.0.1:3000/api/status";
+    function m4Payload(m) {
+      var d = m && (m.custom ? (m.custom.data || m.custom) : m);
+      return d && d.m4 ? d.m4 : null;
+    }
+    function m4Link(url, label) {
+      return url && /^https?:\/\//i.test(url) ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>" : "";
+    }
+    function m4State(it) {
+      if (!it.facility_id) { return ""; }
+      var st = String(it.state || "UNKNOWN").toUpperCase();
+      return '<span class="m4-state ' + esc(st) + '" data-fid="' + esc(it.facility_id) + '">' + esc(st === "UNKNOWN" ? "STATUS NOT VERIFIED" : st) + '<span class="when"></span></span>';
+    }
+    function m4Card(type, it) {
+      var img = it.image ? '<div class="m4-img"><img src="' + esc(it.image) + '" alt="" loading="lazy" onerror="this.parentNode.remove()">' +
+        (it.image_source ? '<a class="src" href="' + esc(it.image_source) + '" target="_blank" rel="noopener noreferrer" title="' + esc(it.image_credit || "Photo source") + '">Photo source</a>' : "") + "</div>" : "";
+      var title = it.name || it.title || it.question || it.department || (it.from ? it.from + " → " + it.to : "");
+      var meta = [], body = "";
+      if (type === "facility_cards") { meta = [it.category, it.location, it.hours && "Hours: " + it.hours]; body = it.note ? '<div class="m4-meta">' + esc(it.note) + "</div>" : ""; }
+      else if (type === "faculty_cards") { meta = [it.campus, it.building, it.location, it.room_labels]; }
+      else if (type === "club_cards") { meta = [it.category, it.campus, it.contact_email]; body = it.description ? "<div>" + esc(String(it.description).slice(0, 160)) + "</div>" : ""; }
+      else if (type === "event_cards") { meta = [it.start_time, it.venue, it.organiser && "By " + it.organiser]; }
+      else if (type === "accommodation_cards") { meta = [it.room_type, it.area, it.campus, it.distance_km != null && it.distance_km + " km from campus", it.contact]; }
+      else if (type === "faq_cards") { body = "<div>" + toHtml(String(it.answer || "")) + "</div>"; }
+      else if (type === "contact_card") { meta = [it.location, it.phone && "Phone: " + it.phone, it.email && "Email: " + it.email, it.office_hours]; }
+      else if (type === "directions_card") {
+        meta = [it.travel_mode, it.total_distance_m && Math.round(it.total_distance_m) + " m"];
+        body = (it.steps && it.steps.length ? '<ol class="m4-steps">' + it.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") +
+          (it.note ? '<div class="m4-meta">' + esc(it.note) + "</div>" : "");
+      }
+      else if (type === "module_link") { return '<div class="m4-card"><div class="m4-body"><div class="m4-btns">' + m4Link(it.url, it.name) + "</div></div></div>"; }
+      var btns = [
+        m4Link(it.external_url || it.map_url, type === "directions_card" ? "Open route in Google Maps" : "Google Maps"),
+        type !== "directions_card" ? m4Link(it.directions_url, "Directions") : "",
+        m4Link(it.virtual_tour_url, "Virtual tour"),
+        m4Link(it.reg_link, "Register"),
+        m4Link(it.website, "Website"),
+        it.phone ? '<a href="tel:' + esc(String(it.phone).replace(/[^\d+]/g, "")) + '">Call</a>' : "",
+        m4Link(it.source_url, "Official source")
+      ].join("");
+      var wide = type === "directions_card" || type === "faq_cards" || type === "contact_card";
+      var match = it.match_score != null ? '<span class="m4-match" title="Facility ranking: 0.40 category + 0.25 location + 0.20 amenities + 0.15 open status">Match ' + esc(it.match_score) + "%</span>" : "";
+      return '<div class="m4-card' + (wide ? " wide" : "") + '">' + img + '<div class="m4-body">' + (match || it.facility_id ? '<div class="m4-tags">' + m4State(it) + match + "</div>" : "") +
+        "<b>" + esc(title) + "</b>" +
+        (meta.filter(Boolean).length ? '<div class="m4-meta">' + esc(meta.filter(Boolean).join(" · ")) + "</div>" : "") + body +
+        (btns ? '<div class="m4-btns">' + btns + "</div>" : "") + "</div></div>";
+    }
+    function m4Html(p) {
+      if (p.status_url) { M4_STATUS_URL = p.status_url; }
+      return '<div class="m4-cards">' + (p.cards || []).map(function (c) {
+        return (c.items || []).map(function (it) { return m4Card(c.type, it); }).join("");
+      }).join("") + "</div>";
+    }
+    // Live status: every facility chip on the page is refreshed from Module 4 every 30 seconds (also after a reload)
+    function m4Refresh() {
+      var chips = document.querySelectorAll(".m4-state[data-fid]");
+      if (!chips.length || document.hidden) { return; }
+      fetch(M4_STATUS_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+        if (!all) { return; }
+        Array.prototype.forEach.call(document.querySelectorAll(".m4-state[data-fid]"), function (el) {
+          var s = all[el.getAttribute("data-fid")];
+          if (!s) { return; }
+          var st = String(s.state || "UNKNOWN").toUpperCase();
+          el.className = "m4-state " + st;
+          el.firstChild.nodeValue = st === "UNKNOWN" ? "STATUS NOT VERIFIED" : st;
+          el.querySelector(".when").textContent = s.updated_at ? "· updated " + new Date(s.updated_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (s.is_stale ? " (old)" : "") : "";
+        });
+      }).catch(function () {});
+    }
+    setInterval(m4Refresh, 30000);
+    document.addEventListener("visibilitychange", m4Refresh);
+
     // ---------- One Rasa message: text and optional buttons ----------
     // Bot messages wait in a queue and are typed out one character at a time, one message after another.
     // Send stays disabled until the last one has finished typing. Clicking a bubble finishes it at once.
@@ -628,6 +737,8 @@
     function renderMessage(m, done) {
       var finish = function () {
         if (m.image) { addRow("bot", '<img src="' + esc(m.image) + '" alt="" style="max-width:100%;border-radius:12px">'); }
+        var m4 = m4Payload(m);
+        if (m4) { addRow("bot", m4Html(m4)); setTimeout(m4Refresh, 300); }
         // A link to a module's website: {"open_url", "label", "auto"} (Socket.IO sends it as is, REST inside "custom.data")
         var link = m.custom ? (m.custom.data || m.custom) : (m.open_url ? m : null);
         if (link && link.open_url) { showLink(link); }

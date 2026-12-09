@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Where can I contact the property?",
+    "intent": "accommodation_info",
+    "intent_prediction": {
+      "name": "contact_staff",
+      "confidence": 0.9144381284713745
+    }
+  },
+  {
+    "text": "Which student groups are at Kampar?",
+    "intent": "club_search",
+    "intent_prediction": {
+      "name": "faculty_directory",
+      "confidence": 0.1972123682498932
+    }
+  },
+  {
+    "text": "I need the accommodation office number",
+    "intent": "contact_staff",
+    "intent_prediction": {
+      "name": "emergency",
+      "confidence": 0.5307421088218689
+    }
+  },
+  {
+    "text": "Please give me the contact for student activities",
+    "intent": "contact_staff",
+    "intent_prediction": {
+      "name": "event_info",
+      "confidence": 0.7348465323448181
+    }
+  },
+  {
+    "text": "Who can answer a hostel question?",
+    "intent": "contact_staff",
+    "intent_prediction": {
+      "name": "faq",
+      "confidence": 0.7334807515144348
+    }
+  },
+  {
+    "text": "How can I contact security right now?",
+    "intent": "emergency",
+    "intent_prediction": {
+      "name": "security_info",
+      "confidence": 0.9084629416465759
+    }
+  },
+  {
+    "text": "What is scheduled at Kampar campus?",
+    "intent": "event_info",
+    "intent_prediction": {
+      "name": "faculty_directory",
+      "confidence": 0.16545411944389343
+    }
+  },
+  {
+    "text": "Show the campus administration block",
+    "intent": "facility_search",
+    "intent_prediction": {
+      "name": "directions",
+      "confidence": 0.998172402381897
+    }
+  },
+  {
+    "text": "Can I enter the library at this moment?",
+    "intent": "facility_status",
+    "intent_prediction": {
+      "name": "nlu_fallback",
+      "confidence": 0.22351494431495667
+    }
+  },
+  {
+    "text": "I have a general campus question",
+    "intent": "faq",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.25516030192375183
+    }
+  },
+  {
+    "text": "Thanks, that was useful",
+    "intent": "smalltalk",
+    "intent_prediction": {
+      "name": "thanks",
+      "confidence": 0.9995235204696655
+    }
+  },
+  {
+    "text": "See you again",
+    "intent": "smalltalk",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9783416986465454
+    }
+  },
+  {
+    "text": "What is your role here?",
+    "intent": "smalltalk",
+    "intent_prediction": {
+      "name": "bot_identity",
+      "confidence": 0.6753263473510742
+    }
+  }
+]

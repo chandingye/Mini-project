@@ -1,0 +1,118 @@
+{
+  "accommodation_info": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.9523809523809523,
+    "support": 11,
+    "confused_with": {
+      "contact_staff": 1
+    }
+  },
+  "smalltalk": {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.8,
+    "support": 9,
+    "confused_with": {
+      "thanks": 1,
+      "goodbye": 1
+    }
+  },
+  "facility_status": {
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1-score": 0.9473684210526316,
+    "support": 10,
+    "confused_with": {
+      "nlu_fallback": 1
+    }
+  },
+  "faq": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1-score": 0.9,
+    "support": 10,
+    "confused_with": {
+      "goodbye": 1
+    }
+  },
+  "event_info": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1-score": 0.9,
+    "support": 10,
+    "confused_with": {
+      "faculty_directory": 1
+    }
+  },
+  "contact_staff": {
+    "precision": 0.875,
+    "recall": 0.7,
+    "f1-score": 0.7777777777777777,
+    "support": 10,
+    "confused_with": {
+      "faq": 1,
+      "event_info": 1
+    }
+  },
+  "facility_search": {
+    "precision": 1.0,
+    "recall": 0.9166666666666666,
+    "f1-score": 0.9565217391304348,
+    "support": 12,
+    "confused_with": {
+      "directions": 1
+    }
+  },
+  "faculty_directory": {
+    "precision": 0.7142857142857143,
+    "recall": 1.0,
+    "f1-score": 0.8333333333333333,
+    "support": 5,
+    "confused_with": {}
+  },
+  "directions": {
+    "precision": 0.9714285714285714,
+    "recall": 1.0,
+    "f1-score": 0.9855072463768115,
+    "support": 34,
+    "confused_with": {}
+  },
+  "club_search": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.9523809523809523,
+    "support": 11,
+    "confused_with": {
+      "faculty_directory": 1
+    }
+  },
+  "emergency": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1-score": 0.9,
+    "support": 10,
+    "confused_with": {
+      "security_info": 1
+    }
+  },
+  "micro avg": {
+    "precision": 0.9444444444444444,
+    "recall": 0.9015151515151515,
+    "f1-score": 0.9224806201550387,
+    "support": 132
+  },
+  "macro avg": {
+    "precision": 0.9327922077922078,
+    "recall": 0.8819559228650138,
+    "f1-score": 0.9004791293120813,
+    "support": 132
+  },
+  "weighted avg": {
+    "precision": 0.9496212121212121,
+    "recall": 0.9015151515151515,
+    "f1-score": 0.9208789155585494,
+    "support": 132
+  },
+  "accuracy": 0.9015151515151515
+}

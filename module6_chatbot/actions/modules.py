@@ -173,7 +173,98 @@ def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker, text: Option
                 types.append(str(item["custom"].get("type")))
     if not lines:
         return None
-    return {"reply": "\n".join(lines), "buttons": [], "link": site_link(cfg, msg.get("text", ""), types)}
+    base = re.sub(r"(https?://[^/]+).*", r"\1", url)
+    cards = [rich_card(item["custom"], base) for item in js if isinstance(item, dict) and isinstance(item.get("custom"), dict)]
+    cards = [c for c in cards if c]
+    intro = [str(item["text"]) for item in js if isinstance(item, dict) and item.get("text")]
+    return {"reply": "\n".join(lines), "buttons": [], "link": site_link(cfg, msg.get("text", ""), types),
+            "intro": "\n".join(intro), "cards": cards, "card_text": "\n".join(x for x in lines if x not in intro),
+            "status_url": base + "/api/status"}
+
+
+# ------------------------------------------------------------------ Module 4 cards with pictures, live status and links
+# The chat page (web/chat.html) draws these as cards: photo (with its source), the facility's status (refreshed from
+# Module 4's /api/status every 30 seconds), and buttons for Google Maps, directions, the virtual tour, event
+# registration and the official source. Pages that cannot draw them (the widget) show card_text instead.
+MAX_CARDS = 6
+
+
+def _abs(u: Any, base: Text) -> Text:
+    """A usable address: http(s) as it is, a Module 4 file ("/images/x.jpg") on the Module 4 server, else ""."""
+    u = str(u or "").strip()
+    if re.match(r"^https?://", u, re.I):
+        return u
+    if u and not re.match(r"^[a-z]+:", u, re.I):
+        return base + "/" + u.lstrip("/\\").replace("\\", "/")
+    return ""
+
+
+def _pick(d: Dict[Text, Any], base: Text, fields: List[Text], links: List[Text]) -> Dict[Text, Any]:
+    out = {k: d.get(k) for k in fields if d.get(k) not in (None, "")}
+    for k in links:
+        u = _abs(d.get(k), base)
+        if u:
+            out[k] = u
+    img = _abs(d.get("image_url") or d.get("photo_url"), base)
+    if img:
+        out["image"] = img
+        src = d.get("image_source_url") or d.get("photo_source")
+        if src and _abs(src, base):
+            out["image_source"] = _abs(src, base)
+        if d.get("image_credit"):
+            out["image_credit"] = "%s (%s)" % (d["image_credit"], d.get("image_license") or "see source")
+    return out
+
+
+def rich_card(c: Dict[Text, Any], base: Text) -> Optional[Dict[Text, Any]]:
+    t = c.get("type")
+    links = ["map_url", "directions_url", "virtual_tour_url", "source_url", "website", "reg_link", "external_url"]
+    if t == "facility_cards":
+        items = [_pick(f, base, ["facility_id", "name", "category", "location", "hours", "state", "note", "is_stale", "updated_at", "match_score"], links)
+                 for f in (c.get("cards") or [])[:MAX_CARDS]]
+    elif t == "faculty_cards":
+        items = [_pick(f, base, ["name", "campus", "building", "location", "room_labels"], links) for f in (c.get("items") or [])[:MAX_CARDS]]
+    elif t == "club_cards":
+        items = [_pick(k, base, ["name", "category", "campus", "description", "contact_email"], links) for k in (c.get("clubs") or [])[:MAX_CARDS]]
+    elif t == "event_cards":
+        items = [_pick(e, base, ["title", "organiser", "start_time", "venue", "description"], links) for e in (c.get("events") or [])[:MAX_CARDS]]
+    elif t == "accommodation_cards":
+        items = [_pick(a, base, ["name", "property", "room_type", "area", "campus", "distance_km", "amenities", "contact"], links)
+                 for a in (c.get("items") or [])[:MAX_CARDS]]
+    elif t == "faq_cards":
+        items = [_pick(f, base, ["question", "answer"], links) for f in (c.get("cards") or [])[:2]]
+    elif t == "contact_card":
+        items = [_pick(c, base, ["department", "phone", "email", "location", "office_hours", "is_emergency"], links)]
+    elif t == "directions_card":
+        d = _pick(c, base, ["from", "to", "travel_mode", "total_distance_m", "note"], links)
+        d["steps"] = [str(x) for x in (c.get("steps") or [])[:12]]
+        dest = c.get("destination_image") or {}
+        img = _abs(dest.get("image_url") or dest.get("photo_url") or c.get("image_url") or c.get("photo_url"), base)
+        if img:
+            d["image"] = img
+            src = dest.get("image_source_url") or c.get("image_source_url")
+            if src:
+                d["image_source"] = src
+        items = [d]
+    elif t == "module_link":
+        u = _abs(c.get("url"), base)
+        items = [{"name": c.get("label") or "Open", "url": u}] if u else []
+    else:
+        return None
+    items = [i for i in items if i]
+    return {"type": t, "items": items} if items else None
+
+
+def send_answer(dispatcher: CollectingDispatcher, answer: Dict[Text, Any]) -> None:
+    """Send a module's answer. Module 4 cards go as a custom message the chat page draws as cards."""
+    if answer.get("cards"):
+        dispatcher.utter_message(text=answer.get("intro") or answer["reply"], buttons=answer.get("buttons") or None)
+        dispatcher.utter_message(json_message={"data": {"m4": {"cards": answer["cards"], "text": answer.get("card_text") or "",
+                                                               "status_url": answer.get("status_url")}}})
+    else:
+        dispatcher.utter_message(text=answer["reply"], buttons=answer.get("buttons") or None)
+    if answer.get("link"):   # the chat page shows it as a button, or opens it at once when "auto" is true
+        dispatcher.utter_message(json_message={"data": answer["link"]})
 
 
 def ask_module(key: Text, cfg: Dict[Text, Any], tracker: Tracker, text: Optional[Text] = None) -> Optional[Dict[Text, Any]]:
@@ -227,9 +318,7 @@ class _ModuleAnswer:
                 other._no_reroute = True
                 return other.run(dispatcher, tracker, domain)
         if answer:
-            dispatcher.utter_message(text=answer["reply"], buttons=answer["buttons"] or None)
-            if answer.get("link"):   # the chat page shows it as a button, or opens it at once when "auto" is true
-                dispatcher.utter_message(json_message={"data": answer["link"]})
+            send_answer(dispatcher, answer)
         else:
             label = cfg.get("label") or self.module_key
             title = cfg.get("title") or "that topic"

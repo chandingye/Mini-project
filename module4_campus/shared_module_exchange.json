@@ -1,7 +1,50 @@
 {
   "version": "1.0",
   "module": "Campus Facilities & Student Life",
-  "timestamp": null,
-  "intent": "not_yet_generated",
-  "data": []
+  "timestamp": "2026-12-09T08:59:14.245Z",
+  "intent": "facility_status",
+  "data": [
+    {
+      "facility_id": "F01",
+      "name": "Library",
+      "category": "Academic & Learning",
+      "building": "Library Block (Block G)",
+      "location": "Library Block (Block G)",
+      "description": "The library occupies the first floor of the Library Block, with a cafeteria and an ATM on the lower ground floor. It offers bookable discussion rooms, a Reading Corner for small-group study, student computers with internet access, full Wi-Fi coverage, printing and photocopying, and free day-use lockers (borrow a key at the Circulation Desk).",
+      "hours": "Mon–Fri 8:00am–9:00pm · Sat–Sun 9:00am–5:00pm · Closed on public holidays. Reading Corner: daily 8:00am–11:00pm",
+      "photo_url": "images/facilities/F01.jpg",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Library%20UTAR%20Kampar",
+      "virtual_tour_url": "https://about.utar.edu.my/virtual-tour/utar-kampar-campus/#media-name=Main%20Library",
+      "source_url": "https://library.utar.edu.my/Opening-Hours.php",
+      "state": "UNKNOWN",
+      "note": "No verified status record is available.",
+      "updated_at": null,
+      "status_source_url": null,
+      "status_verified_at": null,
+      "is_stale": true,
+      "verified_at": null,
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Library%2C+Library+Block+%28Block+G%29%2C+Universiti+Tunku+Abdul+Rahman%2C+Kampar+Campus%2C+Perak%2C+Malaysia&travelmode=walking"
+    },
+    {
+      "facility_id": "F24",
+      "name": "Mary KUOK Pick Hoo Library",
+      "category": "Academic & Learning",
+      "building": "3A Floor, KB Block",
+      "location": "3A Floor, KB Block",
+      "description": "The Sungai Long campus library, with bookable discussion rooms, a Reading Corner, student computers, full Wi-Fi coverage, printing and photocopying, and day-use lockers (standard access code from the Circulation Desk).",
+      "hours": "Mon–Fri 8:00am–9:00pm · Sat–Sun 9:00am–5:00pm · Closed on public holidays. Reading Corner: daily 8:00am–11:00pm",
+      "photo_url": "images/facilities/F24.jpg",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Library%20KB%20Block%20UTAR%20Sungai%20Long",
+      "virtual_tour_url": "https://about.utar.edu.my/virtual-tour/utar-sungai-long-campus/#media-name=Mary%20KUOK%20Pick%20Hoo%20Library-Spot%201",
+      "source_url": "https://library.utar.edu.my/Opening-Hours.php",
+      "state": "UNKNOWN",
+      "note": "No verified status record is available.",
+      "updated_at": null,
+      "status_source_url": null,
+      "status_verified_at": null,
+      "is_stale": true,
+      "verified_at": null,
+      "directions_url": "https://www.google.com/maps/dir/?api=1&destination=Mary+KUOK+Pick+Hoo+Library%2C+3A+Floor%2C+KB+Block%2C+Universiti+Tunku+Abdul+Rahman%2C+Sungai+Long+Campus%2C+Selangor%2C+Malaysia&travelmode=walking"
+    }
+  ]
 }

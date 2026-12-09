@@ -1,0 +1,849 @@
+[
+  {
+    "text": "Directions please: from Faculty of Information and Communication Technology (FICT) to Engineering Workshop.",
+    "entities": [
+      {
+        "start": 24,
+        "end": 82,
+        "value": "Faculty of Information and Communication Technology (FICT)",
+        "entity": "from_place"
+      },
+      {
+        "start": 86,
+        "end": 106,
+        "value": "Engineering Workshop",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 86,
+        "end": 106,
+        "confidence_entity": 0.9997532963752747,
+        "value": "Engineering Workshop",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How do I reach Library if I am at Faculty of Science (FSc)?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 22,
+        "value": "Library",
+        "entity": "to_place"
+      },
+      {
+        "start": 34,
+        "end": 58,
+        "value": "Faculty of Science (FSc)",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 15,
+        "end": 22,
+        "confidence_entity": 0.983109176158905,
+        "value": "Library",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Can you open a walking route from Faculty of Science (FSc) to Faculty of Accountancy and Management (FAM)?",
+    "entities": [
+      {
+        "start": 34,
+        "end": 58,
+        "value": "Faculty of Science (FSc)",
+        "entity": "from_place"
+      },
+      {
+        "start": 62,
+        "end": 105,
+        "value": "Faculty of Accountancy and Management (FAM)",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I am starting at Faculty of Engineering and Green Technology (FEGT); how do I get to Sports Complex?",
+    "entities": [
+      {
+        "start": 17,
+        "end": 67,
+        "value": "Faculty of Engineering and Green Technology (FEGT)",
+        "entity": "from_place"
+      },
+      {
+        "start": 85,
+        "end": 99,
+        "value": "Sports Complex",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 85,
+        "end": 99,
+        "confidence_entity": 0.9823190569877625,
+        "value": "Sports Complex",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Directions please: from Faculty of Engineering and Green Technology (FEGT) to Faculty of Chinese Studies (FCS).",
+    "entities": [
+      {
+        "start": 24,
+        "end": 74,
+        "value": "Faculty of Engineering and Green Technology (FEGT)",
+        "entity": "from_place"
+      },
+      {
+        "start": 78,
+        "end": 110,
+        "value": "Faculty of Chinese Studies (FCS)",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "How do I reach Gymnasium if I am at Faculty of Arts and Social Science (FAS)?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 24,
+        "value": "Gymnasium",
+        "entity": "to_place"
+      },
+      {
+        "start": 36,
+        "end": 76,
+        "value": "Faculty of Arts and Social Science (FAS)",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 15,
+        "end": 24,
+        "confidence_entity": 0.9880542159080505,
+        "value": "Gymnasium",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Can you open a walking route from Faculty of Arts and Social Science (FAS) to Lee Kong Chian Faculty of Engineering and Science (LKCFES)?",
+    "entities": [
+      {
+        "start": 34,
+        "end": 74,
+        "value": "Faculty of Arts and Social Science (FAS)",
+        "entity": "from_place"
+      },
+      {
+        "start": 78,
+        "end": 136,
+        "value": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I am starting at Teh Hong Piow Faculty of Business and Finance; how do I get to Faculty of Information and Communication Technology (FICT)?",
+    "entities": [
+      {
+        "start": 17,
+        "end": 62,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "entity": "from_place"
+      },
+      {
+        "start": 80,
+        "end": 138,
+        "value": "Faculty of Information and Communication Technology (FICT)",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 17,
+        "end": 62,
+        "confidence_entity": 0.9992861151695251,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Directions please: from Teh Hong Piow Faculty of Business and Finance to M. Kandiah Faculty of Medicine and Health Science.",
+    "entities": [
+      {
+        "start": 24,
+        "end": 69,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "entity": "from_place"
+      },
+      {
+        "start": 73,
+        "end": 122,
+        "value": "M. Kandiah Faculty of Medicine and Health Science",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 24,
+        "end": 69,
+        "confidence_entity": 0.9988012313842773,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 73,
+        "end": 74,
+        "confidence_entity": 0.9257316589355469,
+        "value": "M",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "from_place",
+        "start": 76,
+        "end": 122,
+        "confidence_entity": 0.6162021160125732,
+        "value": "Kandiah Faculty of Medicine and Health Science",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "How do I reach Faculty of Science (FSc) if I am at Student Pavilion I?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 39,
+        "value": "Faculty of Science (FSc)",
+        "entity": "to_place"
+      },
+      {
+        "start": 51,
+        "end": 69,
+        "value": "Student Pavilion I",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 51,
+        "end": 69,
+        "confidence_entity": 0.8579875826835632,
+        "value": "Student Pavilion I",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Can you open a walking route from Student Pavilion I to KA Block?",
+    "entities": [
+      {
+        "start": 34,
+        "end": 52,
+        "value": "Student Pavilion I",
+        "entity": "from_place"
+      },
+      {
+        "start": 56,
+        "end": 64,
+        "value": "KA Block",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 34,
+        "end": 52,
+        "confidence_entity": 0.8,
+        "value": "Student Pavilion I",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 56,
+        "end": 64,
+        "confidence_entity": 0.9787660241127014,
+        "value": "KA Block",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I am starting at Block B / Learning Complex I; how do I get to Faculty of Engineering and Green Technology (FEGT)?",
+    "entities": [
+      {
+        "start": 17,
+        "end": 45,
+        "value": "Block B / Learning Complex I",
+        "entity": "from_place"
+      },
+      {
+        "start": 63,
+        "end": 113,
+        "value": "Faculty of Engineering and Green Technology (FEGT)",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 17,
+        "end": 24,
+        "confidence_entity": 0.9995083808898926,
+        "value": "Block B",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 27,
+        "end": 45,
+        "confidence_entity": 0.9163612127304077,
+        "value": "Learning Complex I",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "How do I reach Faculty of Arts and Social Science (FAS) if I am at Heritage Hall?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 55,
+        "value": "Faculty of Arts and Social Science (FAS)",
+        "entity": "to_place"
+      },
+      {
+        "start": 67,
+        "end": 80,
+        "value": "Heritage Hall",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 67,
+        "end": 80,
+        "confidence_entity": 0.9988425970077515,
+        "value": "Heritage Hall",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I am starting at Engineering Workshop; how do I get to Teh Hong Piow Faculty of Business and Finance?",
+    "entities": [
+      {
+        "start": 17,
+        "end": 37,
+        "value": "Engineering Workshop",
+        "entity": "from_place"
+      },
+      {
+        "start": 55,
+        "end": 100,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 17,
+        "end": 37,
+        "confidence_entity": 0.9411744475364685,
+        "value": "Engineering Workshop",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 55,
+        "end": 100,
+        "confidence_entity": 0.9659821391105652,
+        "value": "Teh Hong Piow Faculty of Business and Finance",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Directions please: from Engineering Workshop to Gym Room C108 / Gymnasium.",
+    "entities": [
+      {
+        "start": 24,
+        "end": 44,
+        "value": "Engineering Workshop",
+        "entity": "from_place"
+      },
+      {
+        "start": 48,
+        "end": 73,
+        "value": "Gym Room C108 / Gymnasium",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 24,
+        "end": 44,
+        "confidence_entity": 0.8864664435386658,
+        "value": "Engineering Workshop",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 48,
+        "end": 51,
+        "confidence_entity": 0.8985124826431274,
+        "value": "Gymnasium",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "from_place",
+        "start": 52,
+        "end": 61,
+        "confidence_entity": 0.79,
+        "value": "Room C108",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "from_place",
+        "start": 64,
+        "end": 73,
+        "confidence_entity": 0.9814020991325378,
+        "value": "Gymnasium",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How do I reach Student Pavilion I if I am at Faculty of Accountancy and Management (FAM)?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 33,
+        "value": "Student Pavilion I",
+        "entity": "to_place"
+      },
+      {
+        "start": 45,
+        "end": 88,
+        "value": "Faculty of Accountancy and Management (FAM)",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 15,
+        "end": 33,
+        "confidence_entity": 0.9983363747596741,
+        "value": "Student Pavilion I",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Can you open a walking route from Faculty of Accountancy and Management (FAM) to Main Gate?",
+    "entities": [
+      {
+        "start": 34,
+        "end": 77,
+        "value": "Faculty of Accountancy and Management (FAM)",
+        "entity": "from_place"
+      },
+      {
+        "start": 81,
+        "end": 90,
+        "value": "Main Gate",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 81,
+        "end": 90,
+        "confidence_entity": 0.9738043546676636,
+        "value": "Main Gate",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I am starting at Faculty of Chinese Studies (FCS); how do I get to Block B / Learning Complex I?",
+    "entities": [
+      {
+        "start": 17,
+        "end": 49,
+        "value": "Faculty of Chinese Studies (FCS)",
+        "entity": "from_place"
+      },
+      {
+        "start": 67,
+        "end": 95,
+        "value": "Block B / Learning Complex I",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 67,
+        "end": 74,
+        "confidence_entity": 0.8906444907188416,
+        "value": "Block B",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "to_place",
+        "start": 77,
+        "end": 95,
+        "confidence_entity": 0.9988996982574463,
+        "value": "Learning Complex I",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Directions please: from Faculty of Chinese Studies (FCS) to Cafeteria / Library Block.",
+    "entities": [
+      {
+        "start": 24,
+        "end": 56,
+        "value": "Faculty of Chinese Studies (FCS)",
+        "entity": "from_place"
+      },
+      {
+        "start": 60,
+        "end": 85,
+        "value": "Cafeteria / Library Block",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 60,
+        "end": 69,
+        "confidence_entity": 0.69,
+        "value": "Cafeteria",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "to_place",
+        "start": 72,
+        "end": 85,
+        "confidence_entity": 0.5063807368278503,
+        "value": "Library",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How do I reach Heritage Hall if I am at Lee Kong Chian Faculty of Engineering and Science (LKCFES)?",
+    "entities": [
+      {
+        "start": 15,
+        "end": 28,
+        "value": "Heritage Hall",
+        "entity": "to_place"
+      },
+      {
+        "start": 40,
+        "end": 98,
+        "value": "Lee Kong Chian Faculty of Engineering and Science (LKCFES)",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 15,
+        "end": 28,
+        "confidence_entity": 0.9712990522384644,
+        "value": "Heritage Hall",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How can I reach the DSA office from the main gate?",
+    "entities": [
+      {
+        "start": 16,
+        "end": 30,
+        "value": "the DSA office",
+        "entity": "to_place"
+      },
+      {
+        "start": 36,
+        "end": 49,
+        "value": "the main gate",
+        "entity": "from_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 16,
+        "end": 19,
+        "confidence_entity": 0.9324633479118347,
+        "value": "the",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "to_place",
+        "start": 24,
+        "end": 30,
+        "confidence_entity": 0.514227032661438,
+        "value": "office",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "to_place",
+        "start": 36,
+        "end": 44,
+        "confidence_entity": 0.9118821620941162,
+        "value": "the main",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Give a walking route to the Faculty of Science",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 28,
+        "end": 46,
+        "confidence_entity": 0.9929239749908447,
+        "value": "Faculty of Science",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I need directions to the engineering workshop",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 25,
+        "end": 45,
+        "confidence_entity": 0.8242276906967163,
+        "value": "Engineering Workshop",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Guide me from the library to FICT",
+    "entities": [
+      {
+        "start": 14,
+        "end": 25,
+        "value": "the library",
+        "entity": "from_place"
+      },
+      {
+        "start": 29,
+        "end": 33,
+        "value": "FICT",
+        "entity": "to_place"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 18,
+        "end": 25,
+        "confidence_entity": 0.9873671531677246,
+        "value": "Library",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How to reach the administration block on foot?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 13,
+        "end": 45,
+        "confidence_entity": 0.4447489380836487,
+        "value": "the administration block on foot",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Show me a route to room C113",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 19,
+        "end": 28,
+        "confidence_entity": 0.9613829255104065,
+        "value": "Room C113",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "How can I walk to the sports complex?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "to_place",
+        "start": 18,
+        "end": 36,
+        "confidence_entity": 0.8439471125602722,
+        "value": "the sports complex",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Where can I find room C108?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 17,
+        "end": 26,
+        "confidence_entity": 0.7215288877487183,
+        "value": "room C108",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Show the campus administration block",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "from_place",
+        "start": 5,
+        "end": 8,
+        "confidence_entity": 0.733845591545105,
+        "value": "the",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "from_place",
+        "start": 16,
+        "end": 36,
+        "confidence_entity": 0.999077320098877,
+        "value": "administration block",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

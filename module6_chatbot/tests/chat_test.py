@@ -19,6 +19,8 @@ def say(sender, text):
             if m.get("text"):
                 out.append(m["text"])
             data = (m.get("custom") or {}).get("data") or {}
+            if (data.get("m4") or {}).get("text"):   # Module 4 cards (the chat page draws them as cards)
+                out.append(data["m4"]["text"])
             if data.get("open_url"):   # a Module 3 page the chat page opens
                 out.append("[opens " + data["open_url"] + "]")
         return " ".join(out)

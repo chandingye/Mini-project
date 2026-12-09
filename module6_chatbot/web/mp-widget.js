@@ -180,6 +180,7 @@
     if (m.text) { add("bot", fmt(m.text)); }
     var b = (m.buttons && m.buttons.length) ? m.buttons : (m.quick_replies || []);
     var link = (m.custom && (m.custom.data || m.custom)) || m.data || (m.open_url ? m : null);
+    if (link && link.m4 && link.m4.text) { add("bot", fmt(link.m4.text)); }   // Module 4 cards as text (the full chat page draws them as cards)
     var html = b.map(function (x) { return '<button class="b" type="button" data-p="' + esc(x.payload) + '">' + esc(x.title) + "</button>"; }).join("");
     if (link && link.open_url) {
       html += '<a class="b go" href="' + esc(link.open_url) + '" target="_blank" rel="noopener noreferrer">' + esc(link.label || "Open the page") + " ↗</a>";

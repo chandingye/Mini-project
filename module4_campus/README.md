@@ -2,6 +2,16 @@
 
 V2.4 uses a locally trained **Rasa Open Source NLU model**. The chatbot does not require a hosted language-model API key.
 
+> **Where students ask questions.** Module 4 has no chat page of its own any more. Every campus question is asked in
+> the team chatbot, **MP Chatbot** (Module 6, `http://localhost:8006/chat.html`). It forwards the question to this
+> server's `POST /api/chat` (and uses `GET /api/match`), so the Rasa NLU model on port 5005 and all the answers below
+> still come from Module 4. MP Chatbot shows Module 4's cards with photos, live facility status (refreshed from
+> `GET /api/status`, which allows reads from other ports) and link buttons (Google Maps, directions, virtual tour,
+> event registration, official source). The "Ask" buttons on the Student Life page send their question to MP Chatbot.
+> Module 4's own pages are: `/student-life.html` (facilities, hostels, clubs, international support, FAQ, and in its top
+> bar sign in / create account and announcements, from `public/account.js`) and `/admin.html` (staff status). `/` opens
+> the Student Life page.
+
 ## 1. Main features
 
 | Feature | Implementation |
@@ -15,7 +25,7 @@ V2.4 uses a locally trained **Rasa Open Source NLU model**. The chatbot does not
 | External navigation | Google Maps walking route; driving for different campuses |
 | Automatic pictures | Server-side Wikimedia Commons search with source, creator and licence metadata |
 | Price requests | Redirect to Module 3 using `MODULE3_URL`; no price amounts are returned |
-| Chat identity and branding | Mooncell logo, assistant avatar and background watermark |
+| Questions and answers | Asked in MP Chatbot (Module 6), answered by this server's `/api/chat` |
 | Announcements | One announcement button in the top navigation |
 
 Rasa classifies and extracts entities. Node.js remains the controlled action/execution layer: it performs SQL lookups, checks place mappings, creates map URLs and searches for images. The NLU model never writes or executes SQL.
@@ -104,7 +114,7 @@ npm test
 npm start
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000` (it opens the Student Life page, which also has sign in / create account and announcements in its top bar), and ask questions in MP Chatbot (`http://localhost:8006/chat.html`, see `module6_chatbot/README_RASA.txt`).
 
 Check Rasa connection at `http://localhost:3000/api/ai/status` and database connection at `http://localhost:3000/api/health`.
 
