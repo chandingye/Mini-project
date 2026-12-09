@@ -223,15 +223,16 @@
 
 <script>
 (function () {
-  var D = null, campus = "Kampar", tab = "facilities", filter = { facilities: "All", clubs: "All" }, query = { facilities: "", clubs: "" };
+  var D = null, campus = null, tab = "facilities", filter = { facilities: "All", clubs: "All" }, query = { facilities: "", clubs: "" };
   var view = document.getElementById("view");
   var ICON = { "Academic & Learning": "📚", "Administration": "🏢", "Campus Landmarks": "📍", "Food & Dining": "🍜", "Sports & Recreation": "🏸", "Student Services": "🧑‍🎓" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function link(url, text, cls) { return url ? '<a class="btn sm ' + (cls || "") + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + " ↗</a>" : ""; }
-  function inCampus(x) { return campus === "both" || x.campus === campus; }
+  function isBoth() { return !campus || campus === "both"; }
+  function inCampus(x) { return isBoth() || x.campus === campus; }
   function photo(p) { return !p ? "" : (/^https?:/i.test(p) ? p : "/" + String(p).replace(/^\/+/, "")); }
-  function campusTag(c) { return campus === "both" ? '<span class="tag campus-tag">' + esc(c) + "</span>" : ""; }
+  function campusTag(c) { return isBoth() ? '<span class="tag campus-tag">' + esc(c) + "</span>" : ""; }
   function askBtn(q) { return '<button class="btn sm" type="button" data-ask="' + esc(q) + '">Ask</button>'; }
 
   // ---------- theme (shared with the chat page) ----------
@@ -252,7 +253,7 @@
       var on = campus === c.name || campus === "both";
       var bg = CAMPUS_PHOTO[c.name] ? '<div class="bg" aria-hidden="true" style="--img:url(\'' + CAMPUS_PHOTO[c.name] + '\')"></div>' : "";
       return '<div class="campus' + (on ? " on" : "") + '" role="button" tabindex="0" data-pick="' + esc(c.name) + '">' + bg +
-        '<span class="pick">' + (campus === c.name ? "Showing" : "Show this campus →") + "</span>" +
+        '<span class="pick">' + (campus === c.name ? "Showing · hide ✕" : "Show this campus →") + "</span>" +
         "<h2>" + esc(c.name) + " Campus</h2><div class=\"where\">" + (c.name === "Kampar" ? "Kampar, Perak" : "Bandar Sungai Long, Selangor") + "</div>" +
         '<div class="stats"><div><b>' + c.facilities + "</b><span>facilities</span></div><div><b>" + c.hostels + "</b><span>hostels &amp; condos</span></div><div><b>" + c.clubs + "</b><span>clubs</span></div></div>" +
         '<div class="acts">' + link(c.tour, "360° virtual campus tour", "primary") + "</div></div>";
@@ -260,7 +261,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#seg button"), function (b) { b.classList.toggle("on", b.getAttribute("data-campus") === campus); });
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === tab); });
   }
-  function setCampus(c) { campus = c; filter.facilities = "All"; drawCampuses(); draw(); }
+  function setCampus(c) { campus = (campus === c ? null : c); filter.facilities = "All"; drawCampuses(); draw(); }
   document.getElementById("campuses").addEventListener("click", function (e) {
     if (e.target.closest("a")) { return; }
     var c = e.target.closest("[data-pick]"); if (c) { setCampus(c.getAttribute("data-pick")); }
@@ -284,6 +285,7 @@
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
 
   function facilitiesView() {
+    if (!campus) { return '<div class="empty">Choose Kampar or Sungai Long above to see that campus\u2019s facilities.</div>'; }
     var list = D.facilities.filter(inCampus);
     var cats = uniq(list.map(function (f) { return f.category; }));
     var q = query.facilities.toLowerCase();
@@ -305,7 +307,7 @@
 
   function housingView() {
     var list = D.accommodation.filter(inCampus);
-    return '<div class="note">🏠 ' + list.length + " places to stay near " + (campus === "both" ? "both campuses" : "the " + esc(campus) + " campus") +
+    return '<div class="note">🏠 ' + list.length + " places to stay near " + (isBoth() ? "both campuses" : "the " + esc(campus) + " campus") +
       ", nearest first. Rent is not shown here: please confirm vacancy and the current rent with the provider. Fees and costs of study are in Module 3.</div>" +
       (list.length ? '<div class="grid">' + list.map(function (a) {
         return '<article class="card" data-open="a|' + esc(a.campus + "|" + a.property) + '" tabindex="0" role="button" aria-label="Show details: ' + esc(a.property) + '"><div class="body"><div class="tags"><span class="tag">' + esc(a.type || "Accommodation") + "</span>" + campusTag(a.campus) +
@@ -360,10 +362,10 @@
         (f.source ? '\n<a href="' + esc(f.source) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' : "") + "</div></details>";
     }).join("");
   }
-  function faqInCampus(f) { var m = /^\[([^\]]+)\]/.exec(f.question); return campus === "both" || !m || m[1] === campus; }
+  function faqInCampus(f) { var m = /^\[([^\]]+)\]/.exec(f.question); return isBoth() || !m || m[1] === campus; }
 
   function intlView() {
-    var contacts = D.contacts.filter(function (c) { return c.type === "International" && (campus === "both" || c.name.indexOf(campus) >= 0); });
+    var contacts = D.contacts.filter(function (c) { return c.type === "International" && (isBoth() || c.name.indexOf(campus) >= 0); });
     var faqs = D.faqs.filter(function (f) { return f.category === "International Students" && faqInCampus(f); });
     var clubs = D.clubs.filter(function (k) { return inCampus(k) && /international|exchange|culture|cultural|language|friendship/i.test(k.name); });
     return '<div class="note">🌏 International students: the Division of International Student Services (DISS) helps with visas and student passes, arrival, insurance and settling in. Contact them directly for anything about your application.</div>' +
@@ -375,7 +377,7 @@
   }
 
   function faqView() {
-    var sos = D.contacts.filter(function (c) { return c.type === "Safety & Emergency" && (campus === "both" || c.name.indexOf(campus === "Kampar" ? "Sungai Long" : "Kampar") < 0); });
+    var sos = D.contacts.filter(function (c) { return c.type === "Safety & Emergency" && (isBoth() || c.name.indexOf(campus === "Kampar" ? "Sungai Long" : "Kampar") < 0); });
     var faqs = D.faqs.filter(faqInCampus);
     var cats = uniq(faqs.map(function (f) { return f.category; }));
     return '<h2 class="section-title" style="margin-top:0">🚨 Emergency and safety contacts</h2><div class="two">' + sos.map(function (c) { return contactCard(c, true); }).join("") + "</div>" +
