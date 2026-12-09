@@ -12,6 +12,7 @@ nlu:
       - Where can I contact the property?
       - Show me available accommodation types
       - Tell me about rooms near UTAR Kampar
+      - Hostels near Sungai Long campus
   - intent: club_search
     examples: |
       - Find a computer-related society
@@ -24,6 +25,7 @@ nlu:
       - Are there sports clubs?
       - Find a club related to agriculture
       - What student societies can I explore?
+      - What clubs are at Sungai Long?
   - intent: contact_staff
     examples: |
       - I need the accommodation office number
@@ -108,6 +110,8 @@ nlu:
       - Where can I find room C108?
       - Show the campus administration block
       - Where is the engineering workshop located?
+      - Show me all facilities in Kampar
+      - What facilities are in sg long?
   - intent: facility_status
     examples: |
       - Can I enter the library at this moment?
@@ -143,4 +147,10 @@ nlu:
       - What is your role here?
       - Hello, can you hear me?
       - How are you feeling?
-      - Bye for now
+  - intent: faculty_directory
+    examples: |
+      - List the faculties at Kampar
+      - Which faculties does Sungai Long have?
+      - Show me all faculty names
+      - What faculties are there in sg long?
+      - Faculty directory for both campuses

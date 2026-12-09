@@ -17,6 +17,16 @@ nlu:
       - Does the accommodation have a washing machine?
       - Show me the official accommodation listing
       - Tell me about student housing near Kampar
+      - Which hostels are near Sungai Long campus?
+      - Show me accommodation near Sungai Long
+      - Hostels near sg long
+      - List all hostels near Kampar
+      - Are there condos near the Sungai Long campus?
+      - Where can I stay near UTAR Sungai Long?
+      - Show me all accommodation options
+      - What rooms are available near Kampar campus?
+      - Find a hostel close to campus
+      - Give me the list of student housing in Sungai Long
   - intent: bot_identity
     examples: |
       - Who are you?
@@ -51,6 +61,16 @@ nlu:
       - Show me the clubs related to agriculture
       - Find a club for arts and culture
       - Which club should I join for my course?
+      - Show me all clubs
+      - What clubs are there at Sungai Long?
+      - List the clubs at Kampar
+      - Show me every student society
+      - Are there sports clubs at Sungai Long campus?
+      - Which clubs can I join in sg long?
+      - Give me the list of clubs
+      - What societies does UTAR Sungai Long have?
+      - Find a music club at Kampar
+      - Are there volunteering clubs?
   - intent: contact_staff
     examples: |
       - Who should I contact about a broken air conditioner?
@@ -68,6 +88,11 @@ nlu:
       - I want to report a broken facility
       - How can I contact international student services?
       - Please connect me with campus support
+      - Who do I contact at Sungai Long campus?
+      - Give me the phone number of the Kampar DSA
+      - My hostel air-conditioner is broken, who should I contact?
+      - Who handles complaints at Sungai Long?
+      - Email of the student affairs office in sg long
   - intent: directions
     examples: |
       - How do I get from [Library](from_place) to [Faculty of Science (FSc)](to_place)?
@@ -229,6 +254,9 @@ nlu:
       - Give me a walking route to [room B105](to_place)
       - How to go to [the sports complex](to_place) from [the library](from_place)?
       - Where should I walk to reach the [Faculty of Business](to_place)?
+      - How do I walk from the library to the cafeteria at Sungai Long?
+      - Directions from the main gate to the library in Sungai Long
+      - How to get from KA Block to the library at sg long
   - intent: emergency
     examples: |
       - I have an emergency on campus
@@ -246,6 +274,8 @@ nlu:
       - There is an accident on campus
       - Who do I call for emergency assistance?
       - I need immediate campus safety support
+      - Emergency at Sungai Long campus
+      - I need urgent help at Kampar campus
   - intent: event_info
     examples: |
       - What events are coming up on campus?
@@ -263,6 +293,14 @@ nlu:
       - Is there a student event this month?
       - What is the next event on campus?
       - Give me the official event links
+      - What events are happening at Sungai Long?
+      - Show me events at Kampar campus this month
+      - Any events in sg long this week?
+      - List all upcoming events
+      - What activities are there at Sungai Long campus?
+      - Are there talks or workshops at Kampar?
+      - Show me every campus event
+      - What is on at UTAR Sungai Long?
   - intent: facility_search
     examples: |
       - Where is the Faculty of ICT?
@@ -280,6 +318,21 @@ nlu:
       - Find the cafeteria near the library
       - Where is the Faculty of Business and Finance?
       - Tell me where the reading corner is
+      - Show me all facilities in Sungai Long
+      - What facilities are there at Sungai Long campus?
+      - List the facilities at Kampar campus
+      - Show me every facility on campus
+      - What facilities does the Sungai Long campus have?
+      - facilities in sg long
+      - Show all campus facilities in Kampar
+      - Which facilities are available at Sungai Long?
+      - Where is the library at Sungai Long campus?
+      - Find a study area in Sungai Long
+      - Where is the cafeteria in Kampar?
+      - Is there a gym at Sungai Long campus?
+      - Show me the sports facilities in Kampar
+      - Find a computer lab at Sungai Long
+      - list all facilities
   - intent: facility_status
     examples: |
       - Is the library open now?
@@ -297,6 +350,14 @@ nlu:
       - Can I use the sports facilities right now?
       - Has the library status been updated recently?
       - Is the facility still open?
+      - Is the Sungai Long library open now?
+      - Is the gym at Sungai Long open today?
+      - Is the Kampar sports complex open right now?
+      - Check the status of the Sungai Long cafeteria
+      - Is the study area in Kampar closed today?
+      - Is the swimming pool open now?
+      - Which facilities are under maintenance?
+      - Is the library at sg long open?
   - intent: faculty_directory
     examples: |
       - List all faculties at Kampar
@@ -314,6 +375,12 @@ nlu:
       - Display the faculty directory for Kampar
       - What faculties are there in UTAR Kampar?
       - List every faculty in the campus directory
+      - What faculties are at Kampar campus?
+      - Which faculties are in Sungai Long?
+      - Show me the faculties in sg long
+      - List the faculty names for both campuses
+      - Which faculty teaches accounting?
+      - Where are the engineering faculties?
   - intent: faq
     examples: |
       - What are the hostel rules?
@@ -331,6 +398,9 @@ nlu:
       - Can students use the reading corner?
       - Where can I find official campus information?
       - Please answer a common campus question
+      - What are the hostel rules at Sungai Long?
+      - What are the visitor rules on campus?
+      - Campus FAQ for Sungai Long students
   - intent: goodbye
     examples: |
       - Bye
@@ -383,6 +453,8 @@ nlu:
       - Can I check the room rental price?
       - How much is the hostel per month?
       - Where can I find the official fee list?
+      - How much is the hostel rent near Sungai Long?
+      - What are the tuition fees at Sungai Long?
   - intent: security_info
     examples: |
       - How can I contact campus security?
@@ -399,6 +471,9 @@ nlu:
       - I want information about campus security
       - How do I report suspicious activity?
       - Where is the campus guard post?
+      - Is the Sungai Long campus safe at night?
+      - Security office number at Kampar
+      - Who are the guards at sg long?
   - intent: smalltalk
     examples: |
       - Hi
@@ -412,8 +487,6 @@ nlu:
       - Are you okay?
       - How is your day going?
       - What are you doing?
-      - Who are you?
-      - What can you help me with?
       - Thanks for helping me
       - Goodbye, see you later
   - intent: thanks
