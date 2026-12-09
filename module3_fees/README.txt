@@ -16,32 +16,21 @@ and the footer tells you which source was used.
 
 Pages (Prototype 3 and 4)
 -------------------
-http://127.0.0.1:5000/         Student page with five tabs:
-                               Chat (a chatbot for fees, scholarships and financial aid; it can also
-                               work out your total cost from what you tell it),
+http://127.0.0.1:5000/         Student page with four tabs:
                                Estimate cost (scholarship ranking, Study Grant, total cost),
                                Tuition fees (filter by level, faculty / category, campus, local or
                                international; 136 programmes: Foundation, undergraduate grouped
                                by faculty, postgraduate grouped by type of study),
                                Scholarships (all rules, filter by qualification),
-                               Financial aid (Study Grant, needs-based aid, and a small question box)
+                               Financial aid (Study Grant, needs-based aid)
+http://127.0.0.1:5000/chat     Opens the team chatbot (MP Chatbot, Module 6) at http://localhost:8006/chat.html.
+                               Module 3's questions and the step-by-step cost estimate are answered there
+                               (module6_chatbot/actions/module3.py and estimate_chat.py), using this server's
+                               /api/data and /api/module3/estimate. Change the address with MP_CHATBOT_URL.
 http://127.0.0.1:5000/admin    Admin page: add, edit and delete programmes and scholarship rules;
                                download all data as module3_data.json; load a JSON file into MySQL
 
-AI chatbot (Claude)
--------------------
-Questions typed in the Chat tab are answered by Claude, using the programmes and scholarships
-in MySQL (read fresh on every question, so changes made on /admin show up straight away).
-1. Get an API key at https://platform.claude.com  (Settings > API keys).
-2. Before starting the server, set it in the same terminal:
-      PowerShell:  $env:ANTHROPIC_API_KEY = "sk-ant-..."
-      cmd:         set ANTHROPIC_API_KEY=sk-ant-...
-3. python app.py
-Without a key (or without internet) the Chat tab falls back to the built-in rule-based assistant.
-The buttons under the chat still use the built-in step-by-step cost estimate.
-Model: claude-opus-5-5 (change with the CHAT_MODEL environment variable).
-
-Other URLs: /api/chat (POST, AI answers), /api/data (JSON), /api/export (JSON download), /api/import (POST a file).
+Other URLs: /api/data (JSON), /api/export (JSON download), /api/import (POST a file).
 The admin page has no login because it is only meant to run on the local computer.
 
 Using Module 3 from another interface (for the team)

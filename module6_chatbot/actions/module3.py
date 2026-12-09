@@ -6,7 +6,8 @@ Module 3 is connected "deeply" (its own actions), the other modules use the shar
 
 The chatbot answers short questions itself. For the things Module 3's website does better, it sends the student
 there (the chat page opens the link):
-    "estimate my cost ..."           -> SITE_URL/estimate      always opened, programme / type / qualification filled in
+    "estimate my cost ..."           -> worked out in the chat (actions/estimate_chat.py), with a button to the same
+                                        estimate on SITE_URL/estimate
     "show me ALL the fees"           -> SITE_URL/fees          opened when the student asks for the full list
     "list every scholarship ..."     -> SITE_URL/scholarships  opened when asked for the full list, else a button
 The link is sent as a custom message {"data": {"open_url", "label", "auto"}} that web/chat.html understands."""
@@ -19,7 +20,7 @@ from rasa_sdk.events import SlotSet
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.types import DomainDict
 
-from actions import m3, route
+from actions import estimate_chat, m3, route
 
 RESULT_MAX = {"SPM": 10, "STPM": 5, "A-Level": 4, "UEC": 10, "Foundation/Diploma": 4}
 FORM_SLOTS = ["programme", "student_type", "qualification", "result", "income"]
@@ -99,6 +100,14 @@ def fee_lines(p: Dict[Text, Any], stype) -> List[Text]:
     if stype != "Local":
         lines.append("- International students: %s" % ((m3.fmt_fee(intl, p.get("intlCurrency") or "RM") + m3.sst_tag(p)) if intl is not None else "not available"))
     lines.append("- Duration: %s year(s) | Campus: %s | Intakes: %s" % (p.get("durationYears"), " / ".join(p.get("campus") or []), ", ".join(p.get("intakes") or [])))
+    # per year and per long trimester (UTAR has two long trimesters and one short one a year)
+    years = p.get("durationYears")
+    amount = local if stype != "International" else intl
+    if amount is not None and years:
+        cur = "RM" if stype != "International" else (p.get("intlCurrency") or "RM")
+        lines.append("- About %s %s a year, or %s %s per long trimester%s" % (
+            cur, "{:,.0f}".format(amount / years), cur, "{:,.0f}".format(amount / years * 2 / 5),
+            "" if stype in ("Local", "International") else " (Malaysian fee)"))
     return lines
 
 
@@ -113,6 +122,9 @@ class ActionProgrammeFee(Action):
         return "action_programme_fee"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         moved = route.reroute(self, "fee", dispatcher, tracker, domain)
         if moved is not None:
             return moved
@@ -170,10 +182,9 @@ class ActionProgrammeFee(Action):
                     others.append(o)
             others = others[:4]
             lines.append("I also found: " + "; ".join(o["name"] for o in others) + ". Tell me if you meant one of these.")
-        lines.append("Say \"estimate my cost\" and I will open the cost estimator for this programme.")
-        dispatcher.utter_message(text="\n".join(lines))
-        open_page(dispatcher, "estimate", "Estimate my cost for this programme", programme=p["programmeId"],
-                  type=stype or "")
+        lines.append("I can also work out what you would pay after scholarships here in the chat.")
+        start = "start:" + p["programmeId"] + (":" + stype if stype else "")
+        dispatcher.utter_message(text="\n".join(lines), buttons=[estimate_chat.button("Estimate my cost for this programme", start)])
         in_form = (tracker.active_loop or {}).get("name") == "estimate_form"
         return [SlotSet("pending_intent", "none")] + ([] if in_form else [SlotSet("programme", p["programmeId"])])
 
@@ -209,7 +220,7 @@ def scholarship_details(dispatcher: CollectingDispatcher, tracker: Tracker, data
     src = (first.get("source") or {}).get("url")
     if src:
         lines.append("- Official page: " + src)
-    lines.append("Say \"estimate my cost\" and the cost estimator will check this rule against your results.")
+    lines.append("Say \"estimate my cost\" and I will check this rule against your results.")
     dispatcher.utter_message(text="\n".join(lines))
     return True
 
@@ -219,6 +230,9 @@ class ActionListScholarships(Action):
         return "action_list_scholarships"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         moved = route.reroute(self, "scholarship", dispatcher, tracker, domain)
         if moved is not None:
             return moved
@@ -245,7 +259,7 @@ class ActionListScholarships(Action):
             lines.append("- %s: %s%s" % (r["name"], award, "" if r.get("autoAwarded") else " (apply)"))
         if len(picked) > 8:
             lines.append("...and %d more. Say your qualification, for example \"scholarships for STPM\", to narrow it down." % (len(picked) - 8))
-        lines.append("Say \"estimate my cost\" and the cost estimator will rank them for your results and work out your total.")
+        lines.append("Say \"estimate my cost\" and I will rank them for your results and work out your total.")
         full = bool(WANTS_FULL.search(tracker.latest_message.get("text", "")))
         if full:
             lines.append("I am opening the full scholarship list on the Module 3 website%s." % (" (filtered to %s)" % qual if qual and qual != "Bachelor's degree" else ""))
@@ -260,6 +274,9 @@ class ActionFinancialAid(Action):
         return "action_financial_aid"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         moved = route.reroute(self, "aid", dispatcher, tracker, domain)
         if moved is not None:
             return moved
@@ -268,6 +285,20 @@ class ActionFinancialAid(Action):
             return no_data(dispatcher)
         if scholarship_details(dispatcher, tracker, data):
             return []
+        text = tracker.latest_message.get("text", "")
+        # needs-based help ("I cannot afford it", "B40", "low income"): the aid UTAR gives by application
+        if re.search(r"\b(needs?|afford|poor|b40|low income|hardship|care|orphan|single[- ]parent|bursary)\b", text, re.I) and \
+                not re.search(r"\bfees?\b", text, re.I):
+            needy = [r for r in data["scholarships"] if r.get("awardType") == "varies" and not r.get("autoAwarded")
+                     and not re.search(r"details are not published|external sponsor", (r.get("conditions") or "") + (r.get("metric") or ""))]
+            if needy:
+                lines = ["Needs-based help and other aid you apply for:"]
+                for r in needy[:8]:
+                    lines.append("- **%s**: %s. %s" % (r["name"], r.get("metric") or "see conditions", r.get("application") or ""))
+                lines.append("UTAR's Department of Student Financial Aid (dsfa.utar.edu.my) handles these applications.")
+                dispatcher.utter_message(text="\n".join(lines))
+                open_page(dispatcher, "aid", "See all financial aid", auto=False)
+                return []
         aid = [r for r in data["scholarships"] if r.get("qualification") in ("family_link", "UTAR alumni")
                or any(k in r["name"].lower() for k in ("grant", "needs", "financial aid", "rebate"))]
         if not aid:
@@ -282,7 +313,8 @@ class ActionFinancialAid(Action):
         return []
 
 
-# ------------------------------------------------------------------ cost estimate: Module 3's estimator page
+# ------------------------------------------------------------------ (old) cost estimate: Module 3's estimator page
+# No longer used by the rules: the estimate now runs in the chat (actions/estimate_chat.py).
 class ActionOpenEstimate(Action):
     """'Estimate my cost (for Accounting, I am international, I took STPM ...)': open Module 3's cost estimator with
     what the student already said filled in. The estimator asks for the results, ranks the scholarships and shows

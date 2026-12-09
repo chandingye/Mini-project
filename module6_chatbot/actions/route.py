@@ -176,12 +176,12 @@ def module4_match(text: Text) -> Optional[Dict[Text, Any]]:
 # ------------------------------------------------------------------ handing a question to another action
 def handler(topic: Text):
     """The action object that answers a topic."""
-    from actions import module3, modules
+    from actions import estimate_chat, module3, modules
     return {
         "fee": module3.ActionProgrammeFee,
         "scholarship": module3.ActionListScholarships,
         "aid": module3.ActionFinancialAid,
-        "estimate": module3.ActionOpenEstimate,
+        "estimate": estimate_chat.ActionM3Estimate,   # the cost estimate runs in the chat
         "module4": getattr(modules, "ActionModule4Answer", None),
     }[topic]()
 

@@ -36,7 +36,7 @@
                     sugg: ["How much is Computer Science?", "What is the fee for Accounting for international students?", "How much are Accounting and Nursing?", "Show me all the programme fees"] },
     scholarships: { label: "Scholarships · Module 3", hello: "You're on the scholarships page. Tell me your qualification and I'll list what you can get.",
                     sugg: ["Which scholarships can I get with STPM?", "Which scholarships are for SPM?", "List all scholarships for UEC", "Estimate my cost"] },
-    estimate:     { label: "Cost estimate · Module 3", hello: "I can open the cost estimator with your programme filled in.",
+    estimate:     { label: "Cost estimate · Module 3", hello: "I can work out your total cost right here in the chat, step by step.",
                     sugg: ["Estimate my cost for Computer Science", "Estimate my cost for Accounting, I am international", "How much is Nursing?"] },
     aid:          { label: "Financial aid · Module 3", hello: "Ask me about study grants, PTPTN and other financial aid.",
                     sugg: ["Tell me about the study grant", "Is there financial aid for poor students?", "What about PTPTN?"] },

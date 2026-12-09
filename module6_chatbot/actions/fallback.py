@@ -17,7 +17,7 @@ from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.types import DomainDict
 
-from actions import route
+from actions import estimate_chat, route
 from actions.modules import ask_module, load_modules
 
 SMALL_TALK = {"greet": "utter_greet", "goodbye": "utter_goodbye", "thanks": "utter_thanks",
@@ -64,6 +64,9 @@ class ActionSmartFallback(Action):
         return "action_smart_fallback"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         intent = ((tracker.latest_message or {}).get("intent") or {}).get("name", "")
         events = answer_anything(dispatcher, tracker, domain, allow_search=intent != "out_of_scope")
         if events is not None:
@@ -77,6 +80,9 @@ class ActionSmallTalk(Action):
         return "action_small_talk"
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         msg = tracker.latest_message or {}
         intent = (msg.get("intent") or {}).get("name", "")
         text = msg.get("text", "") or ""

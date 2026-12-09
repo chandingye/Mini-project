@@ -136,13 +136,12 @@
   }
 
   // ================= Pages =================
-  // Home ("/") plus one page per section: /chat, /estimate, /fees, /scholarships, /aid.
+  // Home ("/") plus one page per section: /estimate, /fees, /scholarships, /aid. (/chat on the server opens MP Chatbot.)
   // The server sends the same file for each address and the <head> script marks which page it is
   // (html[data-page]); CSS shows only that page. Links between the pages switch without reloading,
   // so the chat keeps its messages, and the back / forward buttons still work.
   var PAGES = {
     home:         { path: "/",             title: "Tuition Fees & Scholarship Information · UTAR" },
-    chat:         { path: "/chat",         title: "Chat" },
     estimate:     { path: "/estimate",     title: "Estimate cost" },
     fees:         { path: "/fees",         title: "Tuition fees" },
     scholarships: { path: "/scholarships", title: "Scholarships" },

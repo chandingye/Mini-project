@@ -207,7 +207,10 @@ class _ModuleAnswer:
         return "action_%s_answer" % self.module_key
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict) -> List[Dict[Text, Any]]:
-        from actions import route
+        from actions import estimate_chat, route
+        held = estimate_chat.intercept(self, dispatcher, tracker, domain)   # an answer to the running estimate
+        if held is not None:
+            return held
         if self.module_key == "module4":
             moved = route.reroute(self, "module4", dispatcher, tracker, domain)   # a clear Module 3 question
             if moved is not None:

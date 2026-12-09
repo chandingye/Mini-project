@@ -24,6 +24,7 @@ entities:
   - qualification
   - result
   - income
+  - m3_pick               # a button of the cost estimate, e.g. "qual:SPM" (set only by the buttons)
 
 slots:
   programme:
@@ -86,6 +87,11 @@ slots:
         conditions:
           - active_loop: estimate_form
             requested_slot: income
+  m3_state:               # the cost estimate that is running in the chat (JSON, read by actions/estimate_chat.py)
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
   pending_intent:
     type: categorical
     values:
@@ -105,7 +111,8 @@ forms:
       - income
 
 actions:
-  - action_open_estimate        # "estimate my cost" opens Module 3's cost estimator
+  - action_m3_estimate          # "estimate my cost": the cost estimate as a conversation (buttons for each detail)
+  - action_open_estimate        # (old) opened Module 3's estimator page; kept so older stories still load
   - action_programme_fee
   - action_list_scholarships
   - action_financial_aid
@@ -127,7 +134,7 @@ responses:
   utter_iamabot:
     - text: "I'm a chatbot built by Team Mooncell Processor, powered by Rasa. My fee and scholarship answers come from the UTAR data in our database."
   utter_help:
-    - text: "I can help with:\n- Programme fees, e.g. \"How much is Computer Science?\"\n- Scholarships, e.g. \"Which scholarships can I get with STPM?\"\n- Your total cost after scholarship, e.g. \"Estimate my cost for Accounting\"\n- Financial aid, e.g. \"Tell me about the Study Grant\"\n- Campus facilities and student life"
+    - text: "I can help with:\n- Programme fees, e.g. \"How much is Computer Science?\"\n- Scholarships, e.g. \"Which scholarships can I get with STPM?\"\n- Your total cost after scholarship, worked out here step by step, e.g. \"Estimate my cost for Accounting\"\n- Financial aid, e.g. \"Tell me about the Study Grant\"\n- Campus facilities and student life"
   utter_default:
     - text: "Sorry, I did not understand that. I can answer questions about fees, scholarships, financial aid, campus facilities and student life. Try: \"How much is Computer Science?\""
   utter_cancelled:

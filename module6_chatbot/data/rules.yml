@@ -75,11 +75,27 @@ rules:
     - intent: ask_student_life
     - action: action_module4_answer
 
-# ---- the cost estimate: Module 3's website does it (the chat opens its cost estimator) ----
-- rule: Cost estimate opens Module 3's estimator
+# ---- the cost estimate runs in the chat (actions/estimate_chat.py) ----
+# Its answers and buttons also come here; every other answer action first checks for a running estimate.
+- rule: Cost estimate in the chat
   steps:
     - intent: ask_estimate
-    - action: action_open_estimate
+    - action: action_m3_estimate
+
+- rule: A detail or a button of the estimate
+  steps:
+    - intent: inform
+    - action: action_m3_estimate
+
+- rule: Yes / no (e.g. "is a sibling at UTAR?")
+  steps:
+    - intent: affirm
+    - action: action_m3_estimate
+
+- rule: Yes / no (no)
+  steps:
+    - intent: deny
+    - action: action_m3_estimate
 
 - rule: Stop anytime
   steps:

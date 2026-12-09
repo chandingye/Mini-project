@@ -8,8 +8,11 @@ Run:  python app.py      then open  http://127.0.0.1:5000
 import os
 import pymysql
 import json
-from flask import Flask, jsonify, request, send_from_directory, Response
+from flask import Flask, jsonify, redirect, request, send_from_directory, Response
 import module3_engine
+
+# The team chatbot (Module 6) that answers fee, scholarship and cost-estimate questions in a conversation
+MP_CHATBOT_URL = os.environ.get("MP_CHATBOT_URL", "http://localhost:8006/chat.html?skipintro")
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 
@@ -106,8 +109,13 @@ def scholarship_to_json(row):
     }
 
 
-@app.route("/")
 @app.route("/chat", strict_slashes=False)
+def chat_page():
+    """Module 3's questions are answered by the team chatbot (MP Chatbot), so /chat sends the student there."""
+    return redirect(MP_CHATBOT_URL)
+
+
+@app.route("/")
 @app.route("/estimate", strict_slashes=False)
 @app.route("/fees", strict_slashes=False)
 @app.route("/scholarships", strict_slashes=False)
@@ -340,70 +348,8 @@ def import_file():
 
 
 # ---------------------------------------------------------------------------
-# AI chatbot (Claude) that answers from the Module 3 data
+# The Module 3 data (MySQL, or static/data.js when the database is not running)
 # ---------------------------------------------------------------------------
-# Needs an Anthropic API key:  set ANTHROPIC_API_KEY=sk-ant-...  before  python app.py
-CHAT_MODEL = os.environ.get("CHAT_MODEL", "claude-opus-5-5")
-MAX_HISTORY = 20          # only the last 20 messages are sent to the model
-MAX_MESSAGE_CHARS = 2000  # one message from the student cannot be longer than this
-
-CHAT_INSTRUCTIONS = """You are the UTAR admission assistant for tuition fees, scholarships and financial aid.
-Students ask you questions on the university website. Answer them using ONLY the data below.
-
-About the programme data:
-- level is Foundation, Bachelor (undergraduate) or Postgraduate.
-- category: for Foundation and Bachelor it is the faculty/centre that runs the programme; for
-  Postgraduate it is the type of study (Postgraduate Diploma, Masters by Coursework, Masters by
-  Mixed Mode, Masters by Research, Doctors of Philosophy).
-- Some postgraduate programmes appear twice (one per campus) with different programmeIds.
-- Postgraduate fees are total indicative fees for full-time study; part-time fees are in feeNote.
-  The scholarship rules below are for Foundation and undergraduate students only - do not apply them
-  to postgraduate programmes.
-
-Rules:
-- If the data does not contain the answer, say so and suggest the student check the source URL
-  or contact UTAR. Never invent fees, scholarships, amounts or conditions.
-- When you give a fee or scholarship, mention the source URL. If the record's status or note says
-  it is outdated, third-party or needs to be verified, tell the student that.
-- Fees "may vary by about 10%" - say the figures are estimates.
-- Reply in the same language the student writes in (English, Malay or Chinese).
-- Keep answers short and clear: a few sentences or a short list. Use plain text with simple
-  "-" bullets; you may use **bold** for key numbers.
-
-How to estimate a student's total cost (the website uses the same method, so follow it exactly):
-1. Fee = totalFeeLocalRm for Malaysian (local) students, totalFeeIntl for international students.
-2. Only use scholarships with autoAwarded = true and awardType "percent_tuition" in the total. A rule
-   applies only if its qualification matches the student's, the student's result is >= minValue and
-   <= maxValue (when set), and appliesTo fits the programme:
-   "Foundation" -> Foundation programmes; "Undergraduate (except MK FMHS)" -> Bachelor programmes whose
-   category is not M. Kandiah Faculty of Medicine and Health Science (MK FMHS); "Undergraduate (MK FMHS,
-   except M.B.B.S.)" -> MK FMHS Bachelor programmes other than M.B.B.S. A_count = number of A grades:
-   SPM counts A+, A and A-; STPM counts A only (A- is not an A); A-Level counts A* and A; UEC counts
-   A1 and A2. CGPA is on a 4.0 scale. A metric "A_count (A+ and A only)" needs at least minValue
-   subjects at A+ or A (A- does not count), e.g. SPM 5A+ 3A = 100%, but 5A+ 2A 1A- = 50%. If an SPM
-   student has 8 or more As and you do not know how many are A+ or A, ask before estimating.
-   Foundation Top Achievers rules are for Malaysian students.
-   Postgraduate programmes (Postgraduate Diploma, Master's, PhD) need a Bachelor's degree. They have no
-   scholarship given for results, so there is nothing to rank; ask only whether the student graduated
-   from UTAR. A UTAR graduate gets the alumni rebate (qualification "UTAR alumni", fixed_rm): RM500 for
-   Malaysians (S040), RM2,000 for international students (S039). Postgraduate total = fee - alumni
-   rebate. Mention the scholarships they can apply for (e.g. Star Education Fund, external ones).
-3. If several rules apply, use the one with the largest awardValue. Application-based scholarships
-   (autoAwarded = false, e.g. M.B.B.S. 15%, Care, Sports, Talent, Lim Goh Tong) are NOT guaranteed: mention
-   them as options the student can apply for, with conditions and application period, but do not
-   subtract them.
-4. Scholarship value = awardValue% x (fee - fixedFeesRm). Fixed fees are not covered by scholarships.
-5. Family link: the UTAR Study Grant (RM1,000, Malaysian students) or the international Fee Rebate for
-   Sibling / Parent Alumni (RM1,000) is taken off when the student has a sibling studying at /
-   graduated from UTAR, or a parent who is a UTAR alumnus (only one of them).
-   The UTAR Prihatin Grant (20% rebate, January 2027 intake, Foundation + 12 listed programmes) has no
-   published eligibility terms - mention it when relevant but do not subtract it.
-6. Total = fee - scholarship value - study grant (not below 0). Show each step.
-If you need details to estimate (programme, local/international, qualification and result, family
-link to UTAR), ask for the missing ones - at most two questions at a time.
-
-Data (JSON, fields as in the website's shared format):
-"""
 
 
 def load_module3_data():
@@ -433,86 +379,6 @@ def api_module3_estimate():
         return jsonify({"ok": False, "errors": [{"field": "body", "message": "Send a JSON object."}]}), 400
     reply = module3_engine.estimate(load_module3_data(), body)
     return jsonify(reply), (200 if reply["ok"] else 400)
-
-
-_claude = None
-
-
-def claude_client():
-    global _claude
-    if _claude is None:
-        import anthropic
-        _claude = anthropic.Anthropic()
-    return _claude
-
-
-def clean_history(messages):
-    """Keep only well-formed user/assistant text messages, newest last."""
-    if not isinstance(messages, list):
-        raise BadData("messages must be a list.")
-    history = []
-    for m in messages[-MAX_HISTORY:]:
-        if not isinstance(m, dict) or m.get("role") not in ("user", "assistant"):
-            continue
-        content = m.get("content")
-        if isinstance(content, str) and content.strip():
-            history.append({"role": m["role"], "content": content.strip()[:MAX_MESSAGE_CHARS]})
-    while history and history[0]["role"] != "user":
-        history.pop(0)
-    if not history or history[-1]["role"] != "user":
-        raise BadData("The last message must be from the student.")
-    return history
-
-
-@app.route("/api/chat", methods=["POST"])
-def api_chat():
-    """Answer a student's question with Claude, using the Module 3 data.
-
-    Body: {"messages": [{"role": "user" | "assistant", "content": "..."}, ...]}
-    Reply: {"reply": "..."}
-    """
-    import anthropic
-    body = request.get_json(silent=True) or {}
-    try:
-        history = clean_history(body.get("messages"))
-    except BadData as error:
-        return jsonify({"error": str(error)}), 400
-    try:
-        data = load_module3_data()
-    except Exception as error:
-        return jsonify({"error": "Could not load the data: " + str(error)}), 500
-    # sort_keys keeps the text identical between requests, so prompt caching works
-    system = CHAT_INSTRUCTIONS + json.dumps(data, ensure_ascii=False, sort_keys=True)
-    try:
-        response = claude_client().beta.messages.create(
-            model=CHAT_MODEL,
-            max_tokens=4000,
-            output_config={"effort": "low"},
-            cache_control={"type": "ephemeral"},
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            system=system,
-            messages=history,
-        )
-    except anthropic.AuthenticationError:
-        return jsonify({"error": "The AI is not set up: ANTHROPIC_API_KEY is missing or wrong."}), 503
-    except anthropic.RateLimitError:
-        return jsonify({"error": "The AI is busy. Please try again in a minute."}), 503
-    except anthropic.APIConnectionError:
-        return jsonify({"error": "Could not reach the AI service. Check the internet connection."}), 503
-    except anthropic.APIStatusError as error:
-        return jsonify({"error": "AI service error: " + str(error.message)}), 502
-    except anthropic.AnthropicError as error:
-        return jsonify({"error": "AI service error: " + str(error)}), 502
-    except TypeError as error:  # the SDK raises this when no API key is configured at all
-        if "authentication" not in str(error):
-            raise
-        return jsonify({"error": "The AI is not set up: set ANTHROPIC_API_KEY before starting app.py."}), 503
-    if response.stop_reason == "refusal":
-        return jsonify({"reply": "Sorry, I can't help with that. I can answer questions about "
-                                 "tuition fees, scholarships and financial aid."})
-    reply = "".join(b.text for b in response.content if b.type == "text").strip()
-    return jsonify({"reply": reply or "Sorry, I could not find an answer."})
 
 
 if __name__ == "__main__":

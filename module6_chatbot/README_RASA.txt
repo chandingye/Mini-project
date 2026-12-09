@@ -15,7 +15,8 @@ Each module keeps its own server and data; the chatbot only connects them.
 
 Modules
   Module 3  fees, scholarships, financial aid, cost estimate     DONE   actions/module3.py + actions/m3.py
-            (connected deeply: it has its own actions and the estimate form, and calls Module 3's Flask API)
+            (connected deeply: it has its own actions, runs the cost estimate as a conversation, and calls Module 3's
+             Flask API. Module 3's website no longer has its own chat page: /chat on port 5000 opens this chatbot.)
   Module 4  campus facilities, student life (Chan Ding Ye)       DONE   actions/modules.py + actions/modules.json
             (Module 4 already had its own chat API, so modules.json uses  "format": "chat_api"  and the chatbot
              forwards the question to http://127.0.0.1:3000/api/chat; its cards become text with links;
@@ -25,13 +26,16 @@ Modules
 
 Folder
   config.yml          NLU pipeline (DIET) and policies
-  domain.yml          intents, entities, slots, replies, the estimate form
+  domain.yml          intents, entities, slots (m3_state = the running cost estimate), replies
   data/nlu.yml        training sentences (made by tools/gen_nlu.py from Module 3's data.js: every programme and scholarship)
   data/nlu_module4.yml  training sentences for every facility, hostel, club, event, contact and FAQ in Module 4
                       (made by tools/gen_nlu_module4.py from Module 4's /api/student-life)
   data/rules.yml      which action answers which intent
   data/stories.yml    a few example conversations
-  actions/module3.py  Module 3 actions and the estimate form
+  actions/module3.py  Module 3 actions: fees (with per year / per trimester), scholarships, financial aid
+  actions/estimate_chat.py  the cost estimate in the chat: asks programme (faculty first), qualification, grades
+                      ("5A+ 3A 1A-"), A+ / A count, income, local / international, family link or UTAR alumni,
+                      with buttons; every answer action checks it first, so answers stay with the running estimate
   actions/m3.py       Module 3 service client (reads /api/data, calls /api/module3/estimate)
   actions/modules.py  the shared contract: one action_<module>_answer per module in modules.json
   actions/modules.json  the teammates' modules: label, title, url, intents
@@ -49,7 +53,7 @@ Folder
   credentials.yml     channels: rest and socketio (WebSocket)
   endpoints.yml       where the actions server is
   flask_rasa_proxy.py optional: /api/rasa-chat route for a Flask app (one address, no CORS)
-  tests/chat_test.py  15 checks against the running bot (Module 3 and Module 4 questions)
+  tests/chat_test.py  23 checks against the running bot (Module 3 and Module 4 questions)
   tests/coverage_test.py  asks about EVERY programme, scholarship, facility, hostel, club, event, contact and FAQ
                       (about 750 questions built from both modules' data) and lists anything not answered
   MODULE_API.md       for teammates: how to connect a module
@@ -85,15 +89,19 @@ Windows notes (Rasa 3.6)
 
 What it can do now
   The chatbot answers short questions itself, and sends the student to Module 3's website for the full pages:
-  "How much is Computer Science?"                 Module 3: fee in the chat, plus a button to its cost estimate
+  "How much is Computer Science?"                 Module 3: fee in the chat (total, per year, per trimester), plus
+                                                  a button that starts the cost estimate for it
   "How much are Accounting and Nursing?"          Module 3: the fee of each programme named
   "Show me all the programme fees"                opens Module 3's fee table              (SITE/fees)
   "Which scholarships can I get with STPM?"       Module 3: the rules in the chat, plus a button to the full list
   "List all scholarships for STPM"                opens Module 3's scholarship list, STPM  (SITE/scholarships?qual=STPM)
   "Tell me about the study grant"                 Module 3: financial aid rules, plus a button to the aid page
   "Estimate my cost for Accounting, I am international"
-                                                  opens Module 3's cost estimator with Accounting and International
-                                                  already chosen (SITE/estimate?programme=P005&type=International)
+                                                  the cost estimate in the chat: asks the qualification, grades,
+                                                  income and family link with buttons, then shows the fee, best
+                                                  scholarship, grants and total (Module 3's engine works it out);
+                                                  "what if I am local?" works it out again; "stop" ends it
+  "I need financial help, my family is B40"       Module 3: the needs-based aid you apply for
   "Where is the library?" / "Is the library open now?" / "I want to join a sports club"
   "How do I get from Library to Faculty of Science?"
                                                   Module 4: answered by its server (location, hours, route with a
