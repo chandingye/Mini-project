@@ -13,6 +13,8 @@
    so the scholarships page starts with scholarship questions, the Student Life page with campus questions, etc.
    It draws itself inside a Shadow DOM, so the page's own CSS cannot change it and it cannot change the page. */
 (function () {
+  // Shown inside the MP Chatbot's page panel: the chat is right beside it, so no second chat button here
+  if (window.self !== window.top) { return; }
   if (window.__mpWidget) { return; }
 
   window.__mpWidget = true;

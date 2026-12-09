@@ -269,6 +269,19 @@
       .row.user .bubble { max-width: 88%; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+      /* Module page shown beside the chat (opened by the bot's answer or a link button) */
+    .page-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(62vw, 1040px); z-index: 60; display: flex; flex-direction: column;
+      background: var(--surface); border-left: 1px solid var(--border); box-shadow: -18px 0 40px -18px rgba(0,0,0,.35);
+      transform: translateX(102%); transition: transform .28s ease; }
+    .page-panel.open { transform: none; }
+    .page-panel .pp-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .page-panel .pp-title { flex: 1; min-width: 0; font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .page-panel .pp-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font: inherit; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .page-panel .pp-btn:hover { background: var(--hover); }
+    .page-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    @media (max-width: 900px) { .page-panel { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .page-panel { transition: none; } }
   </style>
 </head>
 <body>
@@ -406,6 +419,16 @@
       </div>
     </main>
   </div>
+
+  <!-- A module's page opens here, beside the chat, instead of in a pop-up the browser may block -->
+  <aside class="page-panel" id="pagePanel" aria-hidden="true" aria-label="Module page">
+    <div class="pp-head">
+      <span class="pp-title" id="ppTitle">Module page</span>
+      <a class="pp-btn" id="ppNewTab" href="#" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out"></i>New tab</a>
+      <button class="pp-btn" type="button" id="ppClose" aria-label="Close the page"><i class="ph ph-x"></i>Close</button>
+    </div>
+    <iframe id="ppFrame" title="Module page" src="about:blank"></iframe>
+  </aside>
 
   <script src="lightning.js"></script>
   <script src="decrypted-text.js"></script>
@@ -567,12 +590,28 @@
     function openNow(m) {
       var link = m && (m.custom ? (m.custom.data || m.custom) : (m.open_url ? m : null));
       if (!link || !link.auto || !/^https?:\/\//i.test(String(link.open_url || ""))) { return; }
-      var tabName = "mp_" + String(link.open_url).replace(/^https?:\/\/([^\/]+).*$/, "$1").replace(/\W/g, "_");
-      var win = null;
-      try { win = window.open(String(link.open_url), tabName); } catch (e) { win = null; }
-      link.opened = !!win;
-      if (win) { try { win.focus(); } catch (e) {} }
+      openPanel(String(link.open_url), link.label);
+      link.opened = true;
     }
+    // The page panel: the module's page slides in beside the chat (no pop-up, so no browser blocks it)
+    var panel = document.getElementById("pagePanel"), panelFrame = document.getElementById("ppFrame");
+    function openPanel(url, label) {
+      if (!/^https?:\/\//i.test(url)) { return; }
+      document.getElementById("ppTitle").textContent = String(label || "Module page").replace(/ on the .* website$/, "");
+      document.getElementById("ppNewTab").href = url;
+      if (panelFrame.getAttribute("src") !== url) { panelFrame.setAttribute("src", url); }
+      panel.classList.add("open"); panel.setAttribute("aria-hidden", "false");
+    }
+    function closePanel() { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); }
+    document.getElementById("ppClose").addEventListener("click", closePanel);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) { closePanel(); } });
+    // The link buttons under an answer open the same panel (Ctrl/Cmd-click still opens a new tab)
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.open-link");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) { return; }
+      e.preventDefault();
+      openPanel(a.href, a.textContent.trim());
+    });
     function show(m) {
       openNow(m);
       clearTimeout(waitTimer);
