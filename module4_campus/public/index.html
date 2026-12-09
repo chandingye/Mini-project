@@ -1114,7 +1114,7 @@
         <label class="field-label">Email Address (for campus announcements)</label>
         <input type="email" id="regEmail" class="field-input" placeholder="e.g. name@1utar.my" required />
 
-        <label class="field-label">Position / Role</label>
+        <label class="field-label">Position / Role (cannot be changed later)</label>
         <select id="regPosition" class="field-input" required>
           <option value="Student">Student</option>
           <option value="Club Committee">Club Committee</option>
@@ -1122,12 +1122,13 @@
           <option value="Staff">Campus Staff</option>
           <option value="Campus Admin">Campus Admin</option>
         </select>
+        <div class="mb-2" style="font-size:12px; color:var(--ink-muted); margin-top:-4px;">Lecturer, Campus Staff and Campus Admin need a UTAR staff email (@utar.edu.my).</div>
 
-        <label class="field-label">Set Personal Password (min. 6 characters)</label>
-        <input type="password" id="regPassword" class="field-input" minlength="6" placeholder="Create a personal password" required />
+        <label class="field-label">Set Personal Password (min. 8 characters)</label>
+        <input type="password" id="regPassword" class="field-input" minlength="8" placeholder="Create a personal password" required />
 
         <label class="field-label">Confirm Password</label>
-        <input type="password" id="regPasswordConfirm" class="field-input" minlength="6" placeholder="Re-enter password" required />
+        <input type="password" id="regPasswordConfirm" class="field-input" minlength="8" placeholder="Re-enter password" required />
 
         <label class="d-flex align-items-center gap-2 mb-3" style="font-size:12.5px; cursor:pointer;">
           <input type="checkbox" id="regEmailNotify" checked />
@@ -1149,17 +1150,10 @@
       </div>
 
       <form id="updateProfileForm">
-        <label class="field-label">Change Position</label>
-        <select id="profPositionSelect" class="field-input">
-          <option value="Student">Student</option>
-          <option value="Club Committee">Club Committee</option>
-          <option value="Lecturer">Lecturer</option>
-          <option value="Staff">Campus Staff</option>
-          <option value="Campus Admin">Campus Admin</option>
-        </select>
+        <div class="mb-3" style="font-size:12.5px; color:var(--ink-muted);">Your position was chosen when the account was created and cannot be changed.</div>
 
-        <label class="field-label">New Personal Password (leave blank to keep current)</label>
-        <input type="password" id="profNewPassword" class="field-input" minlength="6" placeholder="Optional new password" />
+        <label class="field-label">New Personal Password (min. 8 characters, leave blank to keep current)</label>
+        <input type="password" id="profNewPassword" class="field-input" minlength="8" placeholder="Optional new password" />
 
         <label class="d-flex align-items-center gap-2 mb-3" style="font-size:12.5px; cursor:pointer;">
           <input type="checkbox" id="profEmailNotify" />
@@ -1753,7 +1747,6 @@
       document.getElementById("profName").textContent = currentUser.name;
       document.getElementById("profEmail").textContent = currentUser.email;
       document.getElementById("profPosition").textContent = currentUser.position;
-      document.getElementById("profPositionSelect").value = currentUser.position;
       document.getElementById("profEmailNotify").checked = !!currentUser.emailNotify;
       document.getElementById("profNewPassword").value = "";
     } else {
@@ -1839,12 +1832,11 @@
     }
   });
 
-  // Update position / personal password / email alert preference
+  // Update personal password / email alert preference (the position is fixed at registration)
   document.getElementById("updateProfileForm").addEventListener("submit", async e => {
     e.preventDefault();
     hideBoxAlert("authAlert");
 
-    const position = document.getElementById("profPositionSelect").value;
     const newPassword = document.getElementById("profNewPassword").value;
     const emailNotify = document.getElementById("profEmailNotify").checked;
 
@@ -1855,7 +1847,7 @@
           "Content-Type": "application/json",
           "Authorization": `Bearer ${getToken()}`
         },
-        body: JSON.stringify({ position, newPassword: newPassword || undefined, emailNotify })
+        body: JSON.stringify({ newPassword: newPassword || undefined, emailNotify })
       });
       const data = await res.json();
       if (!res.ok) return showBoxAlert("authAlert", "err", data.error || "Update failed.");

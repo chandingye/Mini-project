@@ -7,3 +7,5 @@ rasa_assistant/.venv/
 rasa_assistant/__pycache__/
 rasa_assistant/.rasa/
 rasa_assistant/models/*.tar.gz
+# user accounts and announcements created while running (stay on each computer)
+campus_auth_data.json

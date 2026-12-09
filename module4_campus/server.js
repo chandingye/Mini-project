@@ -41,6 +41,10 @@ function readStore(){try{return require('fs').existsSync(DATA_FILE)?JSON.parse(r
 function writeStore(data){require('fs').writeFileSync(DATA_FILE,JSON.stringify(data,null,2));}
 function hashPassword(password,salt=crypto.randomBytes(16).toString('hex')){return `${salt}:${crypto.scryptSync(password,salt,64).toString('hex')}`;}
 function verifyPassword(password,stored){try{const [salt,key]=stored.split(':');const derived=crypto.scryptSync(password,salt,64);return crypto.timingSafeEqual(Buffer.from(key,'hex'),derived);}catch{return false;}}
+// Positions chosen once, when the account is created (they cannot be changed afterwards)
+const POSITIONS=['Student','Club Committee','Lecturer','Staff','Campus Admin'];
+const STAFF_POSITIONS=['Lecturer','Staff','Campus Admin'];
+const PUBLISHERS=['Club Committee','Lecturer','Staff','Campus Admin','Administrator','Admin'];
 function publicUser(u){return {name:u.name,email:u.email,position:u.position,emailNotify:!!u.emailNotify};}
 function authUser(req){const h=req.headers.authorization||'';const token=h.startsWith('Bearer ')?h.slice(7):null;if(!token||!activeSessions.has(token))return null;const email=activeSessions.get(token);return readStore().users.find(u=>u.email===email)||null;}
 
@@ -369,7 +373,16 @@ async function facultyDirectory(message){
   return reply(`Here are the faculties and academic centres recorded for ${s.includes('sungai long')?'Sungai Long':s.includes('both campuses')||s.includes('all campuses')?'both campuses':'Kampar'}. Units without a mapped building can still be searched in Google Maps by faculty name; please confirm the correct campus result before navigating.`,{type:'faculty_cards',items:rows.map(r=>{const mapped=r.location_status==='MAPPED'&&Boolean(r.facilityID);const destination=mapped?(r.facilityName||r.unit_name):r.unit_name;return {name:r.unit_name,campus:r.campus,unit_type:r.unit_type,building:r.facilityName||null,location:r.location||null,room_labels:r.room_labels||null,mapped,map_url:r.mapURL||null,directions_url:googleWalkUrl(destination,null,r.campus||'Kampar',mapped?(r.location||''):''),source_url:r.sourceURL||null,verified_at:r.verifiedAt||null,facility_id:r.facilityID||null};})});
 }
 async function facilitySearch(message,entities={}){
-  if(/faculty|fict|fsc|fegt|fam|fcs|fci|fed|fmhs|lkcfes/i.test(message)){const found=await facultyLookup(message);if(found)return found;}
+  if(/\b(faculty|fict|fsc|fegt|fam|fcs|fci|fed|fmhs|lkcfes)\b/i.test(message)){const found=await facultyLookup(message);if(found)return found;}
+  // "show me all facilities in Sungai Long", "what facilities are there", "list the facilities": every facility of that campus
+  const sAll=norm(message);
+  const leftover=sAll.replace(/\b(can|could|you|please|show|me|list|all|every|the|a|of|what|which|are|is|there|any|available|do|does|have|has|in|at|on|for|utar|campus|campuses|kampar|sungai|long|sg|facility|facilities|give|tell|see|view|browse|i|want|to|know|about|its|their)\b/g,' ').trim();
+  if(/\bfacilit(y|ies)\b/.test(sAll)&&!leftover){
+    const campus=/sungai long|sg\.? ?long/.test(sAll)?'Sungai Long':'Kampar';
+    const [all]=await pool.execute('SELECT * FROM campus_facility WHERE LOWER(campus)=LOWER(?) ORDER BY category,facilityName',[campus]);
+    if(all.length){const cards=[];for(const r of all)cards.push(facilityCard(r,await getStatus(r.facilityID)));
+      return reply(`Here are all ${cards.length} facilities recorded for the ${campus} campus, sorted by category. Ask about any of them for opening hours, status or directions.`,{type:'facility_cards',cards});}
+  }
   const f=await findFacilities(message,entities);
   if(!f.rows.length) return reply(f.message);
   exportSharedFile('facility_search',f.rows);
@@ -518,7 +531,7 @@ async function directions(message,entities={}){
 }
 
 async function clubSearch(message){
-  const s=norm(message); const stop=new Set(['what','which','club','clubs','society','societies','utar','kampar','there','like','interested','recommend','find','show','any','about','join','please']);
+  const s=norm(message); const stop=new Set(['what','which','club','clubs','society','societies','utar','kampar','there','like','interested','recommend','find','show','any','about','join','please','all','every','list','the','are','can','you','have','has','available','give','tell','see','view','browse','want','know','for','some','sungai','long','campus']);
   const rawInterests=s.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!stop.has(w));
   const interestWords=[...new Set(rawInterests.flatMap(w=>({coding:['computer'],programming:['computer'],technology:['computer'],ai:['computer'],hiking:['outdoor'],trekking:['outdoor'],fitness:['sports'],photography:['art'],design:['art'],painting:['art'],culture:['cultural'],
     volunteering:['voluntary','community','service'],volunteer:['voluntary','community','service'],volunteers:['voluntary','community','service'],charity:['voluntary','community','service'],community:['community','voluntary'],
@@ -749,6 +762,8 @@ app.post('/api/chat',async(req,res)=>{
   try{
     const parsed=await aiUnderstand(message,history); let intent=parsed.intent; const ent=parsed.entities||{}; let confidence=Number.isFinite(Number(parsed.confidence))?Number(parsed.confidence):(intent==='nlu_fallback'?0.35:0.8);
     let out;
+    // Rasa reads many "... in Sungai Long" questions (hostels, facilities) as faculty_directory: trust clear keywords instead
+    if(intent==='faculty_directory'&&!/\b(facult|fict|fsc|fegt|fam|fcs|fci|fed|fmhs|lkcfes|centre for foundation)/i.test(message)){const r=ruleIntent(message).intent;if(r!=='nlu_fallback'&&r!=='faculty_directory')intent=r;}
     // A question that names a specific facility or accommodation is answered with that record,
     // whatever intent was predicted, unless it is really a route, price, emergency, club/event or contact question.
     const named=await namedPlaceReply(message);
@@ -783,7 +798,7 @@ app.post('/api/chat',async(req,res)=>{
 });
 
 // Account and announcement endpoints retained for the supplied frontend.
-app.post('/api/auth/register',(req,res)=>{try{const {name,email,position,password,emailNotify}=req.body||{};const e=String(email||'').trim().toLowerCase();if(!name||!e||!String(password||'').trim())return res.status(400).json({error:'Name, email and password are required.'});if(String(password).length<8)return res.status(400).json({error:'Password must contain at least 8 characters.'});const store=readStore();if(store.users.some(u=>u.email===e))return res.status(409).json({error:'This email is already registered.'});const user={name:clean(name),email:e,position:'Student',passwordHash:hashPassword(password),emailNotify:!!emailNotify,createdAt:new Date().toISOString()};store.users.push(user);writeStore(store);const token=crypto.randomBytes(32).toString('hex');activeSessions.set(token,e);res.json({token,user:publicUser(user)});}catch(e){res.status(500).json({error:e.message});}});
+app.post('/api/auth/register',(req,res)=>{try{const {name,email,position,password,emailNotify}=req.body||{};const e=String(email||'').trim().toLowerCase();if(!name||!e||!String(password||'').trim())return res.status(400).json({error:'Name, email and password are required.'});if(String(password).length<8)return res.status(400).json({error:'Password must contain at least 8 characters.'});const store=readStore();if(store.users.some(u=>u.email===e))return res.status(409).json({error:'This email is already registered.'});const pos=POSITIONS.includes(String(position||''))?String(position):'Student';if(STAFF_POSITIONS.includes(pos)&&!/@utar\.edu\.my$/.test(e))return res.status(400).json({error:`A ${pos} account needs a UTAR staff email (@utar.edu.my). Students and club committee members can use their @1utar.my email.`});const user={name:clean(name),email:e,position:pos,passwordHash:hashPassword(password),emailNotify:!!emailNotify,createdAt:new Date().toISOString()};store.users.push(user);writeStore(store);const token=crypto.randomBytes(32).toString('hex');activeSessions.set(token,e);res.json({token,user:publicUser(user)});}catch(e){res.status(500).json({error:e.message});}});
 app.post('/api/auth/login',(req,res)=>{const e=String(req.body.email||'').trim().toLowerCase();const user=readStore().users.find(u=>u.email===e);if(!user||!verifyPassword(String(req.body.password||''),user.passwordHash))return res.status(401).json({error:'Invalid email or password.'});const token=crypto.randomBytes(32).toString('hex');activeSessions.set(token,e);res.json({token,user:publicUser(user)});});
 app.get('/api/auth/me',(req,res)=>{const user=authUser(req);if(!user)return res.status(401).json({error:'Not signed in'});res.json({user:publicUser(user)});});
 app.post('/api/auth/logout',(req,res)=>{const h=req.headers.authorization||'';const token=h.startsWith('Bearer ')?h.slice(7):null;if(token)activeSessions.delete(token);res.json({success:true});});
@@ -792,7 +807,8 @@ app.put('/api/auth/profile',(req,res)=>{
   if(!user)return res.status(401).json({error:'Not signed in'});
   const store=readStore();
   const target=store.users.find(u=>u.email===user.email);
-  // Account role is not user-editable; staff roles must be provisioned by an administrator.
+  // The position is fixed when the account is created; a position sent here is ignored.
+  if(req.body.position!==undefined&&req.body.position!==target.position)return res.status(400).json({error:'Your position was set when the account was created and cannot be changed.'});
   if(req.body.emailNotify!==undefined)target.emailNotify=!!req.body.emailNotify;
   if(req.body.newPassword){
     if(String(req.body.newPassword).length<8)return res.status(400).json({error:'New password must contain at least 8 characters.'});
@@ -802,7 +818,22 @@ app.put('/api/auth/profile',(req,res)=>{
   res.json({user:publicUser(target)});
 });
 app.get('/api/announcements',(req,res)=>{const user=authUser(req);const store=readStore();res.json(store.announcements.filter(a=>a.targetPosition==='ALL'||(user&&a.targetPosition===user.position)).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)));});
-app.post('/api/announcements',(req,res)=>{const user=authUser(req);if(!user)return res.status(401).json({error:'Please sign in first.'});if(!['Staff','Administrator','Admin','Lecturer'].includes(user.position))return res.status(403).json({error:'Only authorised staff can publish announcements.'});const {title,targetPosition,body}=req.body||{};if(!title||!body)return res.status(400).json({error:'Title and announcement content are required.'});const store=readStore();const a={id:crypto.randomUUID(),title:clean(title),targetPosition:clean(targetPosition||'ALL'),body:clean(body),authorName:user.name,authorPosition:user.position,createdAt:new Date().toISOString(),emailedCount:0};store.announcements.push(a);writeStore(store);res.json({success:true,message:'Announcement published. Email broadcast is not enabled in this build.'});});
+app.post('/api/announcements',async(req,res)=>{
+  const user=authUser(req);if(!user)return res.status(401).json({error:'Please sign in first.'});
+  if(!PUBLISHERS.includes(user.position))return res.status(403).json({error:'Only authorised staff can publish announcements.'});
+  const {title,targetPosition,body,sendEmail}=req.body||{};if(!title||!body)return res.status(400).json({error:'Title and announcement content are required.'});
+  const store=readStore();
+  const a={id:crypto.randomUUID(),title:clean(title),targetPosition:clean(targetPosition||'ALL'),body:clean(body),authorName:user.name,authorPosition:user.position,createdAt:new Date().toISOString(),emailedCount:0};
+  store.announcements.push(a);writeStore(store);
+  if(sendEmail===false)return res.json({success:true,message:'Announcement published (no email sent).'});
+  // Email every account that asked for announcements and is in the target group (SMTP_* in .env)
+  const to=store.users.filter(u=>u.emailNotify&&(a.targetPosition==='ALL'||u.position===a.targetPosition)).map(u=>u.email);
+  if(!mailer)return res.json({success:true,message:`Announcement published. Email is not set up on this server (fill in SMTP_HOST, SMTP_USER and SMTP_PASS in .env), so the ${to.length} subscribed user(s) were not emailed.`});
+  let sent=0;
+  for(const addr of to){try{await mailer.sendMail({from:process.env.SMTP_FROM||process.env.SMTP_USER,to:addr,subject:`[UTAR Campus] ${a.title}`,text:`${a.body}\n\nPosted by ${a.authorName} (${a.authorPosition}).\nYou receive this because email alerts are on in your UTAR campus chatbot account.`});sent++;}catch(e){console.warn('[announcement email]',addr,e.message);}}
+  const s2=readStore();const saved=s2.announcements.find(x=>x.id===a.id);if(saved){saved.emailedCount=sent;writeStore(s2);}
+  res.json({success:true,message:`Announcement published and emailed to ${sent} of ${to.length} subscribed user(s).`});
+});
 
 app.get('/api/ai/status',async(req,res)=>{try{const endpoint=String(process.env.RASA_STATUS_URL||'http://127.0.0.1:5005/status').trim();const r=await fetch(endpoint,{signal:AbortSignal.timeout(2000)});if(!r.ok)throw new Error(`Rasa HTTP ${r.status}`);const data=await r.json();res.json({provider:'Rasa Open Source',status:'connected',model:data.model_file||data.model||'loaded'});}catch(e){res.status(503).json({provider:'Rasa Open Source',status:'offline',message:'Start the Rasa server and load a trained model.',detail:e.message});}});
 app.get('/api/health',async(req,res)=>{try{const [r]=await pool.query('SELECT DATABASE() db, COUNT(*) facility_count FROM campus_facility');res.json({status:'ok',database:r[0].db,facility_count:r[0].facility_count});}catch(e){res.status(503).json({status:'database_error',error:e.message});}});
