@@ -118,6 +118,17 @@
     '.send{border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;padding:0 16px;cursor:pointer;font-size:14px}.send:disabled{opacity:.5}' +
     '.st{font-size:11.5px;color:var(--mut);padding:0 14px 8px;display:flex;align-items:center;gap:6px}' +
     '.st i{width:7px;height:7px;border-radius:50%;background:#9ca3af;display:inline-block}.st.on i{background:#22c55e}' +
+    /* Module 4 answers as small cards (photo, live status, links), like the full chat page */
+    '.cards{display:flex;flex-direction:column;gap:8px;align-self:stretch;max-width:100%}' +
+    '.card{border:1px solid var(--line);background:var(--bg);border-radius:14px;overflow:hidden}' +
+    '.card img{display:block;width:100%;height:110px;object-fit:cover;background:var(--sub)}' +
+    '.card .cb{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45}' +
+    '.card .cb b{font-size:14px}.card .mt{color:var(--mut);font-size:12px}.card ol,.card ul{margin:2px 0 0 18px;padding:0}' +
+    '.card .tg{display:flex;flex-wrap:wrap;gap:5px}.card .stt,.card .mch{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sub);color:var(--mut)}' +
+    '.card .stt.OPEN{background:rgba(22,163,74,.14);color:#16a34a}.card .stt.CLOSED{background:rgba(220,38,38,.14);color:#dc2626}' +
+    '.card .stt.MAINTENANCE{background:rgba(217,119,6,.15);color:#d97706}.card .mch{background:rgba(37,99,235,.12);color:var(--link)}' +
+    '.card .lk{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.card .lk a{font-size:12px;font-weight:600;color:var(--link);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px}' +
+    '.card .src{font-size:11px;color:var(--mut)}.card .src a{color:var(--mut)}' +
     '</style>' +
     '<div class="w">' +
       '<button class="fab" type="button" aria-label="Open the MP Chatbot"><img alt="" src="' + LOGO + '"><span class="dot"></span></button>' +
@@ -162,7 +173,7 @@
   }
   function add(kind, html, keep) {
     var d = document.createElement("div");
-    d.className = kind === "btns" ? "btns" : "m " + kind;
+    d.className = kind === "btns" ? "btns" : (kind === "cards" ? "cards" : "m " + kind);
     d.innerHTML = html;
     log.appendChild(d); log.scrollTop = log.scrollHeight;
     if (keep !== false && kind !== "note") { state.msgs.push({ k: kind, h: html }); save(); }
@@ -175,12 +186,67 @@
   }
   function done() { typing(false); busy = false; sendBtn.disabled = false; clearTimeout(waitTimer); }
 
+  // ---- Module 4 cards ----
+  var M4_STATUS_URL = "http://127.0.0.1:3000/api/status";
+  function m4a(u, label) { return u && /^(https?:\/\/|tel:)/i.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>" : ""; }
+  function m4Card(type, it) {
+    var title = it.name || it.title || it.question || it.department || (it.from ? it.from + " → " + it.to : "");
+    var meta = [], body = "";
+    var desc = function (d) { d = String(d || "").trim(); return d ? "<div>" + esc(d.length > 130 ? d.slice(0, 127) + "…" : d) + "</div>" : ""; };
+    if (type === "facility_cards") { meta = [it.category, it.location, it.hours && "Hours: " + it.hours]; body = desc(it.description) + (it.note ? '<div class="mt">' + esc(it.note) + "</div>" : ""); }
+    else if (type === "faculty_cards") { meta = [it.unit_type, it.campus, it.building, it.location, it.room_labels]; }
+    else if (type === "club_cards") {
+      meta = [it.category, it.campus, it.contact_email]; body = desc(it.description);
+      if (it.events && it.events.length) { body += '<div class="mt"><b>Upcoming events</b></div><ul>' + it.events.map(function (e) { return "<li>" + esc(e.title || "") + (e.start_time ? " · " + esc(e.start_time) : "") + (e.reg_link ? " " + m4a(e.reg_link, "Register") : "") + "</li>"; }).join("") + "</ul>"; }
+    }
+    else if (type === "event_cards") { meta = [it.start_time, it.venue, (it.club_name || it.organiser) && "By " + (it.club_name || it.organiser)]; body = desc(it.description); }
+    else if (type === "accommodation_cards") { meta = [it.room_type, it.area, it.campus, it.distance_km != null && it.distance_km + " km from campus", it.contact]; body = desc(it.description); }
+    else if (type === "faq_cards") { body = "<div>" + fmt(String(it.answer || "")) + "</div>"; }
+    else if (type === "contact_card") { meta = [it.location, it.phone && "Phone: " + it.phone, it.email && "Email: " + it.email, it.office_hours]; }
+    else if (type === "directions_card") {
+      meta = [it.travel_mode, it.total_distance_m && Math.round(it.total_distance_m) + " m"];
+      body = (it.steps && it.steps.length ? "<ol>" + it.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + (it.note ? '<div class="mt">' + esc(it.note) + "</div>" : "");
+    }
+    else if (type === "module_link") { return '<div class="card"><div class="cb"><div class="lk">' + m4a(it.url, it.name) + "</div></div></div>"; }
+    var tags = "";
+    if (it.facility_id) { var st = String(it.state || "UNKNOWN").toUpperCase(); tags += '<span class="stt ' + esc(st) + '" data-fid="' + esc(it.facility_id) + '">' + esc(st === "UNKNOWN" ? "STATUS NOT VERIFIED" : st) + "</span>"; }
+    var score = it.match_score != null ? it.match_score : it.similarity;
+    if (score != null) { tags += '<span class="mch">Match ' + esc(score) + "%</span>"; }
+    var links = [m4a(it.external_url || it.map_url, type === "directions_card" ? "Route in Google Maps" : "Google Maps"), type !== "directions_card" ? m4a(it.directions_url, "Directions") : "",
+      m4a(it.virtual_tour_url, "Virtual tour"), m4a(it.reg_link, "Register"), m4a(it.website, "Website"),
+      it.phone ? m4a("tel:" + String(it.phone).replace(/[^\d+]/g, ""), "Call") : "", m4a(it.status_source_url, "Status source"), m4a(it.source_url, "Official source")].join("");
+    return '<div class="card">' + (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + '<div class="cb">' +
+      (tags ? '<div class="tg">' + tags + "</div>" : "") + "<b>" + esc(title) + "</b>" +
+      (meta.filter(Boolean).length ? '<div class="mt">' + esc(meta.filter(Boolean).join(" · ")) + "</div>" : "") + body +
+      (links ? '<div class="lk">' + links + "</div>" : "") +
+      (it.image && it.image_source ? '<div class="src">' + m4a(it.image_source, "Photo source") + "</div>" : "") + "</div></div>";
+  }
+  function m4Cards(p) {
+    if (p.status_url) { M4_STATUS_URL = p.status_url; }
+    return (p.cards || []).map(function (c) { return (c.items || []).map(function (it) { return m4Card(c.type, it); }).join(""); }).join("");
+  }
+  function m4Refresh() {   // the status on every card is refreshed from Module 4 every 30 seconds
+    var chips = root.querySelectorAll(".stt[data-fid]");
+    if (!chips.length || document.hidden) { return; }
+    fetch(M4_STATUS_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+      if (!all) { return; }
+      Array.prototype.forEach.call(root.querySelectorAll(".stt[data-fid]"), function (el) {
+        var x = all[el.getAttribute("data-fid")];
+        if (!x) { return; }
+        var st = String(x.state || "UNKNOWN").toUpperCase();
+        el.className = "stt " + st; el.textContent = st === "UNKNOWN" ? "STATUS NOT VERIFIED" : st;
+      });
+    }).catch(function () {});
+  }
+  setInterval(m4Refresh, 30000);
+
   function show(m) {
     done();
     if (m.text) { add("bot", fmt(m.text)); }
     var b = (m.buttons && m.buttons.length) ? m.buttons : (m.quick_replies || []);
-    var link = (m.custom && (m.custom.data || m.custom)) || m.data || (m.open_url ? m : null);
-    if (link && link.m4 && link.m4.text) { add("bot", fmt(link.m4.text)); }   // Module 4 cards as text (the full chat page draws them as cards)
+    // REST puts a custom message in m.custom.data; Socket.IO sends the inner object itself
+    var link = (m.custom && (m.custom.data || m.custom)) || m.data || ((m.open_url || m.m4) ? m : null);
+    if (link && link.m4) { add("cards", m4Cards(link.m4)); setTimeout(m4Refresh, 300); }   // Module 4 answers as cards
     var html = b.map(function (x) { return '<button class="b" type="button" data-p="' + esc(x.payload) + '">' + esc(x.title) + "</button>"; }).join("");
     if (link && link.open_url) {
       html += '<a class="b go" href="' + esc(link.open_url) + '" target="_blank" rel="noopener noreferrer">' + esc(link.label || "Open the page") + " ↗</a>";
