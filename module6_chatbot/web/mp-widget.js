@@ -181,7 +181,12 @@
     var html = b.map(function (x) { return '<button class="b" type="button" data-p="' + esc(x.payload) + '">' + esc(x.title) + "</button>"; }).join("");
     if (link && link.open_url) {
       html += '<a class="b go" href="' + esc(link.open_url) + '" target="_blank" rel="noopener noreferrer">' + esc(link.label || "Open the page") + " ↗</a>";
-      if (link.auto) { try { window.open(link.open_url, "_blank", "noopener"); } catch (e) {} }
+      if (link.auto) {   // one tab per module, reused when the student asks again
+        var tabName = "mp_" + String(link.open_url).replace(/^https?:\/\/([^\/]+).*$/, "$1").replace(/\W/g, "_");
+        var w = null;
+        try { w = window.open(link.open_url, tabName); } catch (e) {}
+        if (w) { try { w.focus(); } catch (e) {} }
+      }
     }
     if (html) { add("btns", html); }
   }

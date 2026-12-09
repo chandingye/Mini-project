@@ -33,6 +33,24 @@ FALLBACK_REPLY = re.compile(r"^(I’m not completely sure|I'm not completely sur
                             r"Price and fee information belongs to Module 3)", re.I)
 
 
+# Short forms of the two campuses: "sg long", "sgl", "SL campus", "sungailong" -> "Sungai Long"
+SUNGAI_LONG = re.compile(r"\b(?:bandar\s+)?(?:sungai|sg\.?|sgai)\s*long\b|\bsungailong\b|\bsgl\b|\bSL(?=\s+campus\b)", re.I)
+KAMPAR = re.compile(r"\bkampar\b|\bkpr\b", re.I)
+
+
+def campus_norm(text: Text) -> Text:
+    """The question with the campus short forms written out, so every module understands it."""
+    return SUNGAI_LONG.sub("Sungai Long", str(text or ""))
+
+
+def campus_of(text: Text) -> Optional[Text]:
+    """"Sungai Long", "Kampar", "both" or None, from the words of the question."""
+    sl, kp = bool(SUNGAI_LONG.search(text or "")), bool(KAMPAR.search(text or ""))
+    if sl and kp or re.search(r"\b(both|all)\s+campus(es)?\b", text or "", re.I):
+        return "both"
+    return "Sungai Long" if sl else "Kampar" if kp else None
+
+
 def words(text: Text) -> List[Text]:
     return [w for w in re.findall(r"[a-z0-9]+", str(text).lower().replace("&", " and "))]
 
@@ -148,7 +166,7 @@ def module4_match(text: Text) -> Optional[Dict[Text, Any]]:
         return None
     base = url.split("/api/")[0]
     try:
-        with urllib.request.urlopen(base + "/api/match?q=" + urllib.parse.quote(text), timeout=3) as r:
+        with urllib.request.urlopen(base + "/api/match?q=" + urllib.parse.quote(campus_norm(text)), timeout=3) as r:
             js = json.loads(r.read().decode("utf-8"))
     except Exception:
         return None

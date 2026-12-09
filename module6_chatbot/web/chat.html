@@ -562,7 +562,19 @@
     // Send stays disabled until the last one has finished typing. Clicking a bubble finishes it at once.
     var queue = [], typingNow = false, skipTyping = null;
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A link marked "auto" opens as soon as the answer arrives (not after the typing animation), while the browser
+    // still counts it as part of the student's Send; each module reuses one tab, so asking again updates that tab.
+    function openNow(m) {
+      var link = m && (m.custom ? (m.custom.data || m.custom) : (m.open_url ? m : null));
+      if (!link || !link.auto || !/^https?:\/\//i.test(String(link.open_url || ""))) { return; }
+      var tabName = "mp_" + String(link.open_url).replace(/^https?:\/\/([^\/]+).*$/, "$1").replace(/\W/g, "_");
+      var win = null;
+      try { win = window.open(String(link.open_url), tabName); } catch (e) { win = null; }
+      link.opened = !!win;
+      if (win) { try { win.focus(); } catch (e) {} }
+    }
     function show(m) {
+      openNow(m);
       clearTimeout(waitTimer);
       if (typing) { typing.remove(); typing = null; }   // the "..." dots go, the answer starts typing
       queue.push(m);
@@ -644,11 +656,8 @@
       } else {
         addRow("bot", html);
       }
-      if (link.auto) {
-        var win = null;
-        try { win = window.open(url, "_blank"); } catch (e) { win = null; }
-        if (win) { try { win.opener = null; } catch (e) {} }   // the new tab cannot reach back into the chat
-        else { addRow("note", "Your browser did not open a new tab. Press the button above.", false); }
+      if (link.auto && !link.opened) {
+        addRow("note", "Your browser did not open the page by itself (pop-ups may be blocked for this site). Press the button above, or allow pop-ups for this page.", false);
       }
       thread.scrollTop = thread.scrollHeight;
     }

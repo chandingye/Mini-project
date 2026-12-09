@@ -470,6 +470,12 @@
   });
 
   // ---------- load ----------
+  // Opened from the MP Chatbot: ?campus=Sungai%20Long (or Kampar / both) shows that campus straight away
+  var askedCampus = new URLSearchParams(location.search).get("campus");
+  if (askedCampus) {
+    var c0 = askedCampus.toLowerCase().replace(/\s+/g, " ").trim();
+    campus = c0 === "both" ? "both" : /sungai|sg ?long/.test(c0) ? "Sungai Long" : /kampar/.test(c0) ? "Kampar" : null;
+  }
   var start = (location.hash || "").replace("#", "");
   if (["facilities", "housing", "clubs", "intl", "faq"].indexOf(start) >= 0) { tab = start; }
   fetch("/api/student-life").then(function (r) { return r.json().then(function (j) { if (!r.ok) { throw new Error(j.error || r.status); } return j; }); })

@@ -27,6 +27,7 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Text
 
@@ -122,6 +123,10 @@ TAB_LABEL = {"clubs": "See all clubs & events", "housing": "See all hostels", "f
              "faq": "See contacts & safety FAQ", "intl": "See international student support"}
 # "show me all the clubs", "list every hostel", "browse the facilities": open the page at once
 WANTS_ALL = re.compile(r"\b(show|list|see|browse|view)\b.*\b(all|every|whole|full)\b|\b(all|every)\s+(the\s+)?(clubs?|hostels?|facilit|events?|societ)|\bbrowse\b", re.I)
+# A question about a whole kind of thing rather than one place: "show me the facilities in sg long",
+# "what clubs are there", "list hostels near Kampar", "any events this month", "facilities in Sungai Long"
+WANTS_LIST = re.compile(r"\b(show|list|see|view|what|which|any|find|give)\b.*\b(facilities|clubs|societies|hostels|accommodations?|"
+                        r"condos|events|activities|places to stay)\b|\b(facilities|clubs|hostels|accommodations?|events)\s+(in|at|near|of|around)\b", re.I)
 
 
 def site_link(cfg: Dict[Text, Any], text: Text, card_types: List[Text]) -> Optional[Dict[Text, Any]]:
@@ -135,16 +140,24 @@ def site_link(cfg: Dict[Text, Any], text: Text, card_types: List[Text]) -> Optio
         tab = next((t for t, words in TAB_FOR_WORDS if re.search(words, text or "", re.I)), None)
     if not tab:
         return None
-    return {"open_url": site.rstrip("#") + "#" + tab, "label": TAB_LABEL[tab] + " on the %s website" % (cfg.get("label") or "module"),
-            "auto": bool(WANTS_ALL.search(text or ""))}
+    from actions import route
+    campus = route.campus_of(text or "")
+    url = site.split("#")[0]
+    if campus:   # the page opens on that campus (student-life.html reads ?campus=)
+        url += ("&" if "?" in url else "?") + "campus=" + urllib.parse.quote(campus)
+    where = {"both": " for both campuses", None: ""}.get(campus, " for %s campus" % campus)
+    return {"open_url": url + "#" + tab, "label": TAB_LABEL[tab] + where + " on the %s website" % (cfg.get("label") or "module"),
+            "auto": bool(WANTS_ALL.search(text or "") or WANTS_LIST.search(text or ""))}
 
 
 def ask_chat_api(url: Text, cfg: Dict[Text, Any], tracker: Tracker, text: Optional[Text] = None) -> Optional[Dict[Text, Any]]:
     """A module with its own chat API (format "chat_api", e.g. Module 4's POST /api/chat).
     text: send this instead of the student's message (e.g. without a leading "thanks,")."""
+    from actions import route
     msg = dict(tracker.latest_message or {})
     if text is not None:
         msg["text"] = text
+    msg["text"] = route.campus_norm(msg.get("text", ""))   # "sg long" -> "Sungai Long"
     js = _post(url, {"message": msg.get("text", ""), "sessionId": "module6-" + str(tracker.sender_id)},
                float(cfg.get("timeout") or TIMEOUT))
     if not isinstance(js, list):
