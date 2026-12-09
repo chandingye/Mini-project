@@ -218,21 +218,27 @@ def _pick(d: Dict[Text, Any], base: Text, fields: List[Text], links: List[Text])
 
 def rich_card(c: Dict[Text, Any], base: Text) -> Optional[Dict[Text, Any]]:
     t = c.get("type")
-    links = ["map_url", "directions_url", "virtual_tour_url", "source_url", "website", "reg_link", "external_url"]
+    links = ["map_url", "directions_url", "virtual_tour_url", "source_url", "website", "reg_link", "external_url", "status_source_url"]
     if t == "facility_cards":
-        items = [_pick(f, base, ["facility_id", "name", "category", "location", "hours", "state", "note", "is_stale", "updated_at", "match_score"], links)
+        items = [_pick(f, base, ["facility_id", "name", "category", "location", "hours", "state", "note", "is_stale", "updated_at", "match_score", "description", "verified_at"], links)
                  for f in (c.get("cards") or [])[:MAX_CARDS]]
     elif t == "faculty_cards":
-        items = [_pick(f, base, ["name", "campus", "building", "location", "room_labels"], links) for f in (c.get("items") or [])[:MAX_CARDS]]
+        items = [_pick(f, base, ["name", "unit_type", "campus", "building", "location", "room_labels"], links) for f in (c.get("items") or [])[:MAX_CARDS]]
     elif t == "club_cards":
-        items = [_pick(k, base, ["name", "category", "campus", "description", "contact_email"], links) for k in (c.get("clubs") or [])[:MAX_CARDS]]
+        items = []
+        for k in (c.get("clubs") or [])[:MAX_CARDS]:
+            it = _pick(k, base, ["name", "category", "campus", "description", "contact_email", "similarity", "verified_at"], links)
+            evs = [_pick(e, base, ["title", "start_time", "venue"], ["reg_link", "source_url"]) for e in (k.get("events") or [])[:3]]
+            if evs:
+                it["events"] = evs
+            items.append(it)
     elif t == "event_cards":
-        items = [_pick(e, base, ["title", "organiser", "start_time", "venue", "description"], links) for e in (c.get("events") or [])[:MAX_CARDS]]
+        items = [_pick(e, base, ["title", "club_name", "organiser", "start_time", "venue", "description", "verified_at"], links) for e in (c.get("events") or [])[:MAX_CARDS]]
     elif t == "accommodation_cards":
-        items = [_pick(a, base, ["name", "property", "room_type", "area", "campus", "distance_km", "amenities", "contact"], links)
+        items = [_pick(a, base, ["name", "property", "room_type", "area", "campus", "distance_km", "amenities", "contact", "description", "verified_at"], links)
                  for a in (c.get("items") or [])[:MAX_CARDS]]
     elif t == "faq_cards":
-        items = [_pick(f, base, ["question", "answer"], links) for f in (c.get("cards") or [])[:2]]
+        items = [_pick(f, base, ["question", "answer", "verified_at"], links) for f in (c.get("cards") or [])[:2]]
     elif t == "contact_card":
         items = [_pick(c, base, ["department", "phone", "email", "location", "office_hours", "is_emergency"], links)]
     elif t == "directions_card":

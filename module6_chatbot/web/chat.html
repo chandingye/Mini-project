@@ -635,11 +635,19 @@
         (it.image_source ? '<a class="src" href="' + esc(it.image_source) + '" target="_blank" rel="noopener noreferrer" title="' + esc(it.image_credit || "Photo source") + '">Photo source</a>' : "") + "</div>" : "";
       var title = it.name || it.title || it.question || it.department || (it.from ? it.from + " → " + it.to : "");
       var meta = [], body = "";
-      if (type === "facility_cards") { meta = [it.category, it.location, it.hours && "Hours: " + it.hours]; body = it.note ? '<div class="m4-meta">' + esc(it.note) + "</div>" : ""; }
-      else if (type === "faculty_cards") { meta = [it.campus, it.building, it.location, it.room_labels]; }
-      else if (type === "club_cards") { meta = [it.category, it.campus, it.contact_email]; body = it.description ? "<div>" + esc(String(it.description).slice(0, 160)) + "</div>" : ""; }
-      else if (type === "event_cards") { meta = [it.start_time, it.venue, it.organiser && "By " + it.organiser]; }
-      else if (type === "accommodation_cards") { meta = [it.room_type, it.area, it.campus, it.distance_km != null && it.distance_km + " km from campus", it.contact]; }
+      if (type === "facility_cards") { meta = [it.category, it.location, it.hours && "Hours: " + it.hours]; body = m4Desc(it.description) + (it.note ? '<div class="m4-meta">' + esc(it.note) + "</div>" : ""); }
+      else if (type === "faculty_cards") { meta = [it.unit_type, it.campus, it.building, it.location, it.room_labels]; }
+      else if (type === "club_cards") {
+        meta = [it.category, it.campus, it.contact_email]; body = m4Desc(it.description);
+        if (it.events && it.events.length) {
+          body += '<div class="m4-meta"><b>Upcoming events</b></div><ul class="m4-steps">' + it.events.map(function (e) {
+            return "<li>" + esc(e.title || "") + (e.start_time ? " · " + esc(e.start_time) : "") + (e.venue ? " · " + esc(e.venue) : "") +
+              (e.reg_link ? " " + m4Link(e.reg_link, "Register") : "") + "</li>";
+          }).join("") + "</ul>";
+        }
+      }
+      else if (type === "event_cards") { meta = [it.start_time, it.venue, (it.club_name || it.organiser) && "By " + (it.club_name || it.organiser)]; body = m4Desc(it.description); }
+      else if (type === "accommodation_cards") { meta = [it.room_type, it.area, it.campus, it.distance_km != null && it.distance_km + " km from campus", it.contact]; body = m4Desc(it.description) + (it.amenities ? '<div class="m4-meta">' + esc(String(it.amenities)) + "</div>" : ""); }
       else if (type === "faq_cards") { body = "<div>" + toHtml(String(it.answer || "")) + "</div>"; }
       else if (type === "contact_card") { meta = [it.location, it.phone && "Phone: " + it.phone, it.email && "Email: " + it.email, it.office_hours]; }
       else if (type === "directions_card") {
@@ -655,15 +663,19 @@
         m4Link(it.reg_link, "Register"),
         m4Link(it.website, "Website"),
         it.phone ? '<a href="tel:' + esc(String(it.phone).replace(/[^\d+]/g, "")) + '">Call</a>' : "",
+        m4Link(it.status_source_url, "Status source"),
         m4Link(it.source_url, "Official source")
       ].join("");
+      if (it.verified_at) { var vd = new Date(it.verified_at); if (!isNaN(vd)) { body += '<div class="m4-meta">Verified ' + esc(vd.toLocaleDateString()) + "</div>"; } }
       var wide = type === "directions_card" || type === "faq_cards" || type === "contact_card";
-      var match = it.match_score != null ? '<span class="m4-match" title="Facility ranking: 0.40 category + 0.25 location + 0.20 amenities + 0.15 open status">Match ' + esc(it.match_score) + "%</span>" : "";
+      var score = it.match_score != null ? it.match_score : it.similarity;
+      var match = score != null ? '<span class="m4-match" title="' + (type === "club_cards" ? "Interest match: Jaccard similarity of interest tags" : "Facility ranking: 0.40 category + 0.25 location + 0.20 amenities + 0.15 open status") + '">Match ' + esc(score) + "%</span>" : "";
       return '<div class="m4-card' + (wide ? " wide" : "") + '">' + img + '<div class="m4-body">' + (match || it.facility_id ? '<div class="m4-tags">' + m4State(it) + match + "</div>" : "") +
         "<b>" + esc(title) + "</b>" +
         (meta.filter(Boolean).length ? '<div class="m4-meta">' + esc(meta.filter(Boolean).join(" · ")) + "</div>" : "") + body +
         (btns ? '<div class="m4-btns">' + btns + "</div>" : "") + "</div></div>";
     }
+    function m4Desc(d) { d = String(d || "").trim(); return d ? "<div>" + esc(d.length > 180 ? d.slice(0, 177) + "…" : d) + "</div>" : ""; }
     function m4Html(p) {
       if (p.status_url) { M4_STATUS_URL = p.status_url; }
       return '<div class="m4-cards">' + (p.cards || []).map(function (c) {
