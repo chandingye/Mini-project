@@ -7,6 +7,7 @@ function clean(value = '') {
 function cleanPlacePhrase(value = '') {
   return clean(String(value)
     .replace(/[?!.;,]+$/g, '')
+    .replace(/\s+(?:please|pls|plz|now|thanks?|thank you|ya|lah|ah)$/i, '')
     .replace(/^(?:the|a|an)\s+/i, '')
     .replace(/\s+(?:at|inside|within)\s+utar(?:\s+tunku\s+abdul\s+rahman)?(?:\s+.+)?$/i, '')
     .trim());
@@ -104,13 +105,49 @@ function parseDirectionEntities(message, supplied = {}) {
     if (m) to = cleanPlacePhrase(m[1]);
   }
 
-  if (from && /^(?:my current location|current location|where i am|here|my location)$/i.test(from)) from = '';
+  // More ways students ask (added after the demo tests): "direction of Block C", "show me the way to ...",
+  // "I want to go to ...", "walk me to ...", "Block C how to go", "how far is X from Y", "A to B route".
+  if (!to) {
+    const more = [
+      { regex: /\bhow\s+far\s+is\s+(?:it\s+)?(?:to\s+)?(.+?)\s+from\s+(.+?)(?:[?.!,]|$)/i, order: 'to-from' },
+      { regex: /^(?:the\s+)?(.+?)\s+to\s+(.+?)\s+(?:route|directions?|path|way)\b/i, order: 'from-to' },
+      { regex: /\b(?:directions?|route|way|path|walking\s+route)\s+(?:of|for|to|towards?|into)\s+(.+?)(?:[?.!,]|$)/i, order: 'to' },
+      { regex: /\b(?:navigate|walk|get|bring|take|guide|lead|show)\s+(?:me|us)\s+(?:the\s+way\s+)?(?:to|towards?)\s+(.+?)(?:[?.!,]|$)/i, order: 'to' },
+      { regex: /\b(?:show\s+me\s+the\s+way|which\s+way|the\s+way|how\s+far)\s+(?:is\s+(?:it\s+)?)?(?:to\s+)?(.+?)(?:[?.!,]|$)/i, order: 'to' },
+      { regex: /\b(?:want|need|have|would\s+like|wanna|going|plan)\s+to\s+(?:go|get|walk|head|travel)\s+(?:to\s+)?(.+?)(?:[?.!,]|$)/i, order: 'to' },
+      { regex: /\bwhere\s+is\s+(.+?)\s+and\s+how\b/i, order: 'to' },
+      { regex: /^(.+?)\s+how\s+(?:to|do\s+i|can\s+i)\s+(?:go|get(?:\s+there)?|reach|walk)\b/i, order: 'to' },
+      { regex: /\b(?:go|head|walk)\s+to\s+(.+?)(?:[?.!,]|$)/i, order: 'to' }
+    ];
+    for (const pattern of more) {
+      const m = raw.match(pattern.regex);
+      if (!m) continue;
+      if (pattern.order === 'to') { to = cleanPlacePhrase(m[1]); }
+      else if (pattern.order === 'from-to') { from = from || cleanPlacePhrase(m[1]); to = cleanPlacePhrase(m[2]); }
+      else { to = cleanPlacePhrase(m[1]); from = from || cleanPlacePhrase(m[2]); }
+      if (to) break;
+    }
+  }
+  // "Block C from the main gate" caught as one destination: split it.
+  if (to && !from) {
+    const split = to.match(/^(.+?)\s+from\s+(.+)$/i);
+    if (split) { to = cleanPlacePhrase(split[1]); from = cleanPlacePhrase(split[2]); }
+  }
+  // "from Block A go to Block B": the verb is not part of the place
+  if (from) from = cleanPlacePhrase(from.replace(/\s+(?:and\s+)?(?:go|get|walk|head|travel|then)$/i, ''));
+  // "how do I get there" / "where is Block C and how do I get there": the place is named earlier in the sentence, or in
+  // the conversation (the server looks there); a pronoun is not a destination.
+  if (to && /^(?:there|here|it|that|this|that place|this place|the place)$/i.test(to)) {
+    const named = raw.match(/\bwhere\s+is\s+(.+?)\s+(?:and|,)/i);
+    to = named ? cleanPlacePhrase(named[1]) : '';
+  }
+  if (from && /^(?:my current location|current location|where i am|here|my location|my place|this place)$/i.test(from)) from = '';
   return { from: from || null, to: to || null };
 }
 
 function isDirectionsRequest(message) {
   const s = clean(message).toLowerCase();
-  return /\b(directions?|route|navigate|how do i get|how can i get|how to get|how to go|how do i go|how can i go|how do i reach|how can i reach|can you take me|take me from|guide me from|walk to|walk from|walking route|take me to|guide me to|get to|go from|travel from|between|starting at|currently at|current location)\b/i.test(s);
+  return /\b(directions?|direction|route|navigate|how do i get|how can i get|how to get|how to go|how do i go|how can i go|how do i reach|how can i reach|how to reach|can you take me|take me from|guide me from|walk to|walk from|walking route|take me to|guide me to|get to|go from|travel from|between|starting at|currently at|current location|the way to|which way|how far|path to|path from|walk me|get me to|bring me to|show me the way|(?:want|need|would like|wanna|plan) to (?:go|get|walk|head)|head to)\b/i.test(s) || /\bfrom\s+.+\s+(?:go|get|walk|head)\s+to\b/i.test(s);
 }
 
 function campusAddress(placeName, campus = 'Kampar', location = '') {

@@ -483,11 +483,20 @@ async function verifiedInternalRoute(origin,destination){
     return {from:start.waypoint_name,to:end.waypoint_name,total_distance_m:Number(dist.get(end.waypoint_id).toFixed(1)),steps};
   }catch(err){console.warn('[verified route lookup]',err.message);return null;}
 }
-async function directions(message,entities={}){
+// A place named in a sentence, found through the name index (facility names and short names such as "Block C").
+async function placeNamedIn(text){
+  try{const found=await nameIndex.find(text,{kinds:['facility']});return found&&found.items.length?found.phrase:null;}catch{return null;}
+}
+async function directions(message,entities={},history=[]){
   // entities.from/to were already reconciled with the typed sentence in lib/rasa.js.
   const parsedSlots=parseDirectionEntities(message,entities);
-  const toRaw=parsedSlots.to||entities.to||entities.facility||null;
+  const pronoun=v=>!v||/^(?:there|here|it|that|this|that place|this place|the place)$/i.test(String(v).trim());
+  let toRaw=[parsedSlots.to,entities.to,entities.facility].find(v=>!pronoun(v))||null;
   const fromRaw=parsedSlots.from||entities.from||null;
+  // No destination in the wording ("give me directions, Block C please"): use a place the sentence names,
+  // then the last place the student asked about in this chat ("where is Block C?" ... "how do I get there?").
+  if(!toRaw){const named=await placeNamedIn(message);if(named&&(!fromRaw||norm(named)!==norm(fromRaw)))toRaw=named;}
+  if(!toRaw){for(const h of [...history].reverse()){if(h.role!=='user')continue;const named=await placeNamedIn(h.text);if(named&&(!fromRaw||norm(named)!==norm(fromRaw))){toRaw=named;break;}}}
   if(!toRaw) return reply('Where would you like to go? Please name a destination. You can also name both places, for example: “How do I get from the Library to the Faculty of Science?”');
   const explicitCampus=/sungai\s+long|sg\.?\s*long|kampar/i.test(message);
   const defaultCampus=campusContext(message,entities.campus||'Kampar');
@@ -770,6 +779,8 @@ app.post('/api/chat',async(req,res)=>{
     // whatever intent was predicted, unless it is really a route, price, emergency, club/event or contact question.
     const named=await namedPlaceReply(message);
     const ruleNow=ruleIntent(message).intent;
+    // A clear route question ("how do I get there?", "show me the way to Block C") is a route, whatever Rasa guessed.
+    if(ruleNow==='directions'&&intent!=='directions'&&!['emergency','price_redirect'].includes(intent)){intent='directions';confidence=Math.max(confidence,0.7);}
     let faqHit=named||['directions','emergency'].includes(ruleNow)?null:await faqMatch(message);
     if(faqHit&&ruleNow==='price_redirect'&&faqHit.score<0.8) faqHit=null;   // a fee question stays with Module 3 unless it is clearly the FAQ
     if(named){intent=named.intent;confidence=Math.max(confidence,0.9);out=named.out;}
@@ -779,7 +790,7 @@ app.post('/api/chat',async(req,res)=>{
     else if(intent==='price_redirect') out=priceRedirect();
     else if(intent==='facility_search') out=await facilitySearch(message,ent);
     else if(intent==='facility_status') out=await facilityStatus(message,ent);
-    else if(intent==='directions') out=await directions(message,ent);
+    else if(intent==='directions') out=await directions(message,ent,history);
     else if(intent==='club_search') out=await clubSearch(message);
     else if(intent==='event_info') out=await eventInfo();
     else if(intent==='accommodation_info') out=await accommodationInfo(message);

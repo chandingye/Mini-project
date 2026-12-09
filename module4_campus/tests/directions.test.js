@@ -94,3 +94,29 @@ test('Rasa route prediction keeps faculty-to-faculty endpoints in the correct or
   assert.equal(result.entities.from, 'Faculty of Science');
   assert.equal(result.entities.to, 'Faculty of Information and Communication Technology');
 });
+
+// More ways students ask for a route (added after the demo tests)
+const MORE = [
+  ['give me some direction of Block c', null, 'Block c'],
+  ['directions for the library', null, 'library'],
+  ['show me the way to Block C', null, 'Block C'],
+  ['I want to go to the library from FICT', 'FICT', 'library'],
+  ['walk me to the cafeteria', null, 'cafeteria'],
+  ['how far is block C from the library', 'library', 'block C'],
+  ['Block C how to go', null, 'Block C'],
+  ['library to block c route', 'library', 'block c'],
+  ['from block a go to block b', 'block a', 'block b'],
+  ['route to Block C from main gate', 'main gate', 'Block C'],
+  ['directions to FICT from my current location', null, 'FICT'],
+  ['where is Block C and how do I get there', null, 'Block C'],
+  ['take me to block e please', null, 'block e']
+];
+for (const [q, from, to] of MORE) {
+  test(`parses "${q}"`, () => {
+    assert.deepEqual(parseDirectionEntities(q), { from, to });
+    assert.equal(isDirectionsRequest(q), true);
+  });
+}
+test('a pronoun is not a destination (the server looks back in the chat)', () => {
+  assert.deepEqual(parseDirectionEntities('how do I get there?'), { from: null, to: null });
+});
