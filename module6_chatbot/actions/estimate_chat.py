@@ -672,6 +672,24 @@ def intercept(action, dispatcher: CollectingDispatcher, tracker: Tracker, domain
     return save(s)
 
 
+def remembered(tracker: Tracker, data) -> Dict[Text, Any]:
+    """A new estimate starts from what the conversation already knows: the programme of the last fee question
+    ("How much is Computer Science?" ... "estimate my cost") and the student type, if they were given."""
+    s = fresh()
+    slot = tracker.get_slot("programme")
+    if slot:
+        p = programme_by_id(data, str(slot))
+        if not p:
+            found = find_programmes(str(slot).lower(), data)
+            p = found[0] if len(found) == 1 else None
+        if p:
+            s["programme"] = p["programmeId"]
+    st = m3.norm_student_type(tracker.get_slot("student_type") or "") if tracker.get_slot("student_type") else None
+    if st in ("Local", "International"):
+        s["type"] = st
+    return s
+
+
 class ActionM3Estimate(Action):
     """"Estimate my cost ..." starts the estimate in the chat. Answers and buttons of a running estimate also come here."""
 
@@ -697,4 +715,4 @@ class ActionM3Estimate(Action):
         if not data:
             dispatcher.utter_message(text="Sorry, I cannot reach the fee data right now. Please check that Module 3's server (python app.py) is running.")
             return []
-        return save(step(dispatcher, fresh(), data, msg.get("text", "") or "", first=True))
+        return save(step(dispatcher, remembered(tracker, data), data, msg.get("text", "") or "", first=True))
